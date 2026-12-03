@@ -12,7 +12,14 @@
       "de/permits", "de/permits/b-permit", "de/permits/sick-note", "de/permits/arrival-card",
       "find-housing-register-switzerland", "de/wohnung-finden-anmelden-schweiz", "fr/trouver-logement-sinscrire-suisse",
       "buy-property-switzerland-foreigner", "de/immobilie-kaufen-schweiz-auslaender", "fr/acheter-immobilier-suisse-etranger",
-      "legal-questions-switzerland-lawyer", "de/rechtsfragen-schweiz-anwalt", "fr/questions-juridiques-suisse-avocat"
+      "legal-questions-switzerland-lawyer", "de/rechtsfragen-schweiz-anwalt", "fr/questions-juridiques-suisse-avocat",
+      "living-in-zurich", "de/leben-in-zuerich", "fr/vivre-a-zurich",
+      "living-in-geneva", "de/leben-in-genf", "fr/vivre-a-geneve",
+      "living-in-basel", "de/leben-in-basel", "fr/vivre-a-bale",
+      "living-in-zug", "de/leben-in-zug", "fr/vivre-a-zoug",
+      "living-in-lausanne", "de/leben-in-lausanne", "fr/vivre-a-lausanne",
+      "living-in-st-moritz", "de/leben-in-st-moritz", "fr/vivre-a-saint-moritz",
+      "living-in-davos", "de/leben-in-davos", "fr/vivre-a-davos"
     ]
   }
 }
