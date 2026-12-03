@@ -1357,4 +1357,95 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/driving-switzerland/"/>
   </url>
 
+  <url>
+    <loc>https://www.swissnewbie.ch/find-housing-register-switzerland/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/wohnung-finden-anmelden-schweiz/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/trouver-logement-sinscrire-suisse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/de/wohnung-finden-anmelden-schweiz/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/wohnung-finden-anmelden-schweiz/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/trouver-logement-sinscrire-suisse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/fr/trouver-logement-sinscrire-suisse/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/wohnung-finden-anmelden-schweiz/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/trouver-logement-sinscrire-suisse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/find-housing-register-switzerland/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/buy-property-switzerland-foreigner/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/immobilie-kaufen-schweiz-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/acheter-immobilier-suisse-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/de/immobilie-kaufen-schweiz-auslaender/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/immobilie-kaufen-schweiz-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/acheter-immobilier-suisse-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/fr/acheter-immobilier-suisse-etranger/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/immobilie-kaufen-schweiz-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/acheter-immobilier-suisse-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/buy-property-switzerland-foreigner/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/rechtsfragen-schweiz-anwalt/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/questions-juridiques-suisse-avocat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/de/rechtsfragen-schweiz-anwalt/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/rechtsfragen-schweiz-anwalt/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/questions-juridiques-suisse-avocat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+  </url>
+  <url>
+    <loc>https://www.swissnewbie.ch/fr/questions-juridiques-suisse-avocat/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://www.swissnewbie.ch/de/rechtsfragen-schweiz-anwalt/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://www.swissnewbie.ch/fr/questions-juridiques-suisse-avocat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.swissnewbie.ch/legal-questions-switzerland-lawyer/"/>
+  </url>
+
 </urlset>

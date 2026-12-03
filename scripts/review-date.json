@@ -9,7 +9,10 @@
       "insurance", "finance", "credit-cards-switzerland", "mobile-internet", "switch-mobile-internet-switzerland",
       "best-broker-expats-switzerland", "de/bester-broker-expats-schweiz",
       "interactive-brokers-switzerland", "de/interactive-brokers-schweiz",
-      "de/permits", "de/permits/b-permit", "de/permits/sick-note", "de/permits/arrival-card"
+      "de/permits", "de/permits/b-permit", "de/permits/sick-note", "de/permits/arrival-card",
+      "find-housing-register-switzerland", "de/wohnung-finden-anmelden-schweiz", "fr/trouver-logement-sinscrire-suisse",
+      "buy-property-switzerland-foreigner", "de/immobilie-kaufen-schweiz-auslaender", "fr/acheter-immobilier-suisse-etranger",
+      "legal-questions-switzerland-lawyer", "de/rechtsfragen-schweiz-anwalt", "fr/questions-juridiques-suisse-avocat"
     ]
   }
 }
