@@ -14,14 +14,31 @@
  *
  * Usage: edit scripts/review-date.json, then run  node scripts/apply-review-date.js
  * tests/review-date.test.js fails if any page drifts from the constant.
+ *
+ * "pageOverrides" ({ "YYYY-MM-DD": ["page/dir", ...] }) gives single pages their own
+ * review date (label month, dateModified and sitemap lastmod), e.g. pages re-checked
+ * after the site-wide review. Every other page keeps "reviewDate".
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const { reviewDate } = JSON.parse(fs.readFileSync(path.join(__dirname, 'review-date.json'), 'utf8'));
-if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate)) throw new Error('reviewDate must be YYYY-MM-DD');
-const [Y, M] = reviewDate.split('-').map(Number);
+const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'review-date.json'), 'utf8'));
+const { reviewDate } = config;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+if (!DATE_RE.test(reviewDate)) throw new Error('reviewDate must be YYYY-MM-DD');
+// page dir (relative to the site root, '' = homepage) -> its own review date
+const PAGE_OVERRIDES = {};
+for (const [date, pages] of Object.entries(config.pageOverrides || {})) {
+  if (!DATE_RE.test(date)) throw new Error(`pageOverrides key must be YYYY-MM-DD: ${date}`);
+  for (const p of pages) {
+    if (p in PAGE_OVERRIDES) throw new Error(`page listed twice in pageOverrides: ${p}`);
+    if (!fs.existsSync(path.join(ROOT, p, 'index.html'))) throw new Error(`pageOverrides: no such page: ${p}`);
+    PAGE_OVERRIDES[p] = date;
+  }
+}
+const dateForPage = (page) => PAGE_OVERRIDES[page] || reviewDate;
+const ym = (date) => date.split('-').map(Number);
 
 const MONTHS = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -59,21 +76,23 @@ function htmlFiles(dir, out = []) {
 
 function applyLabels(s, file) {
   if (/referral-policy/.test(file)) return s;
+  const [Y, M] = ym(dateFor(file));
   return s.replace(LABEL_RE, (m, label, sep, _month, sp, _year, offset) => {
     if (isLegalContext(s, offset)) return m;
     return label + sep + MONTHS[LABEL_LANG[label]][M - 1] + sp + Y;
   });
 }
 
-function applyJsonLd(s) {
+function applyJsonLd(s, file) {
+  const date = dateFor(file);
   return s.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, open, body, close) => {
-    let b = body.replace(/("dateModified":\s*")[^"]*(")/g, `$1${reviewDate}$2`);
+    let b = body.replace(/("dateModified":\s*")[^"]*(")/g, `$1${date}$2`);
     if (!/"dateModified"/.test(b)) {
       // add to the page node: Article, else WebPage, else FAQPage
       for (const t of ['Article', 'WebPage', 'FAQPage']) {
         const re = new RegExp(`(\\n?([ \\t]*)"@type":\\s*"${t}",)`);
         const m = b.match(re);
-        if (m) { b = b.replace(re, `$1\n${m[2]}"dateModified": "${reviewDate}",`); break; }
+        if (m) { b = b.replace(re, `$1\n${m[2]}"dateModified": "${date}",`); break; }
       }
     }
     JSON.parse(b); // never write invalid JSON-LD
@@ -102,6 +121,7 @@ const AUTHOR_CSS = '<style>.author-box{display:flex;align-items:center;gap:14px;
   + '.author-name{font-weight:600;font-size:0.85rem;color:var(--ink);}.author-role{font-size:0.75rem;color:var(--muted);}'
   + '.author-reviewed{font-size:0.72rem;color:var(--muted);margin-top:3px;}.author-reviewed strong{color:var(--ink);}</style>\n';
 const pageOf = (file) => path.relative(ROOT, path.dirname(file)).split(path.sep).join('/');
+const dateFor = (file) => dateForPage(pageOf(file));
 const langOf = (page) => (page.startsWith('de/') ? 'de' : page.startsWith('fr/') ? 'fr' : 'en');
 const visibleLabels = (s) => [...s.matchAll(new RegExp(LABEL_RE.source, 'g'))].filter((m) => !isLegalContext(s, m.index));
 
@@ -110,6 +130,7 @@ function ensureHubLabel(s, file) {
   if (!HUB_PAGES.includes(page) || visibleLabels(s).length) return s;
   const lang = langOf(page);
   const [role, label, basis] = AUTHOR[lang];
+  const [Y, M] = ym(dateFor(file));
   const sep = lang === 'fr' ? ' : ' : ': ';
   const box = '<div class="author-box">\n'
     + '  <svg class="author-avatar" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e8e4de"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#5a5550" font-family="system-ui,sans-serif">LK</text></svg>\n'
@@ -126,20 +147,24 @@ function ensureHubLabel(s, file) {
   return out;
 }
 
+// sitemap <loc> -> page dir ('https://www.swissnewbie.ch/de/permits/' -> 'de/permits')
+const locOf = (u) => (u.match(/<loc>([^<]*)<\/loc>/) || [])[1] || '';
+const dateForLoc = (loc) => dateForPage(loc.replace(/^https?:\/\/[^/]+\/?/, '').replace(/\/$/, ''));
+
 function run() {
   let changed = 0;
   for (const f of htmlFiles(ROOT)) {
     const before = fs.readFileSync(f, 'utf8');
-    const after = applyJsonLd(applyLabels(ensureHubLabel(before, f), f));
+    const after = applyJsonLd(applyLabels(ensureHubLabel(before, f), f), f);
     if (after !== before) { fs.writeFileSync(f, after); changed++; }
   }
   const smPath = path.join(ROOT, 'sitemap.xml');
   const sm = fs.readFileSync(smPath, 'utf8');
-  const sm2 = sm.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${reviewDate}</lastmod>`);
+  const sm2 = sm.replace(/<url>[\s\S]*?<\/url>/g, (u) => u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${dateForLoc(locOf(u))}</lastmod>`));
   if (sm2 !== sm) { fs.writeFileSync(smPath, sm2); changed++; }
-  console.log(`review date ${reviewDate}: ${changed} file(s) updated`);
+  console.log(`review date ${reviewDate} (+${Object.keys(PAGE_OVERRIDES).length} page override(s)): ${changed} file(s) updated`);
 }
 
 if (require.main === module) run();
 
-module.exports = { LABEL_RE, MONTHS, LABEL_LANG, reviewDate, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };
+module.exports = { LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };

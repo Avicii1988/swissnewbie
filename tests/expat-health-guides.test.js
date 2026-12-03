@@ -49,7 +49,7 @@ for (const [lang, g] of Object.entries(GUIDES)) {
     const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
     for (const s of SOURCES) assert.ok(main.includes(`href="${s}"`), `source ${s}`);
     // review date comes from scripts/review-date.json (see tests/review-date.test.js)
-    assert.match(main, /(Last reviewed|Zuletzt überprüft|Dernière vérification)[^<]*(November|novembre) 2026/);
+    assert.match(main, /(Last reviewed|Zuletzt überprüft|Dernière vérification)[^<]*(November|novembre|December|Dezember|décembre) 2026/);
     assert.doesNotMatch(html, /swica/i);
     assert.doesNotMatch(main, /data-voucher|vg-card|class="vg-|bonus/i);
     assert.doesNotMatch(main, /15\. Dezember|15 December|15 décembre/);

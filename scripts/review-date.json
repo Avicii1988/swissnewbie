@@ -1,3 +1,15 @@
 {
-  "reviewDate": "2026-11-26"
+  "reviewDate": "2026-11-26",
+  "pageOverrides": {
+    "2026-12-03": [
+      "mobile-plan-comparison-switzerland", "de/mobilfunkanbieter-vergleich-schweiz",
+      "health-insurance-switch", "de/health-insurance-switch", "fr/health-insurance-switch",
+      "health-insurance", "de/health-insurance",
+      "health-insurance-expats-switzerland", "de/krankenkasse-expats-schweiz",
+      "insurance", "finance", "credit-cards-switzerland", "mobile-internet", "switch-mobile-internet-switzerland",
+      "best-broker-expats-switzerland", "de/bester-broker-expats-schweiz",
+      "interactive-brokers-switzerland", "de/interactive-brokers-schweiz",
+      "de/permits", "de/permits/b-permit", "de/permits/sick-note", "de/permits/arrival-card"
+    ]
+  }
 }
