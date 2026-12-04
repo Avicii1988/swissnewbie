@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, listPages, pagePath, langOf } from '../scripts/build-header.mjs';
-import { apply, cardKind, NOTES, CSS_LINK, pairOrder, SUNRISE_INTERNET } from '../scripts/voucher-notes.mjs';
+import { apply, cardKind, NOTES, CSS_LINK, pairOrder, SUNRISE_INTERNET, noteHtml } from '../scripts/voucher-notes.mjs';
 
 const pages = listPages().filter((rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('class="vg-card'));
 const cards = (h) => [...h.matchAll(/<div class="vg-card[\s\S]*?class="vg-disclosure">[^<]*<\/div>/g)].map((m) => m[0]);
@@ -22,7 +22,8 @@ for (const rel of pages) {
       const kind = cardKind(c);
       assert.ok(kind, `unknown card: ${c.slice(0, 120)}`);
       const key = kind.startsWith('smile') ? 'smile' : kind;
-      assert.ok(c.includes(`<div class="vg-reward-note">${NOTES[key][lang]}</div>`), `${kind}: benefit text`);
+      assert.ok(c.includes(`<div class="vg-reward-note">${noteHtml(key, lang)}</div>`), `${kind}: benefit text`);
+      assert.equal((c.match(/class="vg-reward-note">/g) || []).length - (c.match(/class="vg-reward-note">[^<]*<a\b/g) || []).length, 1, `${kind}: one benefit text`);
       assert.match(c, /class="vg-disclosure">(Ad|Anzeige|Annonce)</);
       if (kind === 'sunrise-internet') {
         // offers.json: the 50% Family Benefit is mobile-only; no CHF figure is sourced for internet
@@ -33,12 +34,27 @@ for (const rel of pages) {
   });
 }
 
-test('benefit texts: about two sentences, no rankings, no new claims', () => {
+// banned in card texts unless offers.json states it (none of the current offers do)
+const BANNED = /\b(free|gratis|kostenlos|gratuit|non-binding|unverbindlich|sans engagement|cheapest|günstigste\w*|moins cher|best|beste\w*|meilleur\w*|double|doppelt|exclusive|exklusiv\w*|guaranteed|garantiert|garanti)\b/i;
+
+test('benefit texts: headline + conditions line, short, no banned words', () => {
   for (const [k, t] of Object.entries(NOTES)) {
-    for (const [l, s] of Object.entries(t)) {
-      const n = s.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length;
-      assert.ok(n >= 2 && n <= 3, `${k}/${l}: ${n} sentences`);
-      assert.doesNotMatch(s, /cheapest|best|günstigst|beste|moins cher|meilleur|free|gratis|kostenlos|gratuit|exclusive|exklusiv/i, `${k}/${l}`);
+    for (const [l, pair] of Object.entries(t)) {
+      assert.ok(Array.isArray(pair) && pair.length === 2, `${k}/${l}: [headline, conditions]`);
+      const [h, c] = pair;
+      assert.ok(h.length <= 95, `${k}/${l}: headline too long (${h.length})`);
+      assert.ok(c.length <= 170, `${k}/${l}: conditions too long (${c.length})`);
+      for (const s of pair) assert.doesNotMatch(s, BANNED, `${k}/${l}: "${s}"`);
+    }
+  }
+});
+
+test('banned words never reach a voucher card text on any page', () => {
+  for (const rel of pages) {
+    const h = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    for (const m of h.matchAll(/<div class="vg-reward-note">((?:(?!<\/div>)[\s\S])*)<\/div>/g)) {
+      const text = m[1].replace(/<a\b[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ');
+      assert.doesNotMatch(text, BANNED, `${rel}: ${text.slice(0, 100)}`);
     }
   }
 });

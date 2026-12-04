@@ -5,3 +5,6 @@
 .vg-card .vg-top{align-items:flex-start;margin-bottom:14px;}
 .vg-card .vg-reward-note{font-size:0.78rem;line-height:1.5;color:rgba(247,245,240,0.75);margin-top:6px;}
 .vg-card .vg-actions{margin-top:auto;}
+/* benefit text: punchy headline + grey conditions line (scripts/voucher-notes.mjs) */
+.vg-card .vg-reward-note .vg-pitch{display:block;font-size:0.84rem;font-weight:600;line-height:1.4;color:#F7F5F0;}
+.vg-card .vg-reward-note .vg-cond{display:block;margin-top:4px;font-size:0.72rem;line-height:1.45;color:rgba(247,245,240,0.62);}
