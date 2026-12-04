@@ -250,3 +250,11 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 .vg-actions{flex-wrap:wrap;}.vg-link{flex:1 0 auto;max-width:100%;text-wrap:balance;}
 /* Savings banners: button styled like the voucher-card buttons */
 .sb-btn{border-radius:6px;font-weight:600;}
+/* hub pages use the topic layout (topic-hero + topic-body); hero buttons below the intro */
+.topic-hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.topic-hero-actions a{display:inline-flex;align-items:center;}
+.hub-topic-hero p{margin-bottom:1.6rem;}
+.hub-topic-body .hub-cards-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+.hub-topic-body .hub-card{border-radius:8px;padding:16px;}
+.hub-topic-body .topic-section-title{margin-bottom:16px;}
+.hub-topic-body .hub-card-tag{align-self:flex-start;}

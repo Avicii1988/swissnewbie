@@ -1,0 +1,7 @@
+/* Voucher cards (.vg-card): equal height per row, action button at the bottom.
+   Linked on every page with voucher cards by scripts/voucher-notes.mjs. */
+.voucher-grid{align-items:stretch;}
+.voucher-grid>.vg-card{display:flex;flex-direction:column;height:100%;}
+.vg-card .vg-top{align-items:flex-start;margin-bottom:14px;}
+.vg-card .vg-reward-note{font-size:0.78rem;line-height:1.5;color:rgba(247,245,240,0.75);margin-top:6px;}
+.vg-card .vg-actions{margin-top:auto;}
