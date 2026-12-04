@@ -70,9 +70,9 @@ export const NOTES = {
     fr: ["Recevez CHF 40 en points Smile : 3.400 points pour un contrat éligible.", "Nouveaux clients via le lien d'invitation ; points crédités après le début de la police."]
   },
   'yallo-mobile': {
-    en: ["Get up to CHF 50 on a yallo mobile plan.", "Via the referral link; the amount depends on your plan and a successful online activation. Activation fee and minimum term apply."],
-    de: ["Hol dir bis zu CHF 50 auf ein yallo Mobilabo.", "Über den Empfehlungslink; der Betrag hängt vom Tarif und der erfolgreichen Online-Aktivierung ab. Aktivierungsgebühr und Mindestlaufzeit gelten."],
-    fr: ["Obtenez jusqu'à CHF 50 sur un forfait mobile yallo.", "Via le lien de parrainage ; le montant dépend du forfait et de l'activation en ligne réussie. Frais d'activation et durée minimale applicables."]
+    en: ["Get up to CHF 100 on a yallo mobile plan.", "Via the referral link; the amount depends on your plan and a successful online activation. Activation fee and minimum term apply."],
+    de: ["Hol dir bis zu CHF 100 auf ein yallo Mobilabo.", "Über den Empfehlungslink; der Betrag hängt vom Tarif und der erfolgreichen Online-Aktivierung ab. Aktivierungsgebühr und Mindestlaufzeit gelten."],
+    fr: ["Obtenez jusqu'à CHF 100 sur un forfait mobile yallo.", "Via le lien de parrainage ; le montant dépend du forfait et de l'activation en ligne réussie. Frais d'activation et durée minimale applicables."]
   },
   'yallo-internet': {
     en: ["Get up to CHF 100 on yallo home internet.", "Via the referral link; the amount depends on your plan and a successful online activation. Activation fee and minimum term apply."],

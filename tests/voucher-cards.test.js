@@ -25,6 +25,11 @@ for (const rel of pages) {
       assert.ok(c.includes(`<div class="vg-reward-note">${noteHtml(key, lang)}</div>`), `${kind}: benefit text`);
       assert.equal((c.match(/class="vg-reward-note">/g) || []).length - (c.match(/class="vg-reward-note">[^<]*<a\b/g) || []).length, 1, `${kind}: one benefit text`);
       assert.match(c, /class="vg-disclosure">(Ad|Anzeige|Annonce)</);
+      if (kind === 'yallo-mobile') {
+        // Jan, p_swn_ui4: yallo Mobile = up to CHF 100 (offers.json yallo-mobile benefitText)
+        assert.doesNotMatch(c, /CHF 50(?!\d)/, `${rel}: yallo Mobile must say up to CHF 100`);
+        assert.match(c, /CHF 100/, `${rel}: yallo Mobile CHF 100`);
+      }
       if (kind === 'sunrise-internet') {
         // offers.json: the 50% Family Benefit is mobile-only; no CHF figure is sourced for internet
         assert.doesNotMatch(c, /50\s?%|CHF 540/, `${rel}: Sunrise Internet card must not claim 50% or CHF 540`);
