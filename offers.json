@@ -4,11 +4,11 @@
   "_note": "Single source of truth for all commercial offers. Disclosure: one clear statement in the global footer + /referral-policy/ page — no per-card injection required unless a specific partner contract mandates it.",
 
   "family4PersonMatrix": {
-    "headline": "A family of four: CHF 2,000+ total first-year value",
-    "headlineClaim": 2000,
-    "headlineScenario": "maximum",
-    "headlineQualifier": "depending on household eligibility and selected offers",
-    "calculatedDate": "2026-10-04",
+    "headline": "Up to CHF 4,000+ first-year value for a family of four",
+    "headlineClaim": 4000,
+    "headlineScenario": "ceiling",
+    "headlineQualifier": "up to, first year, depending on eligibility and partner terms",
+    "calculatedDate": "2026-12-04",
     "composition": {
       "adults": 2,
       "children": 2,
@@ -193,9 +193,34 @@
           { "item": "Health insurance — 2 adults: realistic saving from selecting suitable model/deductible (Telmed/GP switch, est. CHF 375/adult)", "offerId": "swica-health", "eligiblePersons": 2, "chfPerPerson": 375, "chf": 750, "_methodologyNote": "Priminfo: GP/Telmed vs standard CHF 300 deductible. CHF 375/adult conservative; actual range CHF 300–500/adult/year depending on canton, age and insurer" },
           { "item": "Health insurance — 2 children: realistic saving from selecting suitable model (conservative est. CHF 75/child)", "offerId": "swica-health", "eligiblePersons": 2, "chfPerPerson": 75, "chf": 150, "_methodologyNote": "Children's basic insurance model optimisation; range CHF 50–120/child/year" }
         ]
+      },
+      {
+        "id": "ceiling",
+        "description": "Upper-bound documentation of the CHF 4,000+ headline: every offer at its highest stated tier, both adults and both children eligible. Up to, first year, depending on eligibility and partner terms. Each line is tagged documented / variable-not-guaranteed / estimate.",
+        "year1TotalChf": 4130,
+        "items": [
+          { "item": "IBKR shares — Adult A (up to USD 1,000 × 0.82 assumed USD/CHF = CHF 820)", "offerId": "ibkr-investing", "eligiblePersons": 1, "chfPerPerson": 820, "chf": 820, "tag": "variable-not-guaranteed", "_assumption": "USD 1,000 is IBKR's stated maximum; actual amount and eligibility set by IBKR, not guaranteed. CHF conversion at 0.82 USD/CHF is an assumption." },
+          { "item": "IBKR shares — Adult B (up to USD 1,000 × 0.82 assumed USD/CHF = CHF 820)", "offerId": "ibkr-investing", "eligiblePersons": 1, "chfPerPerson": 820, "chf": 820, "tag": "variable-not-guaranteed", "_assumption": "USD 1,000 is IBKR's stated maximum; actual amount and eligibility set by IBKR, not guaranteed. CHF conversion at 0.82 USD/CHF is an assumption." },
+          { "item": "Sunrise Family Benefit — Adult A (CHF 210/year)", "offerId": "sunrise-mobile-family", "eligiblePersons": 1, "chfPerPerson": 210, "chf": 210, "tag": "documented", "_conditions": "Requires a qualifying existing Sunrise subscription on the same bill; Swiss Connect Young excluded. Counting the children's plans as Swiss Connect M is an assumption." },
+          { "item": "Sunrise Family Benefit — Adult B (CHF 210/year)", "offerId": "sunrise-mobile-family", "eligiblePersons": 1, "chfPerPerson": 210, "chf": 210, "tag": "documented", "_conditions": "Requires a qualifying existing Sunrise subscription on the same bill; Swiss Connect Young excluded. Counting the children's plans as Swiss Connect M is an assumption." },
+          { "item": "Sunrise Family Benefit — Child A (CHF 210/year)", "offerId": "sunrise-mobile-family", "eligiblePersons": 1, "chfPerPerson": 210, "chf": 210, "tag": "documented", "_conditions": "Requires a qualifying existing Sunrise subscription on the same bill; Swiss Connect Young excluded. Counting the children's plans as Swiss Connect M is an assumption." },
+          { "item": "Sunrise Family Benefit — Child B (CHF 210/year)", "offerId": "sunrise-mobile-family", "eligiblePersons": 1, "chfPerPerson": 210, "chf": 210, "tag": "documented", "_conditions": "Requires a qualifying existing Sunrise subscription on the same bill; Swiss Connect Young excluded. Counting the children's plans as Swiss Connect M is an assumption." },
+          { "item": "yallo internet — household", "offerId": "yallo-internet", "eligiblePersons": 1, "chfPerPerson": 100, "chf": 100, "tag": "documented" },
+          { "item": "UBS banking — Adult A (CHF 150 KeyClub points, upper tier)", "offerId": "ubs-banking", "eligiblePersons": 1, "chfPerPerson": 150, "chf": 150, "tag": "documented", "_conditions": "Upper tier of the CHF 40–150 refer-a-friend range; tier depends on the package chosen." },
+          { "item": "UBS banking — Adult B (CHF 150 KeyClub points, upper tier)", "offerId": "ubs-banking", "eligiblePersons": 1, "chfPerPerson": 150, "chf": 150, "tag": "documented", "_conditions": "Upper tier of the CHF 40–150 refer-a-friend range; tier depends on the package chosen." },
+          { "item": "Frankly 3a — Adult A (CHF 35 fee voucher)", "offerId": "frankly-3a", "eligiblePersons": 1, "chfPerPerson": 35, "chf": 35, "tag": "documented" },
+          { "item": "Frankly 3a — Adult B (CHF 35 fee voucher)", "offerId": "frankly-3a", "eligiblePersons": 1, "chfPerPerson": 35, "chf": 35, "tag": "documented" },
+          { "item": "Smile home insurance — 1 household contract (CHF 40)", "offerId": "smile-home-insurance", "eligiblePersons": 1, "chfPerPerson": 40, "chf": 40, "tag": "documented" },
+          { "item": "Smile car insurance — Adult A (1 vehicle, CHF 40)", "offerId": "smile-car-insurance", "eligiblePersons": 1, "chfPerPerson": 40, "chf": 40, "tag": "documented" },
+          { "item": "Smile car insurance — Adult B (1 vehicle, CHF 40)", "offerId": "smile-car-insurance", "eligiblePersons": 1, "chfPerPerson": 40, "chf": 40, "tag": "documented" },
+          { "item": "Wise — Adult A (est. CHF 80 saving on transfers)", "offerId": "wise-transfer", "eligiblePersons": 1, "chfPerPerson": 80, "chf": 80, "tag": "estimate" },
+          { "item": "Wise — Adult B (est. CHF 80 saving on transfers)", "offerId": "wise-transfer", "eligiblePersons": 1, "chfPerPerson": 80, "chf": 80, "tag": "estimate" },
+          { "item": "Health insurance — 2 adults: est. saving from suitable model/deductible (CHF 375/adult; not a referral cash benefit)", "offerId": "swica-health", "eligiblePersons": 2, "chfPerPerson": 375, "chf": 750, "tag": "estimate" },
+          { "item": "Health insurance — 2 children: est. saving from suitable model (CHF 75/child; not a referral cash benefit)", "offerId": "swica-health", "eligiblePersons": 2, "chfPerPerson": 75, "chf": 150, "tag": "estimate" }
+        ]
       }
     ],
-    "_note": "IBKR's visitor benefit (up to USD 1,000 in IBKR shares, amount and eligibility set by IBKR) is variable and not guaranteed, so it is excluded from the per-offer eligibility total (year1ChfByDeposit set to 0 in the ibkr-investing entry above). The IBKR line items in the 'strong' and 'maximum' scenarios and the CHF 2,000+ headline have not yet been re-verified against this and should be re-audited before being treated as current. UBS banking is counted at the conservative CHF 40 (lowest/Easy-package) tier of the real CHF 40-150 refer-a-friend range; the previous UBS 3a/pension KeyClub line item was removed in Oct 2026 because that bonus does not exist (UBS confirms CHF 250 only for mortgage referrals, not pension/3a). Health insurance entries document realistic savings from suitable product selection (not a direct cash referral benefit). Review annually or when any provider terms change."
+    "_note": "IBKR's visitor benefit (up to USD 1,000 in IBKR shares, amount and eligibility set by IBKR) is variable and not guaranteed, so it is excluded from the per-offer eligibility total (year1ChfByDeposit set to 0 in the ibkr-investing entry above). The IBKR line items in the 'strong' and 'maximum' scenarios have not yet been re-verified against this and should be re-audited before being treated as current. UBS banking is counted at the conservative CHF 40 (lowest/Easy-package) tier of the real CHF 40-150 refer-a-friend range; the previous UBS 3a/pension KeyClub line item was removed in Oct 2026 because that bonus does not exist (UBS confirms CHF 250 only for mortgage referrals, not pension/3a). Health insurance entries document realistic savings from suitable product selection (not a direct cash referral benefit). The CHF 4,000+ headline (Dec 2026, site owner decision) is documented by the 'ceiling' scenario (CHF 4,130): an upper bound where IBKR is variable and not guaranteed (USD/CHF 0.82 is an assumption), the children's Sunrise plans as M are an assumption, and Wise and health-insurance lines are estimates. Review annually or when any provider terms change."
   },
 
   "globalDisclosurePolicy": {
