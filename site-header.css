@@ -24,3 +24,5 @@ header.site-header a:focus-visible,header.site-header button:focus-visible,.mobi
 /* language switch: same look on every page, even where a page's own inline styles restyle .lang-btn */
 header.site-header .nav-lang .lang-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(247,245,240,0.7);padding:4px 9px;border-radius:100px;font-size:0.7rem;font-weight:400;line-height:1.4;}
 header.site-header .nav-lang .lang-btn.active,header.site-header .nav-lang .lang-btn:hover{background:var(--red,#D0021B);border-color:var(--red,#D0021B);color:#fff;}
+/* home KK switch (scripts/kk-home-config.mjs): hidden elements stay hidden even where a class sets display */
+[data-kk-home][hidden]{display:none !important;}

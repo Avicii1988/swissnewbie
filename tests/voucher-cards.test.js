@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, listPages, pagePath, langOf } from '../scripts/build-header.mjs';
-import { apply, cardKind, NOTES, CSS_LINK, pairOrder } from '../scripts/voucher-notes.mjs';
+import { apply, cardKind, NOTES, CSS_LINK, pairOrder, SUNRISE_INTERNET } from '../scripts/voucher-notes.mjs';
 
 const pages = listPages().filter((rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('class="vg-card'));
 const cards = (h) => [...h.matchAll(/<div class="vg-card[\s\S]*?class="vg-disclosure">[^<]*<\/div>/g)].map((m) => m[0]);
@@ -24,6 +24,11 @@ for (const rel of pages) {
       const key = kind.startsWith('smile') ? 'smile' : kind;
       assert.ok(c.includes(`<div class="vg-reward-note">${NOTES[key][lang]}</div>`), `${kind}: benefit text`);
       assert.match(c, /class="vg-disclosure">(Ad|Anzeige|Annonce)</);
+      if (kind === 'sunrise-internet') {
+        // offers.json: the 50% Family Benefit is mobile-only; no CHF figure is sourced for internet
+        assert.doesNotMatch(c, /50\s?%|CHF 540/, `${rel}: Sunrise Internet card must not claim 50% or CHF 540`);
+        assert.ok(c.includes(SUNRISE_INTERNET.reward[lang]), `${rel}: Sunrise Internet headline`);
+      }
     }
   });
 }

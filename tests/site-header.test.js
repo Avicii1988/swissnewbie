@@ -67,3 +67,18 @@ test('checklist buttons on hub and guide pages scroll to the checklist', () => {
     }
   }
 });
+
+test('home phone menu lists the 13 checklist categories (and other pages do not)', async () => {
+  const { CHECKLIST_SECTIONS } = await import('../scripts/build-header.mjs');
+  assert.equal(CHECKLIST_SECTIONS.length, 13);
+  for (const rel of ['index.html', 'de/index.html', 'fr/index.html']) {
+    const h = read(rel); const L = langOf(pagePath(rel));
+    const drawer = h.slice(h.indexOf('id="mobileNav"'), h.indexOf('<header class="site-header">'));
+    for (const [id, lab] of CHECKLIST_SECTIONS) {
+      assert.ok(drawer.includes(`<a class="mnd-link" href="#acc-${id}" data-nav-close data-acc="${id}">${lab[L]}</a>`), `${rel}: ${id}`);
+      assert.ok(h.includes(`id="acc-${id}"`), `${rel}: #acc-${id} exists`);
+    }
+    assert.ok(drawer.includes('id="mndGuides"'), `${rel}: Guides group kept`);
+  }
+  assert.doesNotMatch(read('finance/index.html'), /data-acc=/);
+});

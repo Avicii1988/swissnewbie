@@ -64,6 +64,13 @@
         if (t.classList.contains('active')) setGroup(true);
         t.addEventListener('click', function () { setGroup(t.getAttribute('aria-expanded') !== 'true'); });
       });
+      // home phone menu: checklist category -> open its accordion (as the old home menu did)
+      drawer.querySelectorAll('[data-acc]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var id = a.getAttribute('data-acc');
+          if (typeof window.openAccordion === 'function') setTimeout(function () { window.openAccordion(id); }, 100);
+        });
+      });
     }
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;

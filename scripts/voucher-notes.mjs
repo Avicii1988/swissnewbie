@@ -23,74 +23,74 @@ export const CSS_LINK = '<link rel="stylesheet" href="/voucher-cards.css">';
 
 export const NOTES = {
   swica: {
-    en: 'Request a personal health insurance consultation with SWICA. The button takes you to the external SWICA website, where you can send your request.',
-    de: 'Fordere bei SWICA eine persönliche Krankenversicherungsberatung an. Der Button führt dich auf die externe SWICA-Website, wo du deine Anfrage stellst.',
-    fr: 'Demandez un conseil personnalisé en assurance maladie auprès de SWICA. Le bouton vous mène au site externe de SWICA, où vous envoyez votre demande.'
+    en: 'Get personal health insurance advice from SWICA. Tap the button and send your request on the SWICA website.',
+    de: 'Hol dir eine persönliche Krankenversicherungsberatung bei SWICA. Tippe auf den Button und sende deine Anfrage direkt auf der SWICA-Website.',
+    fr: 'Obtenez un conseil personnalisé en assurance maladie chez SWICA. Cliquez sur le bouton et envoyez votre demande sur le site de SWICA.'
   },
   'sunrise-mobile': {
-    en: '50% Family Benefit on additional Swiss Connect mobile subscriptions. Qualifying Swiss Connect subscription; final benefit shown by Sunrise.',
-    de: '50% Family Benefit auf zusätzliche Swiss Connect Mobilabos. Gilt für berechtigte Swiss Connect Abos; den definitiven Vorteil zeigt Sunrise an.',
-    fr: "50% Family Benefit sur les abonnements mobiles Swiss Connect supplémentaires. Valable pour les abonnements Swiss Connect éligibles ; l'avantage définitif est indiqué par Sunrise."
+    en: 'Save 50% on additional Swiss Connect mobile subscriptions with the Family Benefit. Valid for qualifying subscriptions; Sunrise shows your final benefit.',
+    de: 'Spare 50% auf zusätzliche Swiss Connect Mobilabos mit dem Family Benefit. Gilt für berechtigte Abos; deinen definitiven Vorteil zeigt Sunrise.',
+    fr: 'Économisez 50% sur les abonnements mobiles Swiss Connect supplémentaires avec le Family Benefit. Valable pour les abonnements éligibles ; Sunrise affiche votre avantage final.'
   },
   'sunrise-internet': {
-    en: 'Referral pricing on home internet from Sunrise. Preferential pricing + one-off credit shown at checkout by Sunrise.',
-    de: 'Empfehlungspreise für Heim-Internet von Sunrise. Vorzugspreis und einmalige Gutschrift zeigt Sunrise beim Checkout an.',
-    fr: 'Tarif de parrainage pour internet à domicile chez Sunrise. Le prix préférentiel et le crédit unique sont indiqués par Sunrise lors de la commande.'
+    en: 'Get referral pricing on Sunrise home internet plus a one-off credit. Sunrise shows both at checkout.',
+    de: 'Hol dir den Empfehlungspreis für Sunrise Heim-Internet plus eine einmalige Gutschrift. Sunrise zeigt beides beim Checkout.',
+    fr: "Profitez du tarif de parrainage pour internet Sunrise et d'un crédit unique. Sunrise affiche les deux lors de la commande."
   },
   ibkr: {
-    en: 'Open a new Interactive Brokers account via the referral link. The share reward and its conditions are set by IBKR; terms on IBKR.com apply.',
-    de: 'Eröffne über den Empfehlungslink ein neues Konto bei Interactive Brokers. Die Aktienprämie und ihre Bedingungen legt IBKR fest; es gelten die Bedingungen auf IBKR.com.',
-    fr: "Ouvrez un nouveau compte Interactive Brokers via le lien de parrainage. La prime en actions et ses conditions sont fixées par IBKR ; les conditions sur IBKR.com s'appliquent."
+    en: 'Start investing with a new Interactive Brokers account via our referral link. IBKR sets your share reward and its conditions; terms on IBKR.com apply.',
+    de: 'Starte mit einem neuen Interactive-Brokers-Konto über unseren Empfehlungslink ins Investieren. Deine Aktienprämie und ihre Bedingungen legt IBKR fest; es gelten die Bedingungen auf IBKR.com.',
+    fr: "Lancez-vous avec un nouveau compte Interactive Brokers via notre lien de parrainage. IBKR fixe votre prime en actions et ses conditions ; les conditions sur IBKR.com s'appliquent."
   },
   ubs: {
-    en: 'Open a new UBS Personal Account and enter the referral code to receive 40-150 KeyClub points. The number of points depends on the UBS credit card issued; redeemable in the KeyClub eStore.',
-    de: 'Eröffne ein neues Privatkonto bei UBS und gib den Empfehlungscode ein, um 40-150 KeyClub-Punkte zu erhalten. Die Punktzahl hängt von der ausgestellten UBS-Kreditkarte ab; im KeyClub eStore einlösbar.',
-    fr: 'Ouvrez un nouveau compte privé UBS et saisissez le code de parrainage pour recevoir 40-150 points KeyClub. Le nombre de points dépend de la carte de crédit UBS émise ; utilisable dans le KeyClub eStore.'
+    en: 'Collect 40-150 KeyClub points with a new UBS Personal Account and the referral code. Your UBS credit card sets the points; redeem them in the KeyClub eStore.',
+    de: 'Sammle 40-150 KeyClub-Punkte mit einem neuen UBS Privatkonto und dem Empfehlungscode. Die Punktzahl hängt von deiner UBS-Kreditkarte ab; einlösen kannst du sie im KeyClub eStore.',
+    fr: 'Gagnez 40-150 points KeyClub avec un nouveau compte privé UBS et le code de parrainage. Votre carte de crédit UBS détermine le nombre de points ; à utiliser dans le KeyClub eStore.'
   },
   neon: {
-    en: 'For new neon customers: open your account via the referral link or code. Check the current neon welcome offer before you sign up.',
-    de: 'Für neue neon-Kundinnen und -Kunden: Eröffne dein Konto über den Empfehlungslink oder -code. Prüfe vor der Anmeldung das aktuelle neon Willkommensangebot.',
-    fr: "Pour les nouveaux clients neon : ouvrez votre compte via le lien ou le code de parrainage. Vérifiez l'offre de bienvenue neon actuelle avant de vous inscrire."
+    en: 'Open your neon account via the referral link or code. New to neon? Check the current welcome offer before you sign up.',
+    de: 'Eröffne dein neon-Konto über den Empfehlungslink oder -code. Neu bei neon? Prüfe vor der Anmeldung das aktuelle Willkommensangebot.',
+    fr: "Ouvrez votre compte neon via le lien ou le code de parrainage. Nouveau chez neon ? Vérifiez l'offre de bienvenue actuelle avant de vous inscrire."
   },
   wise: {
-    en: 'Save the Wise fee on your first eligible transfer. For new Wise customers; the exact amount is shown by Wise.',
-    de: 'Spare die Wise-Gebühr bei deiner ersten berechtigten Überweisung. Für neue Wise-Kundinnen und -Kunden; den genauen Betrag zeigt Wise.',
-    fr: 'Économisez les frais Wise sur votre premier virement éligible. Pour les nouveaux clients Wise ; le montant exact est indiqué par Wise.'
+    en: 'Send your first eligible transfer without the Wise fee. For new Wise customers; Wise shows the exact amount.',
+    de: 'Sende deine erste berechtigte Überweisung ohne Wise-Gebühr. Für neue Wise-Kundinnen und -Kunden; den genauen Betrag zeigt Wise.',
+    fr: 'Envoyez votre premier virement éligible sans frais Wise. Pour les nouveaux clients Wise ; Wise indique le montant exact.'
   },
   frankly: {
-    en: 'CHF 35 fee voucher for new Frankly customers via the referral link or code. Redeem it within 48h of opening your account.',
-    de: 'CHF 35 Gebührengutschein für neue Frankly-Kundinnen und -Kunden über den Empfehlungslink oder -code. Löse ihn innerhalb von 48h nach der Kontoeröffnung ein.',
-    fr: "Bon de CHF 35 sur les frais pour les nouveaux clients Frankly via le lien ou le code de parrainage. À utiliser dans les 48h suivant l'ouverture du compte."
+    en: 'Grab a CHF 35 fee voucher as a new Frankly customer via the referral link or code. Redeem it within 48h of opening your account.',
+    de: 'Sichere dir als neue Frankly-Kundin oder neuer Frankly-Kunde einen CHF 35 Gebührengutschein über den Empfehlungslink oder -code. Löse ihn innerhalb von 48h nach der Kontoeröffnung ein.',
+    fr: "Profitez d'un bon de CHF 35 sur les frais en tant que nouveau client Frankly, via le lien ou le code de parrainage. À utiliser dans les 48h suivant l'ouverture du compte."
   },
   smile: {
-    en: 'CHF 40 for you: 3,400 Smile points after an eligible contract via the invitation link. The points are awarded after the policy starts.',
-    de: 'CHF 40 für dich: 3.400 Smile-Punkte nach einem berechtigten Vertrag über den Einladungslink. Die Punkte werden nach Policenbeginn gutgeschrieben.',
-    fr: "CHF 40 pour vous : 3.400 points Smile après un contrat éligible via le lien d'invitation. Les points sont crédités après le début de la police."
+    en: 'Earn 3,400 Smile points (CHF 40) with an eligible contract via the invitation link. Smile credits the points once your policy starts.',
+    de: 'Hol dir 3.400 Smile-Punkte (CHF 40) mit einem berechtigten Vertrag über den Einladungslink. Smile schreibt dir die Punkte nach Policenbeginn gut.',
+    fr: "Gagnez 3.400 points Smile (CHF 40) avec un contrat éligible via le lien d'invitation. Smile crédite les points après le début de votre police."
   },
   'yallo-mobile': {
-    en: 'Up to CHF 50 for a mobile plan via the referral link. The amount depends on the plan and successful online activation.',
-    de: 'Bis zu CHF 50 für ein Mobilabo über den Empfehlungslink. Der Betrag hängt vom Tarif und von der erfolgreichen Online-Aktivierung ab.',
-    fr: "Jusqu'à CHF 50 pour un forfait mobile via le lien de parrainage. Le montant dépend du forfait et de l'activation en ligne réussie."
+    en: 'Get up to CHF 50 for a yallo mobile plan via the referral link. The amount depends on your plan and a successful online activation.',
+    de: 'Hol dir bis zu CHF 50 für ein yallo Mobilabo über den Empfehlungslink. Der Betrag hängt vom Tarif und der erfolgreichen Online-Aktivierung ab.',
+    fr: "Obtenez jusqu'à CHF 50 pour un forfait mobile yallo via le lien de parrainage. Le montant dépend du forfait et de l'activation en ligne réussie."
   },
   'yallo-internet': {
-    en: 'Up to CHF 100 for a home internet plan via the referral link. The amount depends on successful online activation.',
-    de: 'Bis zu CHF 100 für ein Internetabo über den Empfehlungslink. Der Betrag hängt von der erfolgreichen Online-Aktivierung ab.',
-    fr: "Jusqu'à CHF 100 pour un forfait internet via le lien de parrainage. Le montant dépend de l'activation en ligne réussie."
+    en: 'Get up to CHF 100 for a yallo home internet plan via the referral link. The amount depends on a successful online activation.',
+    de: 'Hol dir bis zu CHF 100 für ein yallo Internetabo über den Empfehlungslink. Der Betrag hängt von der erfolgreichen Online-Aktivierung ab.',
+    fr: "Obtenez jusqu'à CHF 100 pour un forfait internet yallo via le lien de parrainage. Le montant dépend de l'activation en ligne réussie."
   },
   mobility: {
-    en: 'Sign up for Mobility car sharing via the referral link. The visitor benefit is shown by Mobility; check the Mobility app for the current offer.',
-    de: 'Melde dich über den Empfehlungslink bei Mobility Carsharing an. Den Besucher-Vorteil zeigt Mobility an; das aktuelle Angebot findest du in der Mobility-App.',
-    fr: "Inscrivez-vous à l'autopartage Mobility via le lien de parrainage. L'avantage visiteur est indiqué par Mobility ; consultez l'app Mobility pour l'offre actuelle."
+    en: 'Join Mobility car sharing via the referral link. Mobility shows your visitor benefit; check the Mobility app for the current offer.',
+    de: 'Steig über den Empfehlungslink bei Mobility Carsharing ein. Deinen Besucher-Vorteil zeigt Mobility; das aktuelle Angebot findest du in der Mobility-App.',
+    fr: "Rejoignez l'autopartage Mobility via le lien de parrainage. Mobility affiche votre avantage visiteur ; l'offre actuelle est dans l'app Mobility."
   },
   manor: {
-    en: "Fashion, home, beauty &amp; electronics, with sales all year. There is no extra SwissNewbie bonus: you shop at Manor's regular prices and sales.",
-    de: 'Mode, Wohnen, Beauty &amp; Elektronik, das ganze Jahr im Sale. Es gibt keinen zusätzlichen SwissNewbie-Bonus: Du kaufst zu den regulären Preisen und Sales von Manor ein.',
-    fr: "Mode, maison, beauté et électronique, en promo toute l'année. Pas de bonus SwissNewbie supplémentaire : vous achetez aux prix et soldes habituels de Manor."
+    en: "Shop fashion, home, beauty &amp; electronics at Manor, with sales all year. No extra SwissNewbie bonus: you pay Manor's regular prices and sales.",
+    de: 'Shoppe Mode, Wohnen, Beauty &amp; Elektronik bei Manor, mit Sales das ganze Jahr. Kein zusätzlicher SwissNewbie-Bonus: Du zahlst die regulären Preise und Sales von Manor.',
+    fr: "Achetez mode, maison, beauté et électronique chez Manor, avec des soldes toute l'année. Pas de bonus SwissNewbie supplémentaire : vous payez les prix et soldes habituels de Manor."
   },
   css: {
-    en: 'Home contents, liability, travel &amp; buildings insurance from CSS. Request a quote with one quick form.',
-    de: 'Hausrat-, Haftpflicht-, Reise- und Gebäudeversicherung von CSS. Fordere mit einem kurzen Formular eine Offerte an.',
-    fr: 'Assurance ménage, RC privée, voyage et bâtiment de CSS. Demandez une offre avec un seul formulaire.'
+    en: 'Protect your home contents, liability, travel &amp; buildings with CSS. Request your quote with one quick form.',
+    de: 'Sichere Hausrat, Haftpflicht, Reisen und Gebäude bei CSS ab. Fordere deine Offerte mit einem kurzen Formular an.',
+    fr: 'Protégez ménage, RC privée, voyages et bâtiment avec CSS. Demandez votre offre avec un seul formulaire.'
   }
 };
 
@@ -135,9 +135,22 @@ function childCards(grid) {
   return cards;
 }
 
+// Sunrise Internet & TV: offers.json (sunrise-internet._benefitNote) says the 50% Family Benefit is mobile-only
+// and gives no CHF figure for internet, so the headline and button only state referral pricing + one-off credit.
+export const SUNRISE_INTERNET = {
+  reward: { en: 'Referral pricing + one-off credit', de: 'Empfehlungspreis + einmalige Gutschrift', fr: 'Tarif de parrainage + crédit unique' },
+  cta: { en: 'Check my Sunrise deal →', de: 'Mein Sunrise-Angebot prüfen →', fr: 'Voir mon offre Sunrise →' } // offers.json ctaText
+};
+function fixSunriseInternet(card, lang) {
+  return card
+    .replace(/(<div class="vg-reward">)(🌐 )?[^<]*(<\/div>)/, (m, a, icon, z) => a + (icon || '') + SUNRISE_INTERNET.reward[lang] + z)
+    .replace(/(<a\b[^>]*class="vg-link"[^>]*>)([^<]*)(<\/a>)/, (m, a, t, z) => (/50\s?%/.test(t) ? a + SUNRISE_INTERNET.cta[lang] + z : m));
+}
+
 export function setNote(card, lang) {
   const key = noteKey(cardKind(card));
   if (!key || !NOTES[key]) return card;
+  if (key === 'sunrise-internet') card = fixSunriseInternet(card, lang);
   const note = `<div class="vg-reward-note">${NOTES[key][lang]}</div>`;
   // replace plain notes; a note with a source link (e.g. the Comparis ranking) stays, after the new text
   const c = card.replace(/<div class="vg-reward-note">((?:(?!<\/div>)[\s\S])*?)<\/div>/g, (m, inner) => (/<a\b/.test(inner) && inner !== NOTES[key][lang] ? m : ''));
