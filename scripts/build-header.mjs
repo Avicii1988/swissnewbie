@@ -76,7 +76,8 @@ const TOPICS = [
   ['📡', { en: 'eSIM in Switzerland', de: 'eSIM in der Schweiz', fr: 'eSIM en Suisse' }, { en: '/esim-switzerland/', de: '/de/esim-schweiz/', fr: '/fr/esim-suisse/' }],
   ['🚆', { en: 'Public Transport', de: 'Öffentlicher Verkehr', fr: 'Transports publics' }, same('public-transport')],
   ['🛒', { en: 'Groceries', de: 'Lebensmittel', fr: 'Alimentation' }, same('groceries')],
-  ['⚖️', { en: 'Legal Help', de: 'Rechtliche Hilfe', fr: 'Aide juridique' }, { en: '/legal-help-switzerland/', de: '/de/rechtliche-hilfe-schweiz/', fr: '/fr/aide-juridique-suisse/' }]
+  ['⚖️', { en: 'Legal Help', de: 'Rechtliche Hilfe', fr: 'Aide juridique' }, { en: '/legal-help-switzerland/', de: '/de/rechtliche-hilfe-schweiz/', fr: '/fr/aide-juridique-suisse/' }],
+  ['🤝', { en: 'Making Friends', de: 'Freunde finden', fr: 'Se faire des amis' }, { en: '/making-friends-switzerland/', de: '/de/freunde-finden-schweiz/', fr: '/fr/se-faire-des-amis-suisse/' }]
 ];
 const VOUCHERS = { en: '/vouchers/', de: '/de/vouchers/', fr: '/fr/vouchers/' };
 const LOGO = '<span class="logo-cow">🐄</span>Swiss<span>Newbie</span>';
