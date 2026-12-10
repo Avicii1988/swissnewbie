@@ -9,9 +9,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-// Every content page listed in the sitemap (88 at the time of writing).
+// Every content page listed in the sitemap (88 at the time of writing). SwissNewbie Private
+// (/private/) has its own design, header and footer by design: covered by tests/private.test.js.
 const PAGES = [...read('sitemap.xml').matchAll(/<loc>https:\/\/www\.swissnewbie\.ch\/([^<]*)<\/loc>/g)]
-  .map((m) => (m[1] ? m[1] + 'index.html' : 'index.html'));
+  .map((m) => (m[1] ? m[1] + 'index.html' : 'index.html'))
+  .filter((p) => !p.startsWith('private/'));
 const langOf = (p) => (p.startsWith('de/') ? 'de' : p.startsWith('fr/') ? 'fr' : 'en');
 const isHome = (p) => /^(de\/|fr\/)?index\.html$/.test(p);
 

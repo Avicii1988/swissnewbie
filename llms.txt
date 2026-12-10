@@ -56,9 +56,23 @@ The site also lists verified referral/voucher codes for Swiss providers (banking
 - [Voucher codes](https://www.swissnewbie.ch/vouchers/): All current SwissNewbie referral/voucher codes in one place.
 - [Referral & affiliate policy](https://www.swissnewbie.ch/referral-policy/): Full disclosure of how SwissNewbie's referral links and codes work.
 
+## SwissNewbie Private (English only)
+
+A separate premium section for international buyers of prime property in Switzerland, under `/private/`. English only - no German or French versions.
+
+- [SwissNewbie Private](https://www.swissnewbie.ch/private/): Hub - private property guidance for international buyers in Switzerland.
+- [Lex Koller explained](https://www.swissnewbie.ch/private/lex-koller-explained/): What non-residents, B, C and G permit holders may buy; holiday homes, commercial property, Second Homes Act (20% threshold). Not legal advice.
+- [Financing as a foreign buyer](https://www.swissnewbie.ch/private/mortgage-for-foreigners-switzerland/): How L/B/C permits affect a mortgage, documents banks ask for, timing after arrival; 20% own funds, one-third affordability rule (indicative).
+- [Buying property in Zug](https://www.swissnewbie.ch/private/buy-property-zug/): Market character, buyers, process, Lex Koller, closing costs.
+- [Buying property on Lake Zurich](https://www.swissnewbie.ch/private/buy-property-lake-zurich/): Küsnacht/Zollikon, Kilchberg/Thalwil and the Rapperswil side.
+- [Buying property in Geneva](https://www.swissnewbie.ch/private/buy-property-geneva/): Tight market, notary, Lex Koller, closing costs.
+- [Buying property in Ticino](https://www.swissnewbie.ch/private/buy-property-ticino/): Holiday homes, Lex Koller permits for persons abroad, Second Homes Act.
+- [Closing costs by canton](https://www.swissnewbie.ch/private/property-purchase-costs-switzerland/): Transfer taxes vs. land-register levies; rates shown only where verified against a current official canton source (cited per row).
+- [Property budget calculator](https://www.swissnewbie.ch/private/property-budget-calculator/): Own funds, affordability and closing costs with editable assumptions. Indicative only - not financial advice.
+
 ## Language variants
 
-Every guide above exists in German and French at the equivalent URL:
+Every guide above, except the SwissNewbie Private pages, exists in German and French at the equivalent URL:
 - German: prefix path with `/de/` (e.g. `https://www.swissnewbie.ch/de/health-insurance-switch/`)
 - French: prefix path with `/fr/` (e.g. `https://www.swissnewbie.ch/fr/health-insurance-switch/`)
 

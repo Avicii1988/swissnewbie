@@ -165,11 +165,15 @@ export function headerRegion(html) {
   return null;
 }
 
+// /private (SwissNewbie Private) has its own header by design: never gets the main-site header.
+export const OWN_HEADER_DIRS = ['private'];
+
 export function listPages() {
   const out = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+      if (dir === ROOT && OWN_HEADER_DIRS.includes(e.name)) continue;
       const f = path.join(dir, e.name);
       if (e.isDirectory()) walk(f); else if (e.name === 'index.html') out.push(path.relative(ROOT, f));
     }
