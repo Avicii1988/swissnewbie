@@ -2,17 +2,18 @@
   "reviewDate": "2026-11-26",
   "pageOverrides": {
     "2026-12-11": [
-      "private", "private/lex-koller-explained", "private/mortgage-for-foreigners-switzerland", "private/buy-property-zug", "private/buy-property-lake-zurich", "private/buy-property-geneva", "private/buy-property-ticino", "private/property-purchase-costs-switzerland", "private/property-budget-calculator"
+      "private", "private/lex-koller-explained", "private/mortgage-for-foreigners-switzerland", "private/buy-property-zug", "private/buy-property-lake-zurich", "private/buy-property-geneva", "private/buy-property-ticino", "private/property-purchase-costs-switzerland", "private/property-budget-calculator",
+      "mobile-plan-comparison-switzerland", "de/mobilfunkanbieter-vergleich-schweiz", "fr/comparatif-operateurs-mobiles-suisse",
+      "mobile-internet", "de/mobile-internet", "fr/mobile-internet"
     ],
     "2026-12-10": [
       "making-friends-switzerland", "de/freunde-finden-schweiz", "fr/se-faire-des-amis-suisse"
     ],
     "2026-12-03": [
-      "mobile-plan-comparison-switzerland", "de/mobilfunkanbieter-vergleich-schweiz", "fr/comparatif-operateurs-mobiles-suisse",
       "health-insurance-switch", "de/health-insurance-switch", "fr/health-insurance-switch",
       "health-insurance", "de/health-insurance",
       "health-insurance-expats-switzerland", "de/krankenkasse-expats-schweiz",
-      "insurance", "finance", "credit-cards-switzerland", "mobile-internet", "switch-mobile-internet-switzerland",
+      "insurance", "finance", "credit-cards-switzerland", "switch-mobile-internet-switzerland",
       "best-broker-expats-switzerland", "de/bester-broker-expats-schweiz", "fr/meilleur-courtier-expatries-suisse",
       "interactive-brokers-switzerland", "de/interactive-brokers-schweiz",
       "de/permits", "de/permits/b-permit", "de/permits/sick-note", "de/permits/arrival-card",
