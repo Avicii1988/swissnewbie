@@ -21,7 +21,7 @@
     ['interactive-brokers',/interactive[\s-]*brokers|\bibkr\b/],['sunrise',/\bsunrise\b/],['swisscom',/\bswisscom\b/],
     ['salt',/\bsalt\b/],['wingo',/\bwingo\b/],['yallo',/\byallo\b/],['spusu',/\bspusu\b/],['lidl-connect',/\blidl[\s-]*connect\b/],
     ['swica',/\bswica\b/],['css',/\bcss\b/],['ubs',/\bubs\b/],['frankly',/\bfrankly\b/],['neon',/\bneon\b/],['yuh',/\byuh\b/],
-    ['viac',/\bviac\b/],['wise',/\bwise\b/],['smile',/\bsmile\b/],['mobility',/\bmobility\b/],['manor',/\bmanor\b/]
+    ['viac',/\bviac\b/],['wise',/\bwise\b/],['smile',/\bsmile\b/],['mobility',/\bmobility\b/],['manor',/\bmanor\b/],['roamfly',/\broamfly\b/]
   ];
   function cardOf(el){return el&&el.closest?el.closest('.vg-card,.dc-card,.voucher-strip'):null;}
   function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():'';}

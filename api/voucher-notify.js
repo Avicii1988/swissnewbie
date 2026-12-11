@@ -26,7 +26,7 @@ const LANGS = new Set(['en', 'de', 'fr']);
 export const ALLOWED_CODES = new Set([
   // data-voucher-id
   'CFSH8W', 'JAN533A2', 'css-quote-request', 'ibkr-investing-referral', 'manor-adtraction-referral',
-  'mobility-carsharing-referral', 'refjf7c46', 'sunrise-internet-tv-referral', 'sunrise-mobile-family-referral',
+  'mobility-carsharing-referral', 'refjf7c46', 'roamfly-esim-referral','sunrise-internet-tv-referral', 'sunrise-mobile-family-referral',
   'swica-health-referral', 'ubs-banking-referral', 'wise-transfer-referral', 'yallo-internet-referral',
   'yallo-mobile-referral',
   // copyCode() literal without data-voucher-id
