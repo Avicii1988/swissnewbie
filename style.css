@@ -258,32 +258,21 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 .hub-topic-body .hub-card{border-radius:8px;padding:16px;}
 .hub-topic-body .topic-section-title{margin-bottom:16px;}
 .hub-topic-body .hub-card-tag{align-self:flex-start;}
-/* Warm hub design (gh2-*): guide articles only, opt-in via the gh2-* classes */
-.guide-hero.gh2-hero{background:linear-gradient(160deg,#F0EBE3,#F7F5F0 70%);color:var(--ink);}
-.guide-hero.gh2-hero .gh2-badge{display:inline-flex;align-items:center;gap:10px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:18px;padding:5px 14px 5px 5px;color:#45403D;letter-spacing:0.08em;line-height:1.4;}
-.gh2-chip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:42px;height:42px;border-radius:13px;background:var(--red);}
-.gh2-chip svg{display:block;}
-.guide-hero.gh2-hero h1{color:var(--ink);}
+/* Guide hub design (gh2-*): guide articles only, opt-in via the gh2-* classes; dark hero as on Legal Help */
+.guide-hero.gh2-hero{position:relative;overflow:hidden;background:#1a1a1a;color:var(--white);}
+.guide-hero.gh2-hero::before{content:'';position:absolute;top:-90px;right:6%;width:min(420px,90vw);height:420px;background:radial-gradient(circle,rgba(208,2,27,0.14) 0%,transparent 65%);pointer-events:none;}
+.guide-hero.gh2-hero>*{position:relative;}
+.guide-hero.gh2-hero .gh2-badge{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:rgba(208,2,27,0.15);border:1px solid rgba(208,2,27,0.3);border-radius:14px;padding:4px 12px 4px 4px;color:var(--red-light);letter-spacing:0.08em;line-height:1.4;}
+.guide-hero.gh2-hero .gh2-badge>span:last-child{min-width:0;overflow-wrap:anywhere;}
+.gh2-chip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border-radius:8px;background:var(--red);}
+.gh2-chip svg{display:block;width:14px;height:14px;}
+.guide-hero.gh2-hero h1{color:var(--white);overflow-wrap:break-word;hyphens:auto;}
 .guide-hero.gh2-hero h1 em{color:inherit;font-style:normal;}
-.gh2-accent{color:var(--red);font-style:italic;font-family:'Fraunces',serif;font-weight:600;}
-.guide-hero.gh2-hero .guide-hero-desc{color:#45403D;}
-.guide-hero.gh2-hero .guide-hero-desc strong{color:var(--ink);}
-.guide-hero.gh2-hero .guide-for-whom{background:#fff;border:1px solid var(--border);color:#45403D;}
-.guide-hero.gh2-hero .guide-for-whom strong{color:var(--ink);}
+.guide-hero.gh2-hero .gh2-accent{color:var(--red-light);font-style:italic;font-family:'Fraunces',serif;font-weight:600;}
+.guide-hero.gh2-hero .guide-hero-desc{color:rgba(247,245,240,0.86);}
+.guide-hero.gh2-hero .guide-hero-desc strong{color:#fff;}
 .author-box.gh2-author{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 18px rgba(26,26,26,0.06);}
 .gh2-figure{max-width:860px;margin:0 auto 12px;}
 .gh2-figure img{display:block;width:100%;height:auto;border-radius:17px;border:1px solid var(--border);}
 .gh2-credit{margin-top:8px;font-size:0.72rem;line-height:1.5;color:var(--muted);}
 .gh2-credit a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
-.gh2-jump{max-width:860px;margin:20px auto 28px;background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden;}
-.gh2-jump summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;cursor:pointer;list-style:none;font-weight:600;font-size:0.92rem;color:var(--ink);}
-.gh2-jump summary::-webkit-details-marker{display:none;}
-.gh2-jump summary::marker{content:"";}
-.gh2-pm::before{content:"+";display:inline-block;width:1em;text-align:center;font-size:1.2rem;line-height:1;color:var(--ink);}
-.gh2-jump[open] .gh2-pm::before{content:"\2212";}
-.gh2-jump-list{list-style:none;margin:0;padding:0;}
-.gh2-jump-list li{border-top:1px solid var(--border);}
-.gh2-jump-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;color:var(--ink);text-decoration:none;font-size:0.9rem;}
-.gh2-arrow{color:var(--red);font-size:0.85rem;flex-shrink:0;}
-.gh2-wrap{max-width:860px;margin:0 auto;padding:0 5vw;}
-.gh2-wrap .gh2-jump{margin-bottom:0;}
