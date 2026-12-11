@@ -54,7 +54,9 @@ for (const [lang, p] of Object.entries(PAGES)) {
     assert.equal(faq.mainEntity.length, 5);
     assert.equal((main.match(/class="faq-item"/g) || []).length, 5, 'visible FAQ matches the schema');
     for (const q of faq.mainEntity) assert.ok(main.includes(q.name.replace(/'/g, "'")) || text.includes(q.name), q.name);
-    assert.match(main, lang === 'de' ? /Zuletzt überprüft: <strong>Dezember 2026/ : lang === 'fr' ? /Dernière vérification : <strong>décembre 2026/ : /Last reviewed: <strong>December 2026/);
+    assert.match(main, lang === 'de' ? /Aktualisiert: <strong>Dezember 2026/ : lang === 'fr' ? /Mis à jour : <strong>décembre 2026/ : /Last updated: <strong>December 2026/);
+    assert.match(main, /color:var\(--ink\);">SwissNewbie<\/div>/, 'neutral SwissNewbie byline');
+    assert.doesNotMatch(html, /Lena|Keller|Specialist|Spezialist|Spécialiste|reviewed|überprüft|vérification|>LK</, 'no named reviewer or review claim');
   });
 
   test(`${p.slug}: only dossier numbers, exact citizenship wording, sources cited`, () => {
