@@ -276,3 +276,34 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 .gh2-figure img{display:block;width:100%;height:auto;border-radius:17px;border:1px solid var(--border);}
 .gh2-credit{margin-top:8px;font-size:0.72rem;line-height:1.5;color:var(--muted);}
 .gh2-credit a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
+
+/* Guide visual pilot (lower contents block only): de/mobilplan-schweiz, de/erste-90-tage-schweiz, de/permits/b-permit */
+.guide-visual-pilot{max-width:860px;margin:28px auto 32px;background:var(--warm);border:1px solid var(--border);border-radius:14px;padding:20px 16px;}
+.guide-visual-pilot .gvp-title{font-family:'Fraunces',serif;font-size:1.12rem;font-weight:600;line-height:1.3;color:var(--ink);margin:0 0 6px;}
+.guide-visual-pilot .gvp-text{font-size:0.86rem;line-height:1.55;color:#5A5550;margin:0 0 14px;}
+.guide-visual-pilot .gvp-kicker{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7A5A3F;margin:0 0 10px;}
+.guide-visual-pilot ul,.guide-visual-pilot ol{list-style:none;margin:0;padding:0;}
+.guide-visual-pilot a{color:var(--ink);text-decoration:none;}
+.guide-visual-pilot a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:10px;}
+.guide-visual-pilot .gvp-arrow{flex-shrink:0;margin-left:auto;color:var(--red);font-size:1rem;line-height:1;}
+.guide-visual-pilot .gvp-chip,.guide-visual-pilot .gvp-dot{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:9px;background:#F3E1D3;border:1px solid #E6CDB8;color:#7A3B1F;font-size:0.8rem;font-weight:700;line-height:1;}
+.guide-visual-pilot .gvp-cards{display:grid;grid-template-columns:1fr;gap:10px;}
+.guide-visual-pilot .gvp-card{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;}
+.guide-visual-pilot .gvp-card:hover{border-color:var(--red);}
+.guide-visual-pilot .gvp-card-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.guide-visual-pilot .gvp-card-title{font-weight:600;font-size:0.95rem;line-height:1.3;}
+.guide-visual-pilot .gvp-card-sub{font-size:0.8rem;line-height:1.4;color:#5A5550;overflow-wrap:anywhere;}
+.guide-visual-pilot .gvp-more-title{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px;}
+.guide-visual-pilot .gvp-more li+li{border-top:1px solid var(--border);}
+.guide-visual-pilot .gvp-more a{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 2px;font-size:0.88rem;font-weight:500;line-height:1.4;}
+.guide-visual-pilot .gvp-more a:hover .gvp-more-label{color:var(--red);}
+.guide-visual-pilot .gvp-timeline li{position:relative;padding-left:40px;}
+.guide-visual-pilot .gvp-timeline li+li{margin-top:8px;}
+.guide-visual-pilot .gvp-timeline li::before{content:'';position:absolute;left:13px;top:-8px;bottom:0;width:2px;background:#E2D2C2;}
+.guide-visual-pilot .gvp-timeline li:first-child::before{top:50%;}
+.guide-visual-pilot .gvp-timeline li:last-child::before{bottom:50%;}
+.guide-visual-pilot .gvp-timeline a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;font-size:0.9rem;font-weight:500;line-height:1.4;}
+.guide-visual-pilot .gvp-timeline a:hover{border-color:var(--red);}
+.guide-visual-pilot .gvp-timeline .gvp-dot{position:absolute;left:0;top:50%;transform:translateY(-50%);border-radius:50%;}
+.guide-visual-pilot .gvp-tl-label{min-width:0;overflow-wrap:anywhere;}
+@media (min-width:640px){.guide-visual-pilot{padding:24px 24px;}.guide-visual-pilot .gvp-cards-3{grid-template-columns:repeat(3,1fr);}.guide-visual-pilot .gvp-cards-2{grid-template-columns:repeat(2,1fr);}}
