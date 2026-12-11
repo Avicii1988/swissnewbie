@@ -59,6 +59,8 @@ const HUBS = [
   ['🏠', { en: 'Newcomer Hub', de: 'Neuankömmlinge-Hub', fr: 'Hub nouveaux arrivants' }, { en: '/moving-to-switzerland/', de: '/de/umzug-schweiz/', fr: '/fr/sinstaller-en-suisse/' }],
   ['🏡', { en: 'Resident Hub', de: 'Einwohner-Hub', fr: 'Hub résidents' }, { en: '/living-in-switzerland/', de: '/de/leben-in-der-schweiz/', fr: '/fr/vivre-en-suisse/' }],
   ['📖', { en: 'All Guides', de: 'Alle Ratgeber', fr: 'Tous les guides' }, { en: '/guides/', de: '/de/ratgeber/', fr: '/fr/guides/' }],
+  // EN only (owner-approved): entry to the English SwissNewbie Private landing
+  ['🏛️', { en: 'Private Property' }, { en: '/private/' }],
   ['📅', { en: 'First 90 Days', de: 'Erste 90 Tage', fr: 'Premiers 90 jours' }, { en: '/first-90-days-switzerland/', de: '/de/erste-90-tage-schweiz/', fr: '/fr/premiers-90-jours-suisse/' }],
   ['📊', { en: 'Annual Savings Check', de: 'Jährlicher Sparcheck', fr: "Bilan d'épargne" }, { en: '/annual-savings-check-switzerland/', de: '/de/jaehrlicher-sparcheck-schweiz/', fr: '/fr/bilan-epargne-annuel-suisse/' }],
   ['🔁', { en: 'Switch Provider', de: 'Anbieter wechseln', fr: "Changer d'opérateur" }, { en: '/switch-mobile-internet-switzerland/', de: '/de/anbieter-wechseln-schweiz/', fr: '/fr/changer-operateur-suisse/' }]
@@ -110,7 +112,8 @@ function activeCls(on) { return on ? ' active' : ''; }
 export function renderHeader(p, alt) {
   const L = langOf(p); const t = UI[L]; const home = HOME[L];
   const checklist = `${home}#checklist-start`;
-  const all = [...HUBS, ...TOPICS];
+  const hubs = HUBS.filter(([, , h]) => h[L]);
+  const all = [...hubs, ...TOPICS];
   const inGuides = all.some(([, , h]) => h[L] === p);
   const onHome = p === home; const onVouchers = p === VOUCHERS[L];
   // home only: the "Switch for 2027" entry follows the KK switch in scripts/kk-home-config.mjs
@@ -132,7 +135,7 @@ export function renderHeader(p, alt) {
     '<div class="mnd-section">',
     `<a class="mnd-link mnd-main-link${activeCls(onHome)}" href="${checklist}" data-checklist-link>🗒️ ${t.checklist}</a>`,
     `<button type="button" class="mnd-link mnd-main-link mnd-group-toggle${activeCls(inGuides)}" aria-expanded="false" aria-controls="mndGuides">📖 ${t.guides} <span class="dd-arrow" aria-hidden="true">▼</span></button>`,
-    `<div class="mnd-group" id="mndGuides" hidden><div class="mnd-label">${t.hubs}</div>${HUBS.map(link('mnd-link')).join('')}<div class="mnd-label">${t.topics}</div>${TOPICS.map(link('mnd-link')).join('')}</div>`,
+    `<div class="mnd-group" id="mndGuides" hidden><div class="mnd-label">${t.hubs}</div>${hubs.map(link('mnd-link')).join('')}<div class="mnd-label">${t.topics}</div>${TOPICS.map(link('mnd-link')).join('')}</div>`,
     `<a class="mnd-link mnd-main-link mnd-deals-btn${activeCls(onVouchers)}" href="${VOUCHERS[L]}"${cur(p, VOUCHERS[L])}>🏷️ ${t.vouchers}</a>`,
     '</div>',
     `${onHome ? `<div class="mnd-section mnd-checklist"><div class="mnd-label">${t.checklist}</div>${CHECKLIST_SECTIONS.map(([id, lab]) => `<a class="mnd-link" href="#acc-${id}" data-nav-close data-acc="${id}">${lab[L]}</a>`).join('')}</div>` : ''}<div class="mnd-section"><div class="mnd-label">${t.legal}</div>${legal}</div>`,
@@ -142,7 +145,7 @@ export function renderHeader(p, alt) {
     `<nav aria-label="${t.main}">`,
     `<a href="${checklist}" class="nav-checklist-link${activeCls(onHome)}" data-checklist-link>🗒️ ${t.checklist}</a>`,
     `<div class="nav-dd-wrap"><button type="button" class="nav-dd-trigger${activeCls(inGuides)}" aria-expanded="false" aria-controls="navGuides">📖 ${t.guides} <span class="dd-arrow" aria-hidden="true">▼</span></button>`,
-    `<div class="nav-dropdown nav-dropdown-guides" id="navGuides">${ddCol(t.hubs, HUBS)}${ddCol(t.topics, TOPICS)}</div></div>`,
+    `<div class="nav-dropdown nav-dropdown-guides" id="navGuides">${ddCol(t.hubs, hubs)}${ddCol(t.topics, TOPICS)}</div></div>`,
     `<a href="${VOUCHERS[L]}" class="nav-deals-btn${activeCls(onVouchers)}"${cur(p, VOUCHERS[L])}>🏷️ ${t.vouchers}</a>`,
     '</nav>',
     `<div class="nav-right"><div class="nav-lang">${langLinks('lang-btn', 'active')}</div>`,
