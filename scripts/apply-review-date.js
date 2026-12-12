@@ -133,7 +133,7 @@ function ensureHubLabel(s, file) {
   const [Y, M] = ym(dateFor(file));
   const sep = lang === 'fr' ? ' : ' : ': ';
   const box = '<div class="author-box">\n'
-    + '  <svg class="author-avatar" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e8e4de"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#5a5550" font-family="system-ui,sans-serif">LK</text></svg>\n'
+    + '  <img class="author-avatar" src="/assets/lena-keller-avatar.webp" width="48" height="48" alt="">\n'
     + '  <div class="author-meta">\n    <div class="author-name">Lena Keller</div>\n'
     + `    <div class="author-role">${role}</div>\n`
     + `    <div class="author-reviewed">✓ ${label}${sep}<strong>${MONTHS[lang][M - 1]} ${Y}</strong> · ${basis}</div>\n`
