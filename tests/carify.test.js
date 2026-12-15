@@ -46,11 +46,17 @@ for (const { rel, lang, kind } of PAGES) {
     const cards = carifyCards(h);
     assert.equal(cards.length, 1, 'one CARIFY placement');
     const c = cards[0];
-    // the whole page mentions CARIFY only inside this card
-    assert.equal((h.match(/carify/gi) || []).length, (c.match(/carify/gi) || []).length, 'no CARIFY outside the card');
-    // exact code, visible and copyable, never in a URL or with prefix/suffix
-    assert.equal((c.match(/AL-CARIFY-\d+/g) || []).length, 3, 'code in onclick, aria-label and visible text');
-    assert.ok(c.includes(`onclick="copyCode(this,'${CODE}')">${CODE}</div>`), 'copy element shows the exact code');
+    // the whole page mentions CARIFY only inside this card (+ the neutral section heading on transport pages)
+    const heading = `<div class="topic-section-title">${t.name === 'CARIFY Car Subscription' ? 'CARIFY car subscription' : t.name}</div>`;
+    assert.equal(h.includes(heading), kind === 'pt', 'neutral CARIFY section heading on transport pages only');
+    assert.equal((h.match(/carify/gi) || []).length, (c.match(/carify/gi) || []).length + (kind === 'pt' ? 1 : 0), 'no CARIFY outside the card');
+    const before = h.slice(Math.max(0, h.indexOf(c) - 300), h.indexOf(c));
+    assert.doesNotMatch(before, /SwissNewbie exclusive|SwissNewbie-Exklusiv|Exclusif SwissNewbie|exklusiv|exclusi/i, 'no exclusive heading above CARIFY');
+    // exact code, visible and copyable via a native button with a visible localized label, never in a URL
+    assert.equal((c.match(/AL-CARIFY-\d+/g) || []).length, 2, 'code in onclick and visible text');
+    assert.ok(c.includes(`<button type="button" class="vg-code" style="flex:1 0 auto;white-space:pre-line;" title="${t.copy}" data-voucher-id="${ID}"`), 'native copy button');
+    assert.ok(c.includes(`onclick="copyCode(this,'${CODE}')">${t.copy}\n${CODE}</button>`), 'button shows label + exact code');
+    assert.doesNotMatch(c, /<div class="vg-code"/, 'no div copy control');
     assert.doesNotMatch(h, new RegExp(`[A-Za-z0-9_-]${CODE}|${CODE}[A-Za-z0-9_]`), 'no prefix/suffix');
     for (const m of h.matchAll(/href="([^"]*)"/g)) assert.ok(!m[1].includes(CODE), 'code never embedded in a URL');
     // clean localized destination, nothing else outbound in the card
@@ -58,7 +64,6 @@ for (const { rel, lang, kind } of PAGES) {
     assert.deepEqual(hrefs, [t.url]);
     assert.ok(c.includes(`target="_blank" rel="noopener"`));
     assert.ok(c.includes(`>${t.cta}</a>`), 'CTA');
-    assert.ok(c.includes(`title="${t.copy}" aria-label="${t.copy}: ${CODE}"`), 'copy label');
     assert.match(c, new RegExp(`class="vg-disclosure">${t.badge}</div>`), 'localized ad badge');
     assert.ok(c.includes(`<div class="vg-name">${t.name}</div>`));
     for (const s of t.text) assert.ok(plain(c).includes(s), `text: ${s}`);

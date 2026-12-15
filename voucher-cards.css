@@ -8,3 +8,6 @@
 /* benefit text: punchy headline + grey conditions line (scripts/voucher-notes.mjs) */
 .vg-card .vg-reward-note .vg-pitch{display:block;font-size:0.84rem;font-weight:600;line-height:1.4;color:#F7F5F0;}
 .vg-card .vg-reward-note .vg-cond{display:block;margin-top:4px;font-size:0.72rem;line-height:1.45;color:rgba(247,245,240,0.62);}
+/* CARIFY copy control: native button (visible label + full code), keyboard focus ring */
+button.vg-code{line-height:1.4;-webkit-appearance:none;appearance:none;}
+button.vg-code:focus-visible{outline:2px solid #6EE89A;outline-offset:2px;}
