@@ -56,9 +56,9 @@ for (const { rel, lang, kind } of PAGES) {
     const before = h.slice(Math.max(0, h.indexOf(c) - 300), h.indexOf(c));
     assert.doesNotMatch(before, /SwissNewbie exclusive|SwissNewbie-Exklusiv|Exclusif SwissNewbie|exklusiv|exclusi/i, 'no exclusive heading above CARIFY');
     // exact code, visible and copyable via a native button with a visible localized label, never in a URL
-    assert.equal((c.match(/AL-CARIFY-\d+/g) || []).length, 2, 'code in onclick and visible text');
-    assert.ok(c.includes(`<button type="button" class="vg-code" style="flex:1 0 auto;white-space:pre-line;" title="${t.copy}" data-voucher-id="${ID}"`), 'native copy button');
-    assert.ok(c.includes(`onclick="copyCode(this,'${CODE}')">${t.copy}\n${CODE}</button>`), 'button shows label + exact code');
+    assert.equal((c.match(/AL-CARIFY-\d+/g) || []).length, 3, 'code in aria-label, onclick and visible text');
+    assert.ok(c.includes(`<button type="button" class="vg-code" style="flex:1 0 auto;white-space:pre-line;" title="${t.copy}" aria-label="${t.copy}: ${CODE}" data-voucher-id="${ID}"`), 'native copy button, accessible name = action + code');
+    assert.ok(c.includes(`onclick="copyCode(this,'${CODE}')">${CODE}</button>`), 'button shows only the exact code');
     assert.doesNotMatch(c, /<div class="vg-code"/, 'no div copy control');
     assert.doesNotMatch(h, new RegExp(`[A-Za-z0-9_-]${CODE}|${CODE}[A-Za-z0-9_]`), 'no prefix/suffix');
     for (const m of h.matchAll(/href="([^"]*)"/g)) assert.ok(!m[1].includes(CODE), 'code never embedded in a URL');
