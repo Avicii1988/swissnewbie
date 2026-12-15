@@ -122,12 +122,12 @@
         "year1ChfConservativeEstimate": { "per_adult": 375, "per_child": 75 }
       },
       {
-        "offerId": "mobility-carsharing",
-        "benefitPerEligiblePerson": "Visitor benefit shown by Mobility — not included in basket",
+        "offerId": "carify-car-subscription",
+        "benefitPerEligiblePerson": "One-time CHF 200 discount on a first confirmed CARIFY booking — not included in basket",
         "maxEligiblePerHousehold": 1,
         "adultOnly": true,
         "minorEligible": false,
-        "conditions": "Visitor benefit shown by provider — not included in basket",
+        "conditions": "New CARIFY customers, first confirmed booking — not included in basket",
         "stacksPerPerson": false,
         "scope": "per-household"
       }
@@ -792,49 +792,49 @@
     },
 
     {
-      "id": "mobility-carsharing",
-      "provider": "Mobility",
+      "id": "carify-car-subscription",
+      "provider": "CARIFY",
       "category": "transport",
       "segments": ["newcomer", "resident"],
       "claimStatus": "conditional",
-      "benefitType": "driving_credit",
+      "benefitType": "discount",
       "benefitText": {
-        "en": "Visitor benefit shown by Mobility",
-        "de": "Besucher-Vorteil wird von Mobility angezeigt",
-        "fr": "Avantage visiteur indiqué par Mobility"
+        "en": "CHF 200 off",
+        "de": "CHF 200 Rabatt",
+        "fr": "CHF 200 de réduction"
       },
-      "benefitVerifiedAsOf": "2026-09-19",
-      "benefitSourceUrl": "https://www.mobility.ch/de/download-mobility-app",
-      "_benefitNote": "Visitor benefit is NOT confirmed — do not promise visitors a CHF amount unless the linked journey proves it.",
+      "benefitVerifiedAsOf": "2026-12-15",
+      "_benefitNote": "Owner-approved CARIFY partner terms (package of 15 Dec 2026), not fetched from carify.com by SwissNewbie tooling: one-time CHF 200 discount for new customers on their first confirmed booking; code entered at booking/checkout; cannot be combined with another CARIFY coupon discount. Car subscription, not short-term car sharing (Mobility car-sharing advice on the transport pages stays neutral, without a commercial placement). Do not promise a time limit, vehicle eligibility or recurring savings, and do not show the referrer reward.",
       "referrerReward": {
-        "text": "Rewarded referral — disclosed via footer/referral-policy, not per card",
-        "verifiedAsOf": "2026-09-19"
+        "text": "Rewarded partner code — disclosed via footer/referral-policy, not per card",
+        "verifiedAsOf": "2026-12-15"
       },
       "visitorBenefit": {
-        "text": "Benefit shown by provider — check Mobility app for current offer",
-        "verifiedAsOf": "2026-09-19"
+        "text": "One-time CHF 200 discount for new customers on their first confirmed booking; enter the code at booking; not combinable with another CARIFY coupon discount.",
+        "verifiedAsOf": "2026-12-15"
       },
-      "activationConditions": "Via Mobility referral link. Visitor benefit: check Mobility app.",
+      "activationConditions": "New CARIFY customers, first confirmed car-subscription booking; enter the partner code at booking. Not combinable with another CARIFY coupon discount.",
       "minimumTerm": null,
+      "code": "AL-CARIFY-915934438586",
       "providerUrl": {
-        "en": "https://www.mobility.ch/en/download-mobility-app",
-        "de": "https://www.mobility.ch/de/download-mobility-app",
-        "fr": "https://www.mobility.ch/fr/download-mobility-app"
+        "en": "https://www.carify.com/en",
+        "de": "https://www.carify.com/de",
+        "fr": "https://www.carify.com/fr"
       },
       "ctaText": {
-        "en": "Get Mobility driving credit →",
-        "de": "Mobility-Fahrguthaben →",
-        "fr": "Crédit de conduite Mobility →"
+        "en": "Browse cars →",
+        "de": "Autos ansehen →",
+        "fr": "Voir les voitures →"
       },
-      "commercialRelationship": "referral",
+      "commercialRelationship": "affiliate",
       "disclosure": {
         "en": "Referral link — SwissNewbie may receive a reward after activation.",
         "de": "Empfehlungslink — SwissNewbie erhält möglicherweise eine Vergütung nach Aktivierung.",
         "fr": "Lien de parrainage — SwissNewbie peut recevoir une récompense après activation."
       },
-      "analyticsOfferId": "mobility-carsharing-referral",
-      "placements": ["public-transport", "vouchers"],
-      "lastReviewed": "2026-09-20"
+      "analyticsOfferId": "carify-car-subscription-referral",
+      "placements": ["home", "public-transport", "vouchers"],
+      "lastReviewed": "2026-12-15"
     },
 
     {
@@ -897,12 +897,6 @@
       "offerId": "sunrise-mobile-family",
       "fieldsNeeded": ["Exact referral credit amount by product", "Family Benefit eligibility criteria written text", "Minimum term per plan", "Locale-specific landing page URLs"],
       "source": "Sunrise partner/referral dashboard"
-    },
-    {
-      "provider": "Mobility",
-      "offerId": "mobility-carsharing",
-      "fieldsNeeded": ["Visitor welcome credit: confirm amount and attribution mechanism via linked journey", "Referral terms current per Mobility public terms"],
-      "source": "Mobility referral landing page / public terms"
     },
     {
       "provider": "SWICA",

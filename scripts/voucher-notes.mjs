@@ -79,10 +79,10 @@ export const NOTES = {
     de: ["Hol dir bis zu CHF 100 auf yallo Heim-Internet.", "Über den Empfehlungslink; der Betrag hängt vom Tarif und der erfolgreichen Online-Aktivierung ab. Aktivierungsgebühr und Mindestlaufzeit gelten."],
     fr: ["Obtenez jusqu'à CHF 100 sur l'internet yallo.", "Via le lien de parrainage ; le montant dépend du forfait et de l'activation en ligne réussie. Frais d'activation et durée minimale applicables."]
   },
-  mobility: {
-    en: ["Get moving with Mobility car sharing: sign up via our referral link.", "Mobility shows the visitor benefit; check the Mobility app for the current offer."],
-    de: ["Starte mit Mobility Carsharing: Melde dich über unseren Empfehlungslink an.", "Den Besucher-Vorteil zeigt Mobility; das aktuelle Angebot findest du in der Mobility-App."],
-    fr: ["Passez à l'autopartage Mobility : inscrivez-vous via notre lien de parrainage.", "Mobility affiche l'avantage visiteur ; consultez l'app Mobility pour l'offre actuelle."]
+  carify: {
+    en: ["CARIFY car subscription: CHF 200 off.", "One-time discount for new customers on their first confirmed booking. Enter the code at checkout. Cannot be combined with another CARIFY coupon discount."],
+    de: ["CARIFY Auto-Abo: CHF 200 Rabatt.", "Einmalig für Neukunden bei der ersten bestätigten Buchung. Code bei der Buchung eingeben. Nicht mit anderen CARIFY-Gutscheinen kumulierbar."],
+    fr: ["Abonnement auto CARIFY : CHF 200 de réduction.", "Réduction unique pour les nouveaux clients lors de leur première réservation confirmée. Saisissez le code lors de la réservation. Non cumulable avec une autre réduction par code promotionnel CARIFY."]
   },
   manor: {
     en: ["Shop fashion, home, beauty &amp; electronics at Manor, with sales all year.", "No extra SwissNewbie bonus: you pay Manor's regular prices and sales."],
@@ -107,6 +107,8 @@ export function cardKind(card) {
   const alt = (/<img[^>]*alt="([^"]*)"/.exec(card) || [, ''])[1];
   const id = (/data-voucher-id="([^"]*)"/.exec(card) || [, ''])[1];
   const s = `${name} ${alt} ${id}`.toLowerCase();
+  // before 'ubs': the CARIFY tracking id contains 'subscription'
+  if (s.includes('carify')) return 'carify';
   if (s.includes('swica')) return 'swica';
   if (s.includes('sunrise')) return /internet/.test(s) ? 'sunrise-internet' : 'sunrise-mobile';
   if (s.includes('interactive brokers') || s.includes('ibkr')) return 'ibkr';
@@ -116,7 +118,6 @@ export function cardKind(card) {
   if (s.includes('frankly')) return 'frankly';
   if (s.includes('smile')) return /car|fahrzeug|auto/.test(s) ? 'smile-car' : 'smile-home';
   if (s.includes('yallo')) return /internet/.test(name.toLowerCase()) || /internet-referral/.test(id) ? 'yallo-internet' : 'yallo-mobile';
-  if (s.includes('mobility')) return 'mobility';
   if (s.includes('manor')) return 'manor';
   if (s.includes('css')) return 'css';
   return null;

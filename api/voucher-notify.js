@@ -25,7 +25,7 @@ const LANGS = new Set(['en', 'de', 'fr']);
 // for cards without a data-voucher-id.
 export const ALLOWED_CODES = new Set([
   // data-voucher-id
-  'CFSH8W', 'JAN533A2', 'css-quote-request', 'ibkr-investing-referral', 'manor-adtraction-referral',
+  'AL-CARIFY-915934438586', 'CFSH8W', 'JAN533A2', 'carify-car-subscription-referral', 'css-quote-request', 'ibkr-investing-referral', 'manor-adtraction-referral',
   'mobility-carsharing-referral', 'refjf7c46', 'roamfly-esim-referral','sunrise-internet-tv-referral', 'sunrise-mobile-family-referral',
   'swica-health-referral', 'ubs-banking-referral', 'wise-transfer-referral', 'yallo-internet-referral',
   'yallo-mobile-referral',

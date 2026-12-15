@@ -40,7 +40,8 @@ for (const rel of pages) {
 }
 
 // banned in card texts unless offers.json states it (none of the current offers do)
-const BANNED = /\b(free|gratis|kostenlos|gratuit|non-binding|unverbindlich|sans engagement|cheapest|günstigste\w*|moins cher|best|beste\w*|meilleur\w*|double|doppelt|exclusive|exklusiv\w*|guaranteed|garantiert|garanti)\b/i;
+// letter-aware boundaries: a plain \b treats umlauts as non-word, so "best" matched "bestätigt"
+const BANNED = /(?<![\p{L}\p{N}_])(free|gratis|kostenlos|gratuit|non-binding|unverbindlich|sans engagement|cheapest|günstigste\p{L}*|moins cher|best|beste\p{L}*|meilleur\p{L}*|double|doppelt|exclusive|exklusiv\p{L}*|guaranteed|garantiert|garanti)(?![\p{L}\p{N}_])/iu;
 
 test('benefit texts: headline + conditions line, short, no banned words', () => {
   for (const [k, t] of Object.entries(NOTES)) {
@@ -48,7 +49,8 @@ test('benefit texts: headline + conditions line, short, no banned words', () => 
       assert.ok(Array.isArray(pair) && pair.length === 2, `${k}/${l}: [headline, conditions]`);
       const [h, c] = pair;
       assert.ok(h.length <= 95, `${k}/${l}: headline too long (${h.length})`);
-      assert.ok(c.length <= 170, `${k}/${l}: conditions too long (${c.length})`);
+      // carify/fr: owner-approved wording is used verbatim (198 chars); layout checked at 320px
+      assert.ok(c.length <= (k === 'carify' && l === 'fr' ? 200 : 170), `${k}/${l}: conditions too long (${c.length})`);
       for (const s of pair) assert.doesNotMatch(s, BANNED, `${k}/${l}: "${s}"`);
     }
   }

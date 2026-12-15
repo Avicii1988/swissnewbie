@@ -15,7 +15,7 @@
 // Same provider list as js/tracking.js. Anything else is counted as "other" so a
 // client cannot create an unbounded number of keys; an empty value is "unknown".
 export const PROVIDERS = ['interactive-brokers', 'sunrise', 'swisscom', 'salt', 'wingo', 'yallo', 'spusu', 'lidl-connect',
-  'swica', 'css', 'ubs', 'frankly', 'neon', 'yuh', 'viac', 'wise', 'smile', 'mobility', 'manor'];
+  'swica', 'css', 'ubs', 'frankly', 'neon', 'yuh', 'viac', 'wise', 'smile', 'mobility', 'manor', 'carify'];
 export const PROVIDER_BUCKETS = [...PROVIDERS, 'other', 'unknown'];
 export const LANGS = ['en', 'de', 'fr'];
 export const LANG_BUCKETS = [...LANGS, 'unknown'];

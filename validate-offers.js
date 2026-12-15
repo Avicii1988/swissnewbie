@@ -162,6 +162,7 @@ if (scanHtml) {
     { pattern: /Free transfer up to CHF 600/i, description: 'Stale Wise CHF 600 transfer claim' },
     { pattern: /Best deal for expats via SwissNewbie/i, description: 'Unsupported SWICA exclusivity claim' },
     { pattern: /Up to CHF 20 welcome credit/i, description: 'Unverified visitor CHF 20 Mobility claim' },
+    { pattern: /CHF 20 welcome (bonus|credit)|Mobility car sharing bonus|Mobility-Carsharing-Bonus|Bonus bienvenue Mobility|CHF 20 Fahrguthaben|CHF 20 Guthaben sichern|Obtenir CHF 20|CHF 20 de crédit/i, description: 'Old Mobility CHF 20 commercial claim (replaced by CARIFY, Dec 2026)' },
     { pattern: /swissnewbie\.com\/living-in-swiss\//i, description: 'Broken external URL (swissnewbie.com)' },
     { pattern: /No long-term contract required/i, description: 'Blanket yallo contract claim — needs plan-specific qualifier' },
     { pattern: /\/private\/recommendation\.html/i, description: 'Old UBS URL (should be /services/private/referrals.html)' },
@@ -186,7 +187,7 @@ if (scanHtml) {
 
     // Global footer disclosure: referral-policy link must be present
     if (!FOOTER_DISCLOSURE_PROXY.test(content)) {
-      const hasCommercial = /aklam\.io|wise\.com\/invite|ibkr\.com\/referral|frankly\.ch|app\.smile|swica\.ch|onelink\.to\/neon|services\/private\/recommend|mobility\.ch/.test(content);
+      const hasCommercial = /aklam\.io|wise\.com\/invite|ibkr\.com\/referral|frankly\.ch|app\.smile|swica\.ch|onelink\.to\/neon|services\/private\/recommend|mobility\.ch|carify\.com/.test(content);
       if (hasCommercial) {
         warn(`[HTML:${rel}] has commercial links but no referral-policy footer link (global disclosure proxy)`);
       }
