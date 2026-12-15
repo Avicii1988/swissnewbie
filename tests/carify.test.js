@@ -15,15 +15,18 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const L = {
   en: { url: 'https://www.carify.com/en', badge: 'Ad', copy: 'Copy code', cta: 'Browse cars →',
     name: 'CARIFY Car Subscription',
-    text: ['CARIFY car subscription: CHF 200 off.', 'One-time discount for new customers on their first confirmed booking.',
+    reward: 'CHF 200 off', dup: 'CARIFY car subscription: CHF 200 off.',
+    text: ['One-time discount for new customers on their first confirmed booking.',
       'Enter the code at checkout.', 'Cannot be combined with another CARIFY coupon discount.'] },
   de: { url: 'https://www.carify.com/de', badge: 'Anzeige', copy: 'Code kopieren', cta: 'Autos ansehen →',
     name: 'CARIFY Auto-Abo',
-    text: ['CARIFY Auto-Abo: CHF 200 Rabatt.', 'Einmalig für Neukunden bei der ersten bestätigten Buchung.',
+    reward: 'CHF 200 Rabatt', dup: 'CARIFY Auto-Abo: CHF 200 Rabatt.',
+    text: ['Einmalig für Neukunden bei der ersten bestätigten Buchung.',
       'Code bei der Buchung eingeben.', 'Nicht mit anderen CARIFY-Gutscheinen kumulierbar.'] },
   fr: { url: 'https://www.carify.com/fr', badge: 'Annonce', copy: 'Copier le code', cta: 'Voir les voitures →',
     name: 'Abonnement auto CARIFY',
-    text: ['Abonnement auto CARIFY : CHF 200 de réduction.', 'Réduction unique pour les nouveaux clients lors de leur première réservation confirmée.',
+    reward: 'CHF 200 de réduction', dup: 'Abonnement auto CARIFY : CHF 200 de réduction.',
+    text: ['Réduction unique pour les nouveaux clients lors de leur première réservation confirmée.',
       'Saisissez le code lors de la réservation.', 'Non cumulable avec une autre réduction par code promotionnel CARIFY.'] },
 };
 
@@ -67,6 +70,10 @@ for (const { rel, lang, kind } of PAGES) {
     assert.match(c, new RegExp(`class="vg-disclosure">${t.badge}</div>`), 'localized ad badge');
     assert.ok(c.includes(`<div class="vg-name">${t.name}</div>`));
     for (const s of t.text) assert.ok(plain(c).includes(s), `text: ${s}`);
+    // one name + one CHF 200 offer line; no repeated bold name+discount sentence
+    assert.ok(c.includes(`<div class="vg-reward">${t.reward}</div><div class="vg-reward-note"><span class="vg-cond">${t.text.join(' ')}</span></div>`), 'offer line + conditions only');
+    assert.ok(!c.includes('vg-pitch') && !plain(c).includes(t.dup), 'no redundant headline');
+    assert.equal((c.match(/CHF 200/g) || []).length, 1, 'CHF 200 shown once');
     // tracking: stable id on copy element and link, provider resolvable as carify
     assert.equal((c.match(new RegExp(`data-voucher-id="${ID}"`, 'g')) || []).length, 2);
     const slots = [...c.matchAll(/data-voucher-slot="([^"]+)"/g)].map((m) => m[1]);

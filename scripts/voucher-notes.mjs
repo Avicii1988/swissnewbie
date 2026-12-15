@@ -79,10 +79,11 @@ export const NOTES = {
     de: ["Hol dir bis zu CHF 100 auf yallo Heim-Internet.", "Über den Empfehlungslink; der Betrag hängt vom Tarif und der erfolgreichen Online-Aktivierung ab. Aktivierungsgebühr und Mindestlaufzeit gelten."],
     fr: ["Obtenez jusqu'à CHF 100 sur l'internet yallo.", "Via le lien de parrainage ; le montant dépend du forfait et de l'activation en ligne réussie. Frais d'activation et durée minimale applicables."]
   },
+  // carify: no headline; name + CHF 200 offer already show in .vg-name/.vg-reward
   carify: {
-    en: ["CARIFY car subscription: CHF 200 off.", "One-time discount for new customers on their first confirmed booking. Enter the code at checkout. Cannot be combined with another CARIFY coupon discount."],
-    de: ["CARIFY Auto-Abo: CHF 200 Rabatt.", "Einmalig für Neukunden bei der ersten bestätigten Buchung. Code bei der Buchung eingeben. Nicht mit anderen CARIFY-Gutscheinen kumulierbar."],
-    fr: ["Abonnement auto CARIFY : CHF 200 de réduction.", "Réduction unique pour les nouveaux clients lors de leur première réservation confirmée. Saisissez le code lors de la réservation. Non cumulable avec une autre réduction par code promotionnel CARIFY."]
+    en: ["", "One-time discount for new customers on their first confirmed booking. Enter the code at checkout. Cannot be combined with another CARIFY coupon discount."],
+    de: ["", "Einmalig für Neukunden bei der ersten bestätigten Buchung. Code bei der Buchung eingeben. Nicht mit anderen CARIFY-Gutscheinen kumulierbar."],
+    fr: ["", "Réduction unique pour les nouveaux clients lors de leur première réservation confirmée. Saisissez le code lors de la réservation. Non cumulable avec une autre réduction par code promotionnel CARIFY."]
   },
   manor: {
     en: ["Shop fashion, home, beauty &amp; electronics at Manor, with sales all year.", "No extra SwissNewbie bonus: you pay Manor's regular prices and sales."],
@@ -97,7 +98,7 @@ export const NOTES = {
 };
 
 // inner HTML of a card's .vg-reward-note
-export const noteHtml = (key, lang) => `<span class="vg-pitch">${NOTES[key][lang][0]}</span> <span class="vg-cond">${NOTES[key][lang][1]}</span>`;
+export const noteHtml = (key, lang) => `${NOTES[key][lang][0] ? `<span class="vg-pitch">${NOTES[key][lang][0]}</span> ` : ''}<span class="vg-cond">${NOTES[key][lang][1]}</span>`;
 
 const PAIRS = [['sunrise-mobile', 'sunrise-internet'], ['ubs', 'ibkr'], ['smile-home', 'smile-car'], ['yallo-mobile', 'yallo-internet']];
 
