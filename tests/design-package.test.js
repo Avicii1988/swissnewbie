@@ -99,11 +99,19 @@ test('SWICA price badge is Mid / Mittel / Moyen; other insurers unchanged', () =
 });
 
 test('homepage hero: voucher link is primary, checklist is secondary', () => {
-  for (const [page, href] of [['index.html', '/vouchers/'], ['de/index.html', '/de/vouchers/'], ['fr/index.html', '/fr/vouchers/']]) {
+  for (const [page, href] of [['index.html', '/vouchers/'], ['fr/index.html', '/fr/vouchers/']]) {
     const ctas = read(page).match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
     assert.match(ctas, new RegExp(`<a href="${href.replace(/\//g, '\\/')}" class="hero-cta"`), page);
     assert.match(ctas, /<a href="#" class="hero-cta-sec"[^>]*onclick="document\.getElementById\('checklist-start'\)/, page);
   }
+});
+
+test('DE homepage hero (approved DE pilot): checklist is primary and first, voucher link is secondary', () => {
+  const ctas = read('de/index.html').match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
+  const links = [...ctas.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
+  assert.strictEqual(links.length, 2, 'exactly two hero actions');
+  assert.match(links[0], /^<a href="#" class="hero-cta"[^>]*onclick="document\.getElementById\('checklist-start'\)/, 'checklist first in DOM, primary class');
+  assert.match(links[1], /^<a href="\/de\/vouchers\/" class="hero-cta-sec"/, 'voucher link second in DOM, secondary class');
 });
 
 test('voucher card fine print has a readable colour rule everywhere', () => {

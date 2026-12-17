@@ -1,0 +1,130 @@
+/*
+ * SwissNewbie DE design pilot (private test version, not live).
+ * Explicit opt-in: every rule is scoped to body.de-pilot-home (/de/) or body.de-pilot-guide
+ * (/de/mobilfunkanbieter-vergleich-schweiz/). No global token, header or shared-JS changes.
+ * Local custom properties live on the opted-in <body> only.
+ */
+body.de-pilot{
+  --dp-night:#16130f;        /* warm near-black hero */
+  --dp-slate:#2a2724;        /* anthracite illustration panel */
+  --dp-sand:#f6f1ea;         /* light warm page surface */
+  --dp-line:#e4ddd3;
+  --dp-red:#d0021b;
+  --dp-red-ink:#b00218;      /* red for text on light surfaces */
+  --dp-text:#1d1a17;
+  --dp-soft:#5f5953;
+  --dp-focus:#ff8a96;
+}
+body.de-pilot :focus-visible{outline:3px solid var(--dp-focus);outline-offset:3px;border-radius:4px;}
+body.de-pilot-guide main :focus-visible,
+body.de-pilot-home .dp-topics :focus-visible,
+body.de-pilot-home .audience-split-section :focus-visible{outline-color:var(--dp-red);}
+
+/* ---------------- /de/ home ---------------- */
+body.de-pilot-home{background:var(--dp-sand);}
+body.de-pilot-home .hero{background:var(--dp-night);}
+body.de-pilot-home .hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;}
+body.de-pilot-home .hero-sub{color:rgba(247,245,240,0.74);}
+
+/* illustration panel */
+body.de-pilot-home .dp-scene{display:block;margin:0 0 1.4rem;max-width:460px;}
+body.de-pilot-home .dp-scene svg{display:block;width:100%;height:auto;border-radius:18px;}
+@media (prefers-reduced-motion:no-preference){
+  body.de-pilot-home .dp-train{animation:dp-arrive 320ms cubic-bezier(.2,.7,.2,1) 1 both;}
+  body.de-pilot-home .dp-track-accent{transform-box:fill-box;transform-origin:left center;animation:dp-path 320ms ease-out 1 both;}
+}
+@keyframes dp-arrive{from{transform:translateX(-28px);opacity:.25;}to{transform:none;opacity:1;}}
+@keyframes dp-path{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+/* one dominant action: checklist; vouchers become a calm text link after it */
+body.de-pilot-home .hero-ctas{flex-direction:column;align-items:flex-start;gap:14px;}
+body.de-pilot-home .hero-ctas .hero-cta{background:var(--dp-red);border:1px solid var(--dp-red);color:#fff;border-radius:10px;padding:15px 26px;font-size:1rem;box-shadow:0 6px 18px rgba(208,2,27,.28);}
+body.de-pilot-home .hero-ctas .hero-cta:hover{background:#b50218;}
+body.de-pilot-home .hero-ctas .hero-cta-sec{background:none;border:0;padding:2px 0;border-radius:0;color:rgba(247,245,240,0.82);font-size:0.88rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,245,240,0.35);}
+body.de-pilot-home .hero-ctas .hero-cta-sec:hover{color:#fff;background:none;transform:none;}
+
+/* calm newcomer / resident entry */
+body.de-pilot-home .audience-split-section{background:var(--dp-sand);}
+body.de-pilot-home .audience-card{background:#fff;border:1px solid var(--dp-line);box-shadow:none;}
+body.de-pilot-home .audience-card .aud-cta{color:var(--dp-red-ink);}
+
+/* ten topics */
+body.de-pilot-home .dp-topics{padding:8px 5vw 40px;max-width:1200px;margin:0 auto;}
+body.de-pilot-home .dp-topics h2{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.35rem;font-weight:600;color:var(--dp-text);margin:0 0 14px;}
+body.de-pilot-home .dp-topic-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media (min-width:640px){body.de-pilot-home .dp-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (min-width:1000px){body.de-pilot-home .dp-topic-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+body.de-pilot-home .dp-topic-grid a{display:flex;align-items:center;gap:10px;min-height:56px;height:100%;padding:12px;background:#fff;border:1px solid var(--dp-line);border-radius:12px;color:var(--dp-text);text-decoration:none;font-size:0.9rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;}
+body.de-pilot-home .dp-topic-grid a:hover{border-color:var(--dp-red);}
+body.de-pilot .dp-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#fbeaec;color:var(--dp-red-ink);}
+body.de-pilot .dp-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+body.de-pilot-home .dc-banner-text{display:flex;align-items:center;gap:10px;}
+
+@media (max-width:480px){
+  body.de-pilot-home .hero{padding:22px 16px 26px;}
+  body.de-pilot-home .hero-badge{margin-bottom:.9rem;}
+  body.de-pilot-home .hero h1{font-size:clamp(1.6rem,8vw,2.2rem);margin-bottom:.7rem;}
+  body.de-pilot-home .hero-sub{font-size:0.82rem;line-height:1.55;margin-bottom:1rem;}
+  body.de-pilot-home .dp-scene{margin-bottom:1rem;}
+  body.de-pilot-home .hero-ctas .hero-cta{width:100%;justify-content:center;}
+  body.de-pilot-home .dp-topics{padding:4px 16px 32px;}
+}
+/* very small phones: the decorative scene follows the action so the CTA stays in the first viewport */
+@media (max-width:360px){
+  body.de-pilot-home .hero-left{display:flex;flex-direction:column;}
+  body.de-pilot-home .hero-left>*{order:0;}
+  body.de-pilot-home .hero-ctas{order:1;}
+  body.de-pilot-home .dp-scene{order:2;margin:1.2rem 0 0;}
+}
+/* wide screens: the scene sits in the open right half of the hero */
+@media (min-width:1000px){
+  body.de-pilot-home .dp-scene{position:absolute;top:118px;right:5vw;width:min(38vw,480px);max-width:none;margin:0;}
+}
+
+/* ---------------- /de/mobilfunkanbieter-vergleich-schweiz/ ---------------- */
+body.de-pilot-guide{background:var(--dp-sand);}
+body.de-pilot-guide .gh2-hero{background:var(--dp-night);padding-bottom:30px;}
+body.de-pilot-guide .gh2-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;}
+body.de-pilot-guide .gh2-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--dp-red);border-radius:2px 2px 0 0;}
+body.de-pilot-guide .breadcrumb-bar{background:transparent;border-bottom:0;padding:12px 5vw 0;max-width:calc(860px + 10vw);margin:0 auto;}
+body.de-pilot-guide .breadcrumb-bar a{color:var(--dp-soft);text-decoration:underline;text-underline-offset:2px;}
+body.de-pilot-guide .guide-section a{color:var(--dp-red-ink);}
+body.de-pilot-guide h2[id]{scroll-margin-top:84px;}
+body.de-pilot-guide #quellen{scroll-margin-top:84px;}
+
+/* existing short answer, shown first */
+body.de-pilot-guide .dp-answer{margin-top:16px;}
+body.de-pilot-guide .dp-answer>div{background:#fff;border:1px solid var(--dp-line);border-left:5px solid var(--dp-red);border-radius:10px;padding:16px 18px;}
+body.de-pilot-guide .dp-answer h2{font-size:1.08rem;margin:0 0 8px;}
+body.de-pilot-guide .dp-answer p{margin:0;}
+
+/* compact jump + native table of contents */
+body.de-pilot-guide .dp-jump{max-width:860px;margin:0 auto 28px;padding:0 5vw;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;}
+body.de-pilot-guide .dp-jump-cta{display:inline-flex;align-items:center;gap:8px;background:var(--dp-text);color:#fff;text-decoration:none;font-weight:600;font-size:0.9rem;padding:10px 16px;border-radius:999px;}
+body.de-pilot-guide .dp-jump-cta:hover{background:#000;}
+body.de-pilot-guide .dp-toc{flex:1 1 220px;background:#fff;border:1px solid var(--dp-line);border-radius:12px;font-size:0.9rem;}
+body.de-pilot-guide .dp-toc summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--dp-text);}
+body.de-pilot-guide .dp-toc ol{margin:0;padding:0 14px 12px 34px;}
+body.de-pilot-guide .dp-toc li{margin:4px 0;}
+body.de-pilot-guide .dp-toc a{color:var(--dp-text);}
+
+/* editorial vs. advertising: the ad keeps its own markup, gets a separated frame */
+body.de-pilot-guide .guide-section .dc-card{border:1px dashed #b9b0a5;background:#fffdfa;}
+body.de-pilot-guide .last-reviewed-bar{background:#fff;border-color:var(--dp-line);color:var(--dp-soft);}
+
+/* comparison: cards on narrow screens come from style.css (data-label); keep the
+   labels visual only so they are not read in addition to the column headers */
+@media (max-width:600px){
+  body.de-pilot-guide .table-scroll .provider-table td:not(:first-child)::before{content:attr(data-label);content:attr(data-label) / "";}
+  body.de-pilot-guide .table-scroll .provider-table tr{border-radius:12px;}
+}
+@media (min-width:601px){
+  body.de-pilot-guide .provider-table{background:#fff;}
+  body.de-pilot-guide .provider-table th{background:var(--dp-night);color:#fff;}
+}
+@media (max-width:480px){
+  body.de-pilot-guide .gh2-hero{padding:26px 16px 24px;}
+  body.de-pilot-guide .gh2-hero::after{left:16px;}
+  body.de-pilot-guide .breadcrumb-bar{padding:10px 16px 0;}
+  body.de-pilot-guide .dp-jump{padding:0 16px;}
+}
