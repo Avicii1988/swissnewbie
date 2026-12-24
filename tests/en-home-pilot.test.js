@@ -10,15 +10,24 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const count = (s) => html.split(s).length - 1;
 
-test('EN hero: checklist is primary and first, resident route second, voucher link kept as secondary', () => {
+test('EN hero (voucher-first revision): voucher codes first and only primary, checklist secondary, resident route last', () => {
   const ctas = html.match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
   const links = [...ctas.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
   assert.strictEqual(links.length, 3, 'three hero actions');
-  assert.match(links[0], /^<a href="#checklist-start" class="hero-cta"[^>]*onclick="document\.getElementById\('checklist-start'\)\.scrollIntoView/, 'checklist first, primary, same scroll behaviour');
+  assert.match(links[0], /^<a href="\/vouchers\/" class="hero-cta"/, 'voucher link first, primary, same target');
+  assert.match(ctas, /^<a [^>]*>See voucher codes →<\/a>/, 'voucher label unchanged');
+  assert.match(links[1], /^<a href="#checklist-start" class="hero-cta-sec[ "][^>]*onclick="document\.getElementById\('checklist-start'\)\.scrollIntoView/, 'checklist second, secondary, same anchor and scroll behaviour');
   assert.match(ctas, /Start the checklist →/);
-  assert.match(links[1], /^<a href="\/living-in-switzerland\/" class="hero-cta-sec ep-resident">/, 'existing resident hub');
-  assert.match(links[2], /^<a href="\/vouchers\/" class="hero-cta-sec"/, 'voucher link kept, same target');
-  assert.match(ctas, /See voucher codes →<\/a>$/, 'voucher label unchanged');
+  assert.match(links[2], /^<a href="\/living-in-switzerland\/" class="hero-cta-sec ep-resident">/, 'existing resident hub');
+  assert.strictEqual((html.match(/class="hero-cta"/g) || []).length, 1, 'only one primary hero button');
+});
+
+test('EN hero: only the Health insurance shortcut remains; Phone & SIM and Permits stay in the lower links', () => {
+  const lines = html.match(/<ul class="ep-lines"[\s\S]*?<\/ul>/)[0];
+  assert.deepStrictEqual([...lines.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/health-insurance/']);
+  const topics = html.match(/<section class="ep-topics"[\s\S]*?<\/section>/)[0];
+  assert.match(topics, /href="\/mobile-internet\/"/);
+  assert.match(topics, /href="\/permits\/"/);
 });
 
 test('EN home: protected copy and production hooks are unchanged', () => {

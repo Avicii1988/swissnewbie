@@ -98,8 +98,8 @@ test('SWICA price badge is Mid / Mittel / Moyen; other insurers unchanged', () =
   }
 });
 
-// EN homepage hero moved to tests/en-home-pilot.test.js (approved EN modernization, 23 Dec 2026):
-// the EN checklist is now primary and first, so EN is isolated there. FR expectation is unchanged.
+// EN homepage hero is covered in tests/en-home-pilot.test.js (EN-specific order and markup).
+// FR expectation is unchanged.
 test('homepage hero: voucher link is primary, checklist is secondary', () => {
   for (const [page, href] of [['fr/index.html', '/fr/vouchers/']]) {
     const ctas = read(page).match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
@@ -108,12 +108,12 @@ test('homepage hero: voucher link is primary, checklist is secondary', () => {
   }
 });
 
-test('DE homepage hero (approved DE pilot): checklist is primary and first, voucher link is secondary', () => {
+test('DE homepage hero (voucher-first revision): voucher link is primary and first, checklist is secondary', () => {
   const ctas = read('de/index.html').match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
   const links = [...ctas.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
   assert.strictEqual(links.length, 2, 'exactly two hero actions');
-  assert.match(links[0], /^<a href="#" class="hero-cta"[^>]*onclick="document\.getElementById\('checklist-start'\)/, 'checklist first in DOM, primary class');
-  assert.match(links[1], /^<a href="\/de\/vouchers\/" class="hero-cta-sec"/, 'voucher link second in DOM, secondary class');
+  assert.match(links[0], /^<a href="\/de\/vouchers\/" class="hero-cta"/, 'voucher link first in DOM, primary class');
+  assert.match(links[1], /^<a href="#checklist-start" class="hero-cta-sec[ "][^>]*onclick="document\.getElementById\('checklist-start'\)/, 'checklist second in DOM, secondary class, same anchor');
 });
 
 test('voucher card fine print has a readable colour rule everywhere', () => {
