@@ -98,8 +98,10 @@ test('SWICA price badge is Mid / Mittel / Moyen; other insurers unchanged', () =
   }
 });
 
+// EN homepage hero moved to tests/en-home-pilot.test.js (approved EN modernization, 23 Dec 2026):
+// the EN checklist is now primary and first, so EN is isolated there. FR expectation is unchanged.
 test('homepage hero: voucher link is primary, checklist is secondary', () => {
-  for (const [page, href] of [['index.html', '/vouchers/'], ['fr/index.html', '/fr/vouchers/']]) {
+  for (const [page, href] of [['fr/index.html', '/fr/vouchers/']]) {
     const ctas = read(page).match(/<div class="hero-ctas">([\s\S]*?)<\/div>/)[1];
     assert.match(ctas, new RegExp(`<a href="${href.replace(/\//g, '\\/')}" class="hero-cta"`), page);
     assert.match(ctas, /<a href="#" class="hero-cta-sec"[^>]*onclick="document\.getElementById\('checklist-start'\)/, page);
