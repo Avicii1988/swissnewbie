@@ -26,3 +26,19 @@ header.site-header .nav-lang .lang-btn{background:rgba(255,255,255,0.08);border:
 header.site-header .nav-lang .lang-btn.active,header.site-header .nav-lang .lang-btn:hover{background:var(--red,#D0021B);border-color:var(--red,#D0021B);color:#fff;}
 /* home KK switch (scripts/kk-home-config.mjs): hidden elements stay hidden even where a class sets display */
 [data-kk-home][hidden]{display:none !important;}
+
+/* A short greeting for the header cow; layout and the wordmark stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  header.site-header a.logo > .logo-cow {
+    display: inline-block;
+    transform-origin: 50% 82%;
+    animation: sn-logo-cow-greet 1.65s ease-in-out 180ms 1;
+  }
+}
+@keyframes sn-logo-cow-greet {
+  0%, 42%, 100% { transform: none; }
+  18% { transform: translateY(-5px) rotate(-12deg); }
+  28% { transform: translateY(-2px) rotate(7deg); }
+  61% { transform: translateY(-4px) rotate(10deg); }
+  74% { transform: translateY(-1px) rotate(-5deg); }
+}
