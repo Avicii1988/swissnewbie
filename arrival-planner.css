@@ -1,0 +1,51 @@
+.sn-90 {margin: 1.25rem auto 1.5rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #dfd7ce; border-top: 4px solid #d0021b; border-radius: 16px; background: #fffdf9; color: #211e1a; scroll-margin-top: 1rem;}
+.sn-90 [hidden], .sn-90 .sn-90-print-url {display: none !important;}
+.sn-90-intro {max-width: 62ch;}
+.sn-90-kicker {font-size: .72rem; font-weight: 700; letter-spacing: .07em; color: #96303a;}
+.sn-90 h2 {font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 5vw, 2.35rem); line-height: 1.12; margin: .35rem 0 .55rem;}
+.sn-90 p {line-height: 1.5;}
+.sn-90-controls {display: grid; gap: .6rem .85rem; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 1.1rem 0; padding: .95rem; border-radius: 12px; background: #f2ece4;}
+.sn-90-field {min-width: 0;}
+.sn-90-field label {display: block; font-weight: 700; font-size: .9rem; margin-bottom: .25rem;}
+.sn-90-field input,.sn-90-field select {width: 100%; min-width: 0; min-height: 44px; padding: .45rem .55rem; font: inherit; font-size: 1rem; color: #231e1a; color-scheme: light; background: white; border: 1px solid #8a7c71; border-radius: 8px;}
+.sn-90-controls > p,.sn-90-buttons {grid-column: 1 / -1;}
+.sn-90-controls > p,.sn-90-static,.sn-90-feedback,.sn-90-note {font-size: .875rem; color: #51473f;}
+.sn-90-buttons {display: flex; flex-wrap: wrap; gap: .55rem;}
+.sn-90-buttons button {min-height: 44px; padding: .55rem .85rem; border: 1px solid #8a7c71; border-radius: 8px; color: #211e1a; background: #fff; font: inherit; font-weight: 700; cursor: pointer;}
+.sn-90-buttons .sn-90-build {border-color: #9d071a; background: #b90820; color: #fff;}
+.sn-90-buttons button:disabled {background: #ece6de; color: #645a50; border-color: #b2a89e; cursor: default;}
+.sn-90 :focus-visible,.sn-90-quick:focus-visible {outline: 3px solid #154e89; outline-offset: 3px;}
+.sn-90-quick {display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #174b32; text-decoration: underline; text-underline-offset: .2em;}
+.sn-90-results h3 {margin: 1rem 0 .2rem; font-size: 1.2rem;}
+.sn-90-grid {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; list-style: none; padding: 0; margin: .65rem 0;}
+.sn-90-task {min-width: 0; padding: .75rem; border: 1px solid #dfd7ce; border-radius: 10px; background: #fff; overflow-wrap: break-word;}
+.sn-90-task h4 {font-size: 1rem; margin: 0 0 .25rem;}
+.sn-90-task p {font-size: .875rem; margin: .25rem 0 .48rem;}
+.sn-90-task .sn-90-rule {font-size: .8rem; font-weight: 700; color: #9d071a;}
+.sn-90-task .sn-90-tip {color: #51473f;}
+.sn-90-task .sn-90-result {font-weight: 700; padding: .35rem .5rem; background: #f3ede4; border-radius: 5px;}
+.sn-90-links a,.sn-90-note a {color: #174b65; text-decoration: underline; text-underline-offset: .14em;}
+.sn-90-links a {display: block; padding: .24rem 0;}
+.sn-90-note {margin-top: .6rem;}
+@media (max-width: 670px) {
+  .sn-90-controls,.sn-90-grid {grid-template-columns: minmax(0,1fr);}
+}
+@page {size: auto; margin: 11mm;}
+@media print {
+  html,body.sn-arrival-guide {background: #fff; color: #000;}
+  body.sn-arrival-guide > :not(main), body.sn-arrival-guide main > :not(.sn-90-shell),
+  .sn-90-shell > :not(.sn-90), .sn-90-controls, .sn-90-feedback, .sn-90-static {display: none !important;}
+  body.sn-arrival-guide main {margin: 0 !important; padding: 0 !important;}
+  .sn-90-shell {max-width: none !important; margin: 0 !important; padding: 0 !important;}
+  .sn-90 {border-radius: 0; border: 0; padding: 0; margin: 0; background: #fff;}
+  .sn-90 h2 {font-size: 21pt;}
+  .sn-90 h3 {font-size: 13pt;}
+  .sn-90-grid {display: block;}
+  .sn-90-task {break-inside: avoid; border: 0; border-top: 1px solid #aaa; border-radius: 0; padding: .22rem 0; margin: 0;}
+  .sn-90-task h4 {margin: .2rem 0; font-size: 11pt;}
+  .sn-90 p,.sn-90-task p {font-size: 9pt; margin: .16rem 0; line-height: 1.35;}
+  .sn-90-task .sn-90-result {padding: 0;}
+  .sn-90-task .sn-90-links a {display: inline; padding: 0;}
+  .sn-90-task .sn-90-links a + a::before {content: ' · ';}
+  .sn-90 .sn-90-print-url {display: block !important; margin-top: .5rem;}
+}

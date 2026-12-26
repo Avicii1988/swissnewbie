@@ -358,13 +358,15 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 <link rel="stylesheet" href="/voucher-cards.css">
 <link rel="stylesheet" href="/de-pilot.css">
 <style id="de-home-voucher-first">
-/* DE homepage only: voucher codes are the primary hero action; checklist is a secondary link. */
-body.de-pilot-home .hero-ctas .dp-checklist{color:#f7f5f0;font-size:0.95rem;min-height:44px;display:inline-flex;align-items:center;}
+/* DE homepage only: voucher codes stay primary; the checklist is a quiet outline action. */
+body.de-pilot-home .hero-ctas{align-items:stretch;width:max-content;max-width:100%;}
+body.de-pilot-home .hero-ctas .dp-checklist{background:transparent;border:1px solid rgba(247,245,240,.38);border-radius:10px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;color:#f7f5f0;font-size:0.95rem;text-decoration:none;box-shadow:none;}
+body.de-pilot-home .hero-ctas .dp-checklist:hover{background:rgba(247,245,240,.08);border-color:rgba(247,245,240,.58);color:#fff;transform:none;}
 /* phones: the actions come before the decorative scene so the voucher button is in the first viewport */
 @media (max-width:480px){
   body.de-pilot-home .hero-left{display:flex;flex-direction:column;}
   body.de-pilot-home .hero-left>*{order:0;}
-  body.de-pilot-home .hero-ctas{order:1;}
+  body.de-pilot-home .hero-ctas{order:1;width:100%;}
   body.de-pilot-home .dp-scene{order:2;margin:1.2rem 0 0;}
 }
 </style>
