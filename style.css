@@ -311,5 +311,7 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 .guide-visual-pilot .gvp-timeline .gvp-dot{position:absolute;left:0;top:50%;transform:translateY(-50%);border-radius:50%;}
 .guide-visual-pilot .gvp-tl-label{min-width:0;overflow-wrap:anywhere;}
 @media (min-width:640px){.guide-visual-pilot{padding:24px 24px;}.guide-visual-pilot .gvp-cards-3{grid-template-columns:repeat(3,1fr);}.guide-visual-pilot .gvp-cards-2{grid-template-columns:repeat(2,1fr);}}
+/* guides hub: the category pill at the foot of each card hugs its text instead of stretching across the card */
+.guide-index-card>.gic-tag{align-self:flex-start;}
 /* a voucher grid with exactly one visible card: the card spans the full row instead of leaving an empty half */
 .voucher-grid:not(:has(>:not(.cssq-hidden)~:not(.cssq-hidden)))>*{grid-column:1/-1;}
