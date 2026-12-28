@@ -151,6 +151,11 @@
 .kvg-deadline-banner .dl-icon{font-size:2rem;flex-shrink:0;}
 .kvg-deadline-banner .dl-text h2{margin:0 0 4px;font-size:1.1rem;font-family:'Fraunces',serif;font-weight:700;}
 .kvg-deadline-banner .dl-text p{margin:0;font-size:0.85rem;opacity:0.92;}
+/* EN quick-answer deadline box as the light hub quick-answer card: white card, dark text, red accent bar */
+body.hub-pilot .kvg-deadline-banner#deadline{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;color:var(--hp-text);}
+body.hub-pilot .kvg-deadline-banner#deadline .dl-icon{background:var(--hp-tile);}
+body.hub-pilot .kvg-deadline-banner#deadline .dl-text h2{color:var(--hp-text);}
+body.hub-pilot .kvg-deadline-banner#deadline .dl-text a{color:var(--hp-red-ink)!important;}
 .kvg-steps{counter-reset:step;max-width:860px;margin:0 auto;}
 .kvg-step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border);}
 .kvg-step:last-child{border-bottom:none;}

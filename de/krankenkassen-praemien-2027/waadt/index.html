@@ -74,8 +74,207 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/voucher-cards.css">
+<style id="hub-pilot">
+/* SwissNewbie topic hubs (package "hubs A"): the homepage design language on the hub pages.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+body.hub-pilot{--hp-night:#16130f;--hp-sand:#f6f1ea;--hp-line:#e4ddd3;--hp-red:#d0021b;--hp-red-ink:#b00218;--hp-text:#1d1a17;--hp-soft:#5f5953;--hp-tile:#fbeaec;--hp-focus:#ff8a96;background:var(--hp-sand);}
+body.hub-pilot main :focus-visible{outline:3px solid var(--hp-red);outline-offset:3px;border-radius:4px;}
+body.hub-pilot .topic-hero :focus-visible{outline-color:var(--hp-focus);}
+/* hero: homepage night tone, badge size and type scale, red accent bar under it */
+body.hub-pilot .topic-hero{background:var(--hp-night);}
+body.hub-pilot .topic-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+body.hub-pilot .topic-hero-badge{font-size:0.72rem;padding:5px 14px;margin-bottom:1.4rem;max-width:100%;overflow-wrap:anywhere;}
+body.hub-pilot .topic-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;margin-bottom:1.2rem;overflow-wrap:break-word;}
+body.hub-pilot .topic-hero p{color:rgba(247,245,240,0.74);max-width:560px;}
+/* existing key figures as quiet tiles */
+body.hub-pilot .topic-hero-stats{gap:10px;}
+body.hub-pilot .ths-item{background:rgba(247,245,240,0.05);border:1px solid rgba(247,245,240,0.12);border-radius:12px;padding:12px 14px;}
+body.hub-pilot .ths-label{color:rgba(247,245,240,0.62);}
+/* existing quick answer, framed as on the comparison pages */
+body.hub-pilot .topic-body>.alert.green:first-child{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;color:var(--hp-text);font-size:0.9rem;margin:0 0 36px;}
+/* section headings and text in the homepage rhythm */
+body.hub-pilot .topic-section-title{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .topic-section-sub{color:var(--hp-soft);}
+body.hub-pilot .topic-body p a:not([class]):not([style]){color:var(--hp-red-ink);}
+/* content cards in the homepage card style, emoji icons in the homepage icon tile */
+body.hub-pilot .info-card,body.hub-pilot .cost-card,body.hub-pilot .faq-item{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .faq-q{background:#fff;min-height:44px;}
+body.hub-pilot .ic-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+/* tables as on the comparison pages; narrow-screen card labels stay visual only */
+@media (min-width:601px){
+  body.hub-pilot .provider-table{background:#fff;}
+  body.hub-pilot .provider-table th{background:var(--hp-night);color:#fff;}
+}
+@media (max-width:600px){
+  body.hub-pilot .table-scroll .provider-table td:not(:first-child)::before{content:attr(data-label);content:attr(data-label) / "";}
+}
+/* related link cards as homepage topic cards */
+body.hub-pilot .rg-section{background:var(--hp-sand);border-top:1px solid var(--hp-line);}
+body.hub-pilot .rg-label{color:var(--hp-soft);}
+body.hub-pilot .rg-grid{gap:10px;}
+body.hub-pilot .rg-link{min-height:56px;padding:12px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;color:var(--hp-text);font-size:0.9rem;gap:10px;line-height:1.25;}
+body.hub-pilot .rg-link:hover{border-color:var(--hp-red);}
+body.hub-pilot .rg-link-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;}
+@media (max-width:480px){
+  body.hub-pilot .topic-hero::after{left:4vw;}
+  body.hub-pilot .topic-hero-badge{font-size:0.63rem;}
+  body.hub-pilot .topic-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+  /* narrow phones: roomier labels and full-width link cards so long words wrap less */
+  body.hub-pilot .ths-item{padding:10px;}
+  body.hub-pilot .ths-label{letter-spacing:0.02em;}
+  body.hub-pilot .rg-grid{grid-template-columns:1fr;}
+}
+</style>
+<style id="hub-pilot-guides">
+/* Guides and permits hubs (package "guides + permits"): the hub-pilot design on the hub-hero and
+   guide-hero layouts. Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+/* heroes: homepage night tone, left-aligned, badge, type scale and red accent bar as on the topic hubs */
+body.hub-pilot .hub-hero,body.hub-pilot .guide-hero{position:relative;background:var(--hp-night);color:#f7f5f0;text-align:left;padding:52px 5vw 48px;}
+body.hub-pilot .hub-hero::after,body.hub-pilot .guide-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+body.hub-pilot .hub-hero-badge,body.hub-pilot .guide-hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(208,2,27,0.15);border:1px solid rgba(208,2,27,0.25);color:var(--red-light);font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:1.4rem;max-width:100%;overflow-wrap:anywhere;}
+body.hub-pilot .guide-hero-badge.gh2-badge{padding-left:5px;}
+body.hub-pilot .hub-hero h1,body.hub-pilot .guide-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:500;color:#f7f5f0;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;letter-spacing:-0.03em;margin-bottom:1.2rem;overflow-wrap:break-word;hyphens:manual;}
+body.hub-pilot .hub-hero h1 em{font-style:italic;color:var(--red-light);}
+body.hub-pilot .hub-hero-desc,body.hub-pilot .guide-hero-desc{color:rgba(247,245,240,0.74);max-width:560px;margin:0 0 4px;font-size:0.95rem;line-height:1.7;}
+/* section headings in the homepage rhythm */
+body.hub-pilot .hub-section-title,body.hub-pilot .guide-section h2{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .hub-section-title{border-bottom:1px solid var(--hp-line);}
+body.hub-pilot .guide-section p a:not([class]):not([style]),body.hub-pilot .guide-section li a:not([class]):not([style]){color:var(--hp-red-ink);}
+/* guide cards and permit cards in the homepage card style, emoji icons in the homepage icon tile */
+body.hub-pilot .guide-index-card,body.hub-pilot .permit-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .guide-index-card:hover{border-color:var(--hp-red);box-shadow:none;}
+body.hub-pilot .gic-icon,body.hub-pilot .related-guide-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .gic-title{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .gic-desc{color:var(--hp-soft);}
+/* existing quick answer, framed as on the topic hubs */
+body.hub-pilot main .alert.green{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;color:var(--hp-text);}
+/* table of contents as a quiet card with full-height tap rows */
+body.hub-pilot .toc-box{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .toc-list{gap:0;}
+body.hub-pilot .toc-list li{display:flex;align-items:center;}
+body.hub-pilot .toc-list li::before{margin-right:6px;}
+body.hub-pilot .toc-list li a{display:flex;align-items:center;min-height:44px;flex:1;}
+body.hub-pilot .toc-list li a:hover{color:var(--hp-red);}
+/* related guides as homepage topic cards */
+body.hub-pilot .related-guides{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .related-guide-card{background:var(--hp-sand);border:1px solid var(--hp-line);border-radius:12px;min-height:56px;padding:12px;}
+body.hub-pilot .related-guide-icon{margin-bottom:6px;}
+body.hub-pilot .related-guide-card:hover{border-color:var(--hp-red);}
+body.hub-pilot .related-guide-title{color:var(--hp-text);font-size:0.86rem;}
+/* next step box framed like an answer box; its existing call to action as the red primary button */
+body.hub-pilot .next-step-box{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:12px;}
+body.hub-pilot .next-step-cta{background:var(--hp-red);color:#fff;min-height:44px;border-radius:10px;font-weight:700;}
+body.hub-pilot .next-step-cta:hover{background:var(--hp-red-ink);}
+@media (max-width:480px){
+  body.hub-pilot .hub-hero,body.hub-pilot .guide-hero{padding:28px 4vw 34px;}
+  body.hub-pilot .hub-hero::after,body.hub-pilot .guide-hero::after{left:4vw;}
+  body.hub-pilot .hub-hero-badge,body.hub-pilot .guide-hero-badge{font-size:0.63rem;}
+  body.hub-pilot .hub-hero h1,body.hub-pilot .guide-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+}
+</style>
+<style id="hub-pilot-core">
+/* Core guides (package "core guides"): hero buttons, hub cards and source lists in the hub-pilot design.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards and the 90-day planner keep their own styling. */
+/* existing hero links: red primary and outlined secondary, both the same width */
+body.hub-pilot .topic-hero-actions{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;max-width:100%;}
+body.hub-pilot .topic-hero-actions a{justify-content:center;gap:8px;min-height:44px;border-radius:10px;font-weight:700;text-align:center;}
+body.hub-pilot .hub-btn-primary{background:var(--hp-red);color:#fff;}
+body.hub-pilot .hub-btn-primary:hover{background:var(--hp-red-ink);}
+body.hub-pilot .hub-btn-secondary{background:transparent;color:#f7f5f0;border:1.5px solid rgba(247,245,240,0.4);}
+body.hub-pilot .hub-btn-secondary:hover{background:rgba(247,245,240,0.08);}
+/* hub cards as homepage topic cards, emoji in the homepage icon tile */
+body.hub-pilot .hub-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .hub-card:hover{border-color:var(--hp-red);box-shadow:none;}
+body.hub-pilot .hub-card-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .hub-card-title{color:var(--hp-text);}
+body.hub-pilot .hub-card-desc{color:var(--hp-soft);}
+body.hub-pilot .hub-card-tag{align-self:flex-start;}
+/* sources as a quiet card */
+body.hub-pilot .source-list{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+@media (max-width:480px){
+  body.hub-pilot .topic-hero-actions{display:grid;grid-auto-flow:row;width:100%;}
+}
+</style>
+<style id="hub-pilot-mobile">
+/* Mobile guides (package "mobile pages"): the existing decision list framed like the hub answer boxes.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+body.hub-pilot .decision-tree{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:18px 20px;}
+body.hub-pilot .decision-tree-title{color:var(--hp-red-ink);}
+/* the existing who-this-is-for box in the hero gets room below the intro */
+body.hub-pilot .guide-hero-desc+.guide-for-whom{margin-top:16px;}
+</style>
+<style id="hub-pilot-legal">
+/* Legal guides (package "legal pages"): contents nav, checklists, call-to-action rows and the referral form
+   in the hub-pilot design. Scoped to body.hub-pilot; CSS only, no markup or text changes; form behaviour unchanged. */
+body.hub-pilot .toc-nav{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .toc-nav ol{gap:0;}
+body.hub-pilot .toc-nav ol li a{display:inline-flex;align-items:center;min-height:44px;}
+body.hub-pilot .toc-nav ol li a:hover{color:var(--hp-red);}
+/* long compound words in section headings (e.g. German) wrap instead of running past the screen edge */
+body.hub-pilot .guide-section h2,body.hub-pilot .topic-section-title{overflow-wrap:break-word;hyphens:auto;}
+body.hub-pilot .checklist-simple li{background:#fff;border:1px solid var(--hp-line);border-radius:10px;color:var(--hp-text);}
+/* existing call-to-action rows: red primary, outlined secondary of the same width */
+body.hub-pilot .cta-row{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;max-width:100%;}
+body.hub-pilot .cta-row a{justify-content:center;text-align:center;min-height:44px;border-radius:10px;font-weight:700;margin-top:0;}
+body.hub-pilot .neutral-cta{background:transparent;color:var(--hp-text);border:1.5px solid var(--hp-text);}
+body.hub-pilot .neutral-cta:hover{border-color:var(--hp-red);color:var(--hp-red-ink);}
+/* the existing referral form as a hub card */
+body.hub-pilot .lead-form{border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .lead-form .pdf-field input:not([type=checkbox]),body.hub-pilot .lead-form .pdf-field select{min-height:44px;border-radius:8px;}
+body.hub-pilot .lead-form .pdf-field input:not([type=checkbox]):focus,body.hub-pilot .lead-form .pdf-field select:focus,body.hub-pilot .lead-form .pdf-field textarea:focus{border-color:var(--hp-red);}
+body.hub-pilot .lead-form label.lf-check{min-height:44px;align-items:center;margin:0;}
+body.hub-pilot .lead-form label.lf-check input[type=checkbox]{margin-top:0;}
+body.hub-pilot .lead-form .lf-consent label{min-height:44px;}
+body.hub-pilot .lead-form .pdf-submit{background:var(--hp-red);min-height:44px;border-radius:10px;font-weight:700;}
+body.hub-pilot .lead-form .pdf-submit:hover{background:var(--hp-red-ink);}
+@media (max-width:480px){
+  body.hub-pilot .cta-row{display:grid;grid-auto-flow:row;width:100%;}
+}
+</style>
+<style id="hub-pilot-health">
+/* Health-insurance side pages (package "health insurance side pages"): deadline banner, franchise calculator,
+   step list, savings cards and cancellation letter in the hub-pilot design. Scoped to body.hub-pilot;
+   CSS only, no markup or text changes; calculator and copy logic unchanged. Ad cards keep their own styling. */
+body.hub-pilot .kvg-deadline-banner{background:var(--hp-night);border-left:5px solid var(--hp-red);border-radius:12px;}
+body.hub-pilot .kvg-deadline-banner .dl-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(247,245,240,0.08);font-size:1.4rem;line-height:1;}
+body.hub-pilot .kvg-deadline-banner .dl-text a{color:#f7f5f0;}
+/* franchise calculator as a hub card */
+body.hub-pilot .fc-box,body.hub-pilot .cancellation-box{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .fc-box h2{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .fc-sub,body.hub-pilot .fc-hint{color:var(--hp-soft);}
+body.hub-pilot .fc-input-wrap{min-height:44px;background:#fff;border-color:var(--hp-line);border-radius:8px;}
+body.hub-pilot .fc-input-wrap:focus-within{border-color:var(--hp-red);}
+body.hub-pilot .fc-range-row input[type=range]{min-height:44px;}
+body.hub-pilot .fc-result{background:var(--hp-sand);border-color:var(--hp-line);border-radius:10px;}
+body.hub-pilot .fc-stat{background:#fff;border-color:var(--hp-line);}
+body.hub-pilot .fc-cta,body.hub-pilot .copy-template-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-weight:700;background:var(--hp-red);}
+body.hub-pilot .fc-cta:hover,body.hub-pilot .copy-template-btn:hover{background:var(--hp-red-ink);opacity:1;}
+body.hub-pilot .fc-assumptions summary{min-height:44px;padding:12px 0;box-sizing:border-box;}
+/* numbered steps in the hub text colours, existing red number circles kept */
+body.hub-pilot .kvg-step{border-bottom-color:var(--hp-line);}
+body.hub-pilot .kvg-step-body h3{color:var(--hp-text);}
+body.hub-pilot .kvg-step-body p{color:var(--hp-soft);}
+/* savings levers as hub cards with the emoji in the icon tile */
+body.hub-pilot .savings-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .savings-card .sc-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .savings-card h4{color:var(--hp-text);}
+/* existing call-to-action rows that carry their own inline flex layout: both links share the row equally, full width when stacked */
+body.hub-pilot .cta-row[style]>a{box-sizing:border-box;flex:1 1 calc(50% - 6px);min-width:min(100%,240px);}
+body.hub-pilot .cancellation-template{background:var(--hp-sand);border-color:var(--hp-line);}
+</style>
+<style id="hub-pilot-premiums">
+/* Premium pages (package "premiums A"): the Lena Keller author box text styles the other hub pages carry in their
+   own page styles, same values, scoped to body.hub-pilot. CSS only. */
+body.hub-pilot .author-box{margin-bottom:32px;}
+body.hub-pilot .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border);}
+body.hub-pilot .author-meta{display:flex;flex-direction:column;gap:2px;}
+body.hub-pilot .author-name{font-weight:600;font-size:0.85rem;color:var(--ink);}
+body.hub-pilot .author-role{font-size:0.75rem;color:var(--muted);}
+body.hub-pilot .author-reviewed{font-size:0.72rem;color:var(--muted);margin-top:3px;}
+body.hub-pilot .author-reviewed strong{color:var(--ink);}
+</style>
 </head>
-<body class="standalone">
+<body class="standalone hub-pilot">
 
 <!-- site-header:start (generated by scripts/build-header.mjs - do not edit by hand) -->
 <div class="mobile-nav-drawer" id="mobileNav">
@@ -116,6 +315,14 @@
   <p class="guide-hero-desc">Die Waadt bleibt 2027 ein teurer Kanton, der Anstieg fällt aber moderat aus: Erwachsene zahlen im Schnitt CHF 544 pro Monat für die Grundversicherung (inkl. Wahlfranchisen und Modelle), CHF 17 oder 3.2 % mehr als 2026. Das ist einer der tiefsten Anstiege der Schweiz und liegt deutlich unter dem Landesdurchschnitt von 4.9 %.</p>
 </div>
 <div style="max-width:860px;margin:0 auto;padding:28px 5vw 0;">
+<div class="author-box gh2-author">
+  <img class="author-avatar" src="/assets/lena-keller-avatar.webp" width="48" height="48" alt="">
+  <div class="author-meta">
+    <div class="author-name">Lena Keller</div>
+    <div class="author-role">Schweizer Relocation-Spezialistin · SwissNewbie</div>
+    <div class="author-reviewed">✓ Zuletzt überprüft: <strong>November 2026</strong> · Basierend auf Bundes- und Kantonsquellen</div>
+  </div>
+</div>
 
 <div class="toc-box"><div class="toc-box-title">Inhalt</div><ol class="toc-list"><li><a href="#praemien">Mittlere Monatsprämien 2026 und 2027</a></li><li><a href="#einordnung">Einordnung</a></li><li><a href="#durchschnitt">Was bedeutet der Durchschnitt?</a></li><li><a href="#fristen">Nächste Fristen für den Wechsel</a></li><li><a href="#vergleichen">Prämien vergleichen</a></li><li><a href="#praemienverbilligung">Prämienverbilligung</a></li><li><a href="#faq">Häufige Fragen</a></li></ol></div>
 
