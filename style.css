@@ -271,7 +271,11 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 .guide-hero.gh2-hero .gh2-accent{color:var(--red-light);font-style:italic;font-family:'Fraunces',serif;font-weight:600;}
 .guide-hero.gh2-hero .guide-hero-desc{color:rgba(247,245,240,0.86);}
 .guide-hero.gh2-hero .guide-hero-desc strong{color:#fff;}
+/* Author box base (every page with the Lena Keller box); .gh2-author adds the shadow, page rules still override */
+.author-box{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--border);max-width:860px;margin-left:auto;margin-right:auto;}
 .author-box.gh2-author{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 18px rgba(26,26,26,0.06);}
+/* small gap when a green note sits directly above the author box */
+.note-zusatz+.author-box{margin-top:16px;}
 .gh2-figure{max-width:860px;margin:0 auto 12px;}
 .gh2-figure img{display:block;width:100%;height:auto;border-radius:17px;border:1px solid var(--border);}
 .gh2-credit{margin-top:8px;font-size:0.72rem;line-height:1.5;color:var(--muted);}
