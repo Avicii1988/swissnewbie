@@ -161,16 +161,16 @@ nav a.active{color:var(--white)!important;border-bottom:2px solid var(--red-ligh
 <style id="illus-pilot">
 /* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
    drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
-   Mobile first, visible at every width: the hero scene sits under the intro paragraph (the headline stays first),
-   block scenes sit directly under their section heading scaled to the column, from 640 px they move beside the
-   heading, and the hero scene moves to the right of the headline from 1024 px. No motion,
+   Mobile first: block scenes show at every width, directly under their section heading scaled to the column,
+   and from 640 px beside the heading. The hero scene is left out below 640 px (owner decision), shows under the
+   intro paragraph from 640 px and moves to the right of the headline from 1024 px. No motion,
    no assets, no text; without :has() support the scenes simply stay in the mobile position. */
 .il{display:block;box-sizing:border-box;}
 .il svg{display:block;width:100%;height:auto;}
-.il-hero{width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-hero{display:none;width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
 .il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
 @media (min-width:640px){
-  .il-hero{width:320px;}
+  .il-hero{display:block;width:320px;}
   :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
   :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
   :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > :is(h2,.topic-section-title){grid-column:1;grid-row:1;align-self:end;}

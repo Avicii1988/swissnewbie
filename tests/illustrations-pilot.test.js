@@ -12,7 +12,7 @@ const PAGES = [...HEALTH, ...MOBILE];
 const scenes = (html) => [...html.matchAll(/<div class="il il-(hero|block)" aria-hidden="true">(<svg [\s\S]*?<\/svg>)<\/div>/g)].map((m) => ({ kind: m[1], svg: m[2], at: m.index }));
 const css = (html) => html.match(/<style id="illus-pilot">[\s\S]*?<\/style>\n/)[0];
 
-test('illustrations: one identical scene stylesheet, every scene visible at every width, on all six pages, right before the site header stylesheet', () => {
+test('illustrations: one identical scene stylesheet, hero scene from 640 px, block scenes at every width, on all six pages, right before the site header stylesheet', () => {
   const ref = css(read(PAGES[0]));
   for (const p of PAGES) {
     const html = read(p);
@@ -23,8 +23,10 @@ test('illustrations: one identical scene stylesheet, every scene visible at ever
   assert.doesNotMatch(rules, /@import|url\(|@font-face|animation|transition|@keyframes|[{;\s]content:|\.(vg|dc)-/);
   assert.match(rules, /\.il-hero\{[^}]*aspect-ratio:3\/2/);
   assert.match(rules, /> \.il-block\{[^}]*aspect-ratio:8\/5/);
-  assert.doesNotMatch(rules, /display:\s*none|visibility:\s*hidden|opacity:\s*0/, 'every scene visible at every width');
-  assert.match(rules, /^\.il-hero\{width:100%;max-width:360px;aspect-ratio:3\/2;[^}]*\}$/m, 'hero scene scales to the mobile column');
+  assert.doesNotMatch(rules, /visibility:\s*hidden|opacity:\s*0/);
+  assert.deepEqual(rules.match(/[^{}]*\{[^}]*display:\s*none[^}]*\}/g).map((r) => r.trim()), ['.il-hero{display:none;width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}'], 'only the hero scene is hidden, and only by default (below 640 px)');
+  assert.match(rules, /@media \(min-width:640px\)\{\n  \.il-hero\{display:block;width:320px;\}/, 'hero scene shown from 640 px');
+  assert.doesNotMatch(rules.match(/\.il-block\{[^}]*\}/g).join(''), /display:\s*none/, 'block scenes visible at every width');
   assert.match(rules, /^\.il-block\{width:100%;max-width:320px;aspect-ratio:8\/5;[^}]*\}$/m, 'block scenes scale to the mobile column');
   assert.match(rules, /@media \(min-width:640px\)/);
 });
