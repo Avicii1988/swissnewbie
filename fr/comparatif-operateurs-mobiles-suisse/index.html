@@ -98,13 +98,14 @@ nav a.active{color:var(--white)!important;border-bottom:2px solid var(--red-ligh
 <style id="illus-pilot">
 /* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
    drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
-   Mobile first: the hero scene sits under the hero text (the headline stays first), block scenes show from 640 px
-   beside their section heading, and the hero scene moves to the right of the headline from 1024 px. No motion,
+   Mobile first, visible at every width: the hero scene sits under the intro paragraph (the headline stays first),
+   block scenes sit directly under their section heading scaled to the column, from 640 px they move beside the
+   heading, and the hero scene moves to the right of the headline from 1024 px. No motion,
    no assets, no text; without :has() support the scenes simply stay in the mobile position. */
 .il{display:block;box-sizing:border-box;}
 .il svg{display:block;width:100%;height:auto;}
-.il-hero{width:min(100%,260px);aspect-ratio:3/2;margin:22px 0 0;}
-.il-block{display:none;}
+.il-hero{width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
 @media (min-width:640px){
   .il-hero{width:320px;}
   :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
@@ -114,7 +115,7 @@ nav a.active{color:var(--white)!important;border-bottom:2px solid var(--red-ligh
 }
 @media (min-width:1024px){
   html body :is(.topic-hero,.gh2-hero):has(> .il-hero){--il-w:clamp(300px,31vw,420px);position:relative;padding-right:calc(5vw + var(--il-w) + 40px);min-height:calc(var(--il-w) * 2 / 3 + 96px);box-sizing:border-box;}
-  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;transform:translateY(-50%);}
+  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;max-width:none;transform:translateY(-50%);}
 }
 </style>
 <link rel="stylesheet" href="/site-header.css">
@@ -200,8 +201,8 @@ body.fr-pilot-guide #overview:focus-visible{outline:3px solid var(--fp-red);}
   <div class="guide-hero-badge gh2-badge"><span class="gh2-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path fill="#fff" fill-rule="evenodd" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 15.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM7.5 5v11h9V5h-9z"/></svg></span><span>Comparatif opérateurs · Mis à jour en décembre 2026</span></div>
   <h1>Sunrise vs Swisscom vs Salt vs Wingo pour les <span class="gh2-accent">nouveaux arrivants</span> (2026)</h1>
   <p class="guide-hero-desc">Quatre opérateurs mobiles suisses comparés : prix réels, durées de contrat, réseaux et roaming UE. Quel abonnement convient à vos premiers mois en Suisse ?</p>
-  <p class="fp-jump"><a class="fp-jump-cta" href="#overview">Voir le comparatif <span aria-hidden="true">↓</span></a></p>
   <div class="il il-hero" aria-hidden="true"><svg viewBox="0 0 480 320" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="480" height="320" rx="20" fill="#f4f1ea"/><rect x="178" y="36" width="140" height="252" rx="26" fill="#fff" stroke="#17181a" stroke-width="6"/><rect x="194" y="68" width="108" height="176" rx="10" fill="#d9d2c5"/><rect x="226" y="50" width="44" height="8" rx="4" fill="#17181a"/><circle cx="248" cy="266" r="8" stroke="#17181a" stroke-width="5"/><rect x="210" y="92" width="76" height="12" rx="6" fill="#17181a"/><rect x="210" y="118" width="56" height="10" rx="5" fill="#fff"/><rect x="210" y="140" width="64" height="10" rx="5" fill="#fff"/><rect x="210" y="198" width="76" height="28" rx="10" fill="#d0021b"/><circle cx="352" cy="96" r="8" fill="#d0021b"/><path d="M352 68 A28 28 0 0 1 380 96" stroke="#17181a" stroke-width="6"/><path d="M352 44 A52 52 0 0 1 404 96" stroke="#17181a" stroke-width="6"/><path d="M352 20 A76 76 0 0 1 428 96" stroke="#17181a" stroke-width="6"/><path d="M76 196 H126 L146 216 V280 H76 Z" fill="#d0021b" stroke="#17181a" stroke-width="6"/><rect x="92" y="222" width="38" height="40" rx="6" fill="#f4f1ea" stroke="#17181a" stroke-width="4"/><path d="M92 242 H130 M111 222 V262" stroke="#17181a" stroke-width="4"/></svg></div>
+  <p class="fp-jump"><a class="fp-jump-cta" href="#overview">Voir le comparatif <span aria-hidden="true">↓</span></a></p>
 </div>
 
 <div class="guide-section"><p>Quatre noms couvrent l'essentiel du marché mobile suisse, et les prix varient fortement pour des données comparables. Voici ce que chaque opérateur facture réellement en décembre 2026, et à qui il convient. Pour les réseaux, Internet fixe et la TV, consultez notre <a href="/fr/mobile-internet/">aperçu du mobile et d’Internet en Suisse</a>.</p></div>

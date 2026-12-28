@@ -12,7 +12,7 @@ const PAGES = [...HEALTH, ...MOBILE];
 const scenes = (html) => [...html.matchAll(/<div class="il il-(hero|block)" aria-hidden="true">(<svg [\s\S]*?<\/svg>)<\/div>/g)].map((m) => ({ kind: m[1], svg: m[2], at: m.index }));
 const css = (html) => html.match(/<style id="illus-pilot">[\s\S]*?<\/style>\n/)[0];
 
-test('illustrations: one identical scene stylesheet on all six pages, right before the site header stylesheet', () => {
+test('illustrations: one identical scene stylesheet, every scene visible at every width, on all six pages, right before the site header stylesheet', () => {
   const ref = css(read(PAGES[0]));
   for (const p of PAGES) {
     const html = read(p);
@@ -23,7 +23,9 @@ test('illustrations: one identical scene stylesheet on all six pages, right befo
   assert.doesNotMatch(rules, /@import|url\(|@font-face|animation|transition|@keyframes|[{;\s]content:|\.(vg|dc)-/);
   assert.match(rules, /\.il-hero\{[^}]*aspect-ratio:3\/2/);
   assert.match(rules, /> \.il-block\{[^}]*aspect-ratio:8\/5/);
-  assert.match(rules, /^\.il-block\{display:none;\}$/m, 'block scenes hidden on small screens by default');
+  assert.doesNotMatch(rules, /display:\s*none|visibility:\s*hidden|opacity:\s*0/, 'every scene visible at every width');
+  assert.match(rules, /^\.il-hero\{width:100%;max-width:360px;aspect-ratio:3\/2;[^}]*\}$/m, 'hero scene scales to the mobile column');
+  assert.match(rules, /^\.il-block\{width:100%;max-width:320px;aspect-ratio:8\/5;[^}]*\}$/m, 'block scenes scale to the mobile column');
   assert.match(rules, /@media \(min-width:640px\)/);
 });
 
@@ -44,7 +46,7 @@ test('illustrations: health hub has the shield scene in the hero and three block
     assert.deepEqual(s.map((x) => x.kind), ['hero', 'block', 'block', 'block'], p);
     assert.deepEqual(s.map((x) => x.svg), ref, `${p}: same drawings as EN`);
     const hero = html.indexOf('<div class="topic-hero">');
-    assert.ok(hero < s[0].at && html.slice(s[0].at).startsWith(`<div class="il il-hero" aria-hidden="true">${ref[0]}</div></div>\n\n<div style="max-width:860px;margin:0 auto 20px`), `${p}: last element of the hero`);
+    assert.ok(hero < s[0].at && html.slice(s[0].at - 4).startsWith(`</p><div class="il il-hero" aria-hidden="true">${ref[0]}</div><div class="topic-hero-stats">`), `${p}: right after the intro paragraph, before the key figures`);
     const titles = [...html.matchAll(/<div class="topic-section"><div class="topic-section-title">[^<]*<\/div>/g)];
     assert.equal(titles.length, 8, p);
     [0, 2, 6].forEach((t, i) => assert.equal(titles[t].index + titles[t][0].length, s[i + 1].at, `${p}: block scene after section ${t}`));
@@ -61,7 +63,9 @@ test('illustrations: mobile comparison has the handset scene in the hero, criter
     assert.deepEqual(s.map((x) => x.kind), ['hero', 'block', 'block'], p);
     assert.deepEqual(s.map((x) => x.svg), ref, `${p}: same drawings as EN`);
     const hero = html.match(/<div class="guide-hero gh2-hero">[\s\S]*?\n<\/div>/)[0];
-    assert.ok(hero.endsWith(`\n  <div class="il il-hero" aria-hidden="true">${ref[0]}</div>\n</div>`), `${p}: last element of the hero`);
+    assert.match(hero, /<p class="guide-hero-desc">[^<]+<\/p>\n  <div class="il il-hero" aria-hidden="true"><svg /, `${p}: right after the intro paragraph`);
+    assert.ok(hero.includes(`<div class="il il-hero" aria-hidden="true">${ref[0]}</div>\n`), p);
+    const jump = hero.search(/<p class="(ep|fp)-jump">/); if (jump > -1) assert.ok(hero.indexOf('class="il il-hero"') < jump, `${p}: above the button row`);
     heads[n].forEach((h, i) => assert.equal(html.indexOf(h) + h.length, s[i + 1].at, `${p}: block scene after ${h}`));
   });
 });

@@ -98,13 +98,14 @@ nav a.active{color:var(--white)!important;border-bottom:2px solid var(--red-ligh
 <style id="illus-pilot">
 /* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
    drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
-   Mobile first: the hero scene sits under the hero text (the headline stays first), block scenes show from 640 px
-   beside their section heading, and the hero scene moves to the right of the headline from 1024 px. No motion,
+   Mobile first, visible at every width: the hero scene sits under the intro paragraph (the headline stays first),
+   block scenes sit directly under their section heading scaled to the column, from 640 px they move beside the
+   heading, and the hero scene moves to the right of the headline from 1024 px. No motion,
    no assets, no text; without :has() support the scenes simply stay in the mobile position. */
 .il{display:block;box-sizing:border-box;}
 .il svg{display:block;width:100%;height:auto;}
-.il-hero{width:min(100%,260px);aspect-ratio:3/2;margin:22px 0 0;}
-.il-block{display:none;}
+.il-hero{width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
 @media (min-width:640px){
   .il-hero{width:320px;}
   :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
@@ -114,7 +115,7 @@ nav a.active{color:var(--white)!important;border-bottom:2px solid var(--red-ligh
 }
 @media (min-width:1024px){
   html body :is(.topic-hero,.gh2-hero):has(> .il-hero){--il-w:clamp(300px,31vw,420px);position:relative;padding-right:calc(5vw + var(--il-w) + 40px);min-height:calc(var(--il-w) * 2 / 3 + 96px);box-sizing:border-box;}
-  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;transform:translateY(-50%);}
+  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;max-width:none;transform:translateY(-50%);}
 }
 </style>
 <link rel="stylesheet" href="/site-header.css">
