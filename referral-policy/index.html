@@ -26,8 +26,228 @@
   .policy-updated{font-size:0.72rem;color:var(--muted);margin-top:40px;padding-top:16px;border-top:1px solid var(--border);}
 </style>
 <link rel="stylesheet" href="/site-header.css">
+<style id="hub-pilot">
+/* SwissNewbie topic hubs (package "hubs A"): the homepage design language on the hub pages.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+body.hub-pilot{--hp-night:#16130f;--hp-sand:#f6f1ea;--hp-line:#e4ddd3;--hp-red:#d0021b;--hp-red-ink:#b00218;--hp-text:#1d1a17;--hp-soft:#5f5953;--hp-tile:#fbeaec;--hp-focus:#ff8a96;background:var(--hp-sand);}
+body.hub-pilot main :focus-visible{outline:3px solid var(--hp-red);outline-offset:3px;border-radius:4px;}
+body.hub-pilot .topic-hero :focus-visible{outline-color:var(--hp-focus);}
+/* hero: homepage night tone, badge size and type scale, red accent bar under it */
+body.hub-pilot .topic-hero{background:var(--hp-night);}
+body.hub-pilot .topic-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+body.hub-pilot .topic-hero-badge{font-size:0.72rem;padding:5px 14px;margin-bottom:1.4rem;max-width:100%;overflow-wrap:anywhere;}
+body.hub-pilot .topic-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;margin-bottom:1.2rem;overflow-wrap:break-word;}
+body.hub-pilot .topic-hero p{color:rgba(247,245,240,0.74);max-width:560px;}
+/* existing key figures as quiet tiles */
+body.hub-pilot .topic-hero-stats{gap:10px;}
+body.hub-pilot .ths-item{background:rgba(247,245,240,0.05);border:1px solid rgba(247,245,240,0.12);border-radius:12px;padding:12px 14px;}
+body.hub-pilot .ths-label{color:rgba(247,245,240,0.62);}
+/* existing quick answer, framed as on the comparison pages */
+body.hub-pilot .topic-body>.alert.green:first-child{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;color:var(--hp-text);font-size:0.9rem;margin:0 0 36px;}
+/* section headings and text in the homepage rhythm */
+body.hub-pilot .topic-section-title{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .topic-section-sub{color:var(--hp-soft);}
+body.hub-pilot .topic-body p a:not([class]):not([style]){color:var(--hp-red-ink);}
+/* content cards in the homepage card style, emoji icons in the homepage icon tile */
+body.hub-pilot .info-card,body.hub-pilot .cost-card,body.hub-pilot .faq-item{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .faq-q{background:#fff;min-height:44px;}
+body.hub-pilot .ic-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+/* tables as on the comparison pages; narrow-screen card labels stay visual only */
+@media (min-width:601px){
+  body.hub-pilot .provider-table{background:#fff;}
+  body.hub-pilot .provider-table th{background:var(--hp-night);color:#fff;}
+}
+@media (max-width:600px){
+  body.hub-pilot .table-scroll .provider-table td:not(:first-child)::before{content:attr(data-label);content:attr(data-label) / "";}
+}
+/* related link cards as homepage topic cards */
+body.hub-pilot .rg-section{background:var(--hp-sand);border-top:1px solid var(--hp-line);}
+body.hub-pilot .rg-label{color:var(--hp-soft);}
+body.hub-pilot .rg-grid{gap:10px;}
+body.hub-pilot .rg-link{min-height:56px;padding:12px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;color:var(--hp-text);font-size:0.9rem;gap:10px;line-height:1.25;}
+body.hub-pilot .rg-link:hover{border-color:var(--hp-red);}
+body.hub-pilot .rg-link-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;}
+@media (max-width:480px){
+  body.hub-pilot .topic-hero::after{left:4vw;}
+  body.hub-pilot .topic-hero-badge{font-size:0.63rem;}
+  body.hub-pilot .topic-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+  /* narrow phones: roomier labels and full-width link cards so long words wrap less */
+  body.hub-pilot .ths-item{padding:10px;}
+  body.hub-pilot .ths-label{letter-spacing:0.02em;}
+  body.hub-pilot .rg-grid{grid-template-columns:1fr;}
+}
+</style>
+<style id="hub-pilot-guides">
+/* Guides and permits hubs (package "guides + permits"): the hub-pilot design on the hub-hero and
+   guide-hero layouts. Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+/* heroes: homepage night tone, left-aligned, badge, type scale and red accent bar as on the topic hubs */
+body.hub-pilot .hub-hero,body.hub-pilot .guide-hero{position:relative;background:var(--hp-night);color:#f7f5f0;text-align:left;padding:52px 5vw 48px;}
+body.hub-pilot .hub-hero::after,body.hub-pilot .guide-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+body.hub-pilot .hub-hero-badge,body.hub-pilot .guide-hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(208,2,27,0.15);border:1px solid rgba(208,2,27,0.25);color:var(--red-light);font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:1.4rem;max-width:100%;overflow-wrap:anywhere;}
+body.hub-pilot .guide-hero-badge.gh2-badge{padding-left:5px;}
+body.hub-pilot .hub-hero h1,body.hub-pilot .guide-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:500;color:#f7f5f0;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;letter-spacing:-0.03em;margin-bottom:1.2rem;overflow-wrap:break-word;hyphens:manual;}
+body.hub-pilot .hub-hero h1 em{font-style:italic;color:var(--red-light);}
+body.hub-pilot .hub-hero-desc,body.hub-pilot .guide-hero-desc{color:rgba(247,245,240,0.74);max-width:560px;margin:0 0 4px;font-size:0.95rem;line-height:1.7;}
+/* section headings in the homepage rhythm */
+body.hub-pilot .hub-section-title,body.hub-pilot .guide-section h2{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .hub-section-title{border-bottom:1px solid var(--hp-line);}
+body.hub-pilot .guide-section p a:not([class]):not([style]),body.hub-pilot .guide-section li a:not([class]):not([style]){color:var(--hp-red-ink);}
+/* guide cards and permit cards in the homepage card style, emoji icons in the homepage icon tile */
+body.hub-pilot .guide-index-card,body.hub-pilot .permit-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .guide-index-card:hover{border-color:var(--hp-red);box-shadow:none;}
+body.hub-pilot .gic-icon,body.hub-pilot .related-guide-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .gic-title{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .gic-desc{color:var(--hp-soft);}
+/* existing quick answer, framed as on the topic hubs */
+body.hub-pilot main .alert.green{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;color:var(--hp-text);}
+/* table of contents as a quiet card with full-height tap rows */
+body.hub-pilot .toc-box{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .toc-list{gap:0;}
+body.hub-pilot .toc-list li{display:flex;align-items:center;}
+body.hub-pilot .toc-list li::before{margin-right:6px;}
+body.hub-pilot .toc-list li a{display:flex;align-items:center;min-height:44px;flex:1;}
+body.hub-pilot .toc-list li a:hover{color:var(--hp-red);}
+/* related guides as homepage topic cards */
+body.hub-pilot .related-guides{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .related-guide-card{background:var(--hp-sand);border:1px solid var(--hp-line);border-radius:12px;min-height:56px;padding:12px;}
+body.hub-pilot .related-guide-icon{margin-bottom:6px;}
+body.hub-pilot .related-guide-card:hover{border-color:var(--hp-red);}
+body.hub-pilot .related-guide-title{color:var(--hp-text);font-size:0.86rem;}
+/* next step box framed like an answer box; its existing call to action as the red primary button */
+body.hub-pilot .next-step-box{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:12px;}
+body.hub-pilot .next-step-cta{background:var(--hp-red);color:#fff;min-height:44px;border-radius:10px;font-weight:700;}
+body.hub-pilot .next-step-cta:hover{background:var(--hp-red-ink);}
+@media (max-width:480px){
+  body.hub-pilot .hub-hero,body.hub-pilot .guide-hero{padding:28px 4vw 34px;}
+  body.hub-pilot .hub-hero::after,body.hub-pilot .guide-hero::after{left:4vw;}
+  body.hub-pilot .hub-hero-badge,body.hub-pilot .guide-hero-badge{font-size:0.63rem;}
+  body.hub-pilot .hub-hero h1,body.hub-pilot .guide-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+}
+</style>
+<style id="hub-pilot-core">
+/* Core guides (package "core guides"): hero buttons, hub cards and source lists in the hub-pilot design.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards and the 90-day planner keep their own styling. */
+/* existing hero links: red primary and outlined secondary, both the same width */
+body.hub-pilot .topic-hero-actions{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;max-width:100%;}
+body.hub-pilot .topic-hero-actions a{justify-content:center;gap:8px;min-height:44px;border-radius:10px;font-weight:700;text-align:center;}
+body.hub-pilot .hub-btn-primary{background:var(--hp-red);color:#fff;}
+body.hub-pilot .hub-btn-primary:hover{background:var(--hp-red-ink);}
+body.hub-pilot .hub-btn-secondary{background:transparent;color:#f7f5f0;border:1.5px solid rgba(247,245,240,0.4);}
+body.hub-pilot .hub-btn-secondary:hover{background:rgba(247,245,240,0.08);}
+/* hub cards as homepage topic cards, emoji in the homepage icon tile */
+body.hub-pilot .hub-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .hub-card:hover{border-color:var(--hp-red);box-shadow:none;}
+body.hub-pilot .hub-card-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .hub-card-title{color:var(--hp-text);}
+body.hub-pilot .hub-card-desc{color:var(--hp-soft);}
+body.hub-pilot .hub-card-tag{align-self:flex-start;}
+/* sources as a quiet card */
+body.hub-pilot .source-list{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+@media (max-width:480px){
+  body.hub-pilot .topic-hero-actions{display:grid;grid-auto-flow:row;width:100%;}
+}
+</style>
+<style id="hub-pilot-mobile">
+/* Mobile guides (package "mobile pages"): the existing decision list framed like the hub answer boxes.
+   Scoped to body.hub-pilot; CSS only, no markup or text changes. Ad cards keep their own styling. */
+body.hub-pilot .decision-tree{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:18px 20px;}
+body.hub-pilot .decision-tree-title{color:var(--hp-red-ink);}
+/* the existing who-this-is-for box in the hero gets room below the intro */
+body.hub-pilot .guide-hero-desc+.guide-for-whom{margin-top:16px;}
+</style>
+<style id="hub-pilot-legal">
+/* Legal guides (package "legal pages"): contents nav, checklists, call-to-action rows and the referral form
+   in the hub-pilot design. Scoped to body.hub-pilot; CSS only, no markup or text changes; form behaviour unchanged. */
+body.hub-pilot .toc-nav{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .toc-nav ol{gap:0;}
+body.hub-pilot .toc-nav ol li a{display:inline-flex;align-items:center;min-height:44px;}
+body.hub-pilot .toc-nav ol li a:hover{color:var(--hp-red);}
+/* long compound words in section headings (e.g. German) wrap instead of running past the screen edge */
+body.hub-pilot .guide-section h2,body.hub-pilot .topic-section-title{overflow-wrap:break-word;hyphens:auto;}
+body.hub-pilot .checklist-simple li{background:#fff;border:1px solid var(--hp-line);border-radius:10px;color:var(--hp-text);}
+/* existing call-to-action rows: red primary, outlined secondary of the same width */
+body.hub-pilot .cta-row{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;max-width:100%;}
+body.hub-pilot .cta-row a{justify-content:center;text-align:center;min-height:44px;border-radius:10px;font-weight:700;margin-top:0;}
+body.hub-pilot .neutral-cta{background:transparent;color:var(--hp-text);border:1.5px solid var(--hp-text);}
+body.hub-pilot .neutral-cta:hover{border-color:var(--hp-red);color:var(--hp-red-ink);}
+/* the existing referral form as a hub card */
+body.hub-pilot .lead-form{border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .lead-form .pdf-field input:not([type=checkbox]),body.hub-pilot .lead-form .pdf-field select{min-height:44px;border-radius:8px;}
+body.hub-pilot .lead-form .pdf-field input:not([type=checkbox]):focus,body.hub-pilot .lead-form .pdf-field select:focus,body.hub-pilot .lead-form .pdf-field textarea:focus{border-color:var(--hp-red);}
+body.hub-pilot .lead-form label.lf-check{min-height:44px;align-items:center;margin:0;}
+body.hub-pilot .lead-form label.lf-check input[type=checkbox]{margin-top:0;}
+body.hub-pilot .lead-form .lf-consent label{min-height:44px;}
+body.hub-pilot .lead-form .pdf-submit{background:var(--hp-red);min-height:44px;border-radius:10px;font-weight:700;}
+body.hub-pilot .lead-form .pdf-submit:hover{background:var(--hp-red-ink);}
+@media (max-width:480px){
+  body.hub-pilot .cta-row{display:grid;grid-auto-flow:row;width:100%;}
+}
+</style>
+<style id="hub-pilot-health">
+/* Health-insurance side pages (package "health insurance side pages"): deadline banner, franchise calculator,
+   step list, savings cards and cancellation letter in the hub-pilot design. Scoped to body.hub-pilot;
+   CSS only, no markup or text changes; calculator and copy logic unchanged. Ad cards keep their own styling. */
+body.hub-pilot .kvg-deadline-banner{background:var(--hp-night);border-left:5px solid var(--hp-red);border-radius:12px;}
+body.hub-pilot .kvg-deadline-banner .dl-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(247,245,240,0.08);font-size:1.4rem;line-height:1;}
+body.hub-pilot .kvg-deadline-banner .dl-text a{color:#f7f5f0;}
+/* franchise calculator as a hub card */
+body.hub-pilot .fc-box,body.hub-pilot .cancellation-box{background:#fff;border:1px solid var(--hp-line);border-radius:12px;box-shadow:none;}
+body.hub-pilot .fc-box h2{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:600;color:var(--hp-text);}
+body.hub-pilot .fc-sub,body.hub-pilot .fc-hint{color:var(--hp-soft);}
+body.hub-pilot .fc-input-wrap{min-height:44px;background:#fff;border-color:var(--hp-line);border-radius:8px;}
+body.hub-pilot .fc-input-wrap:focus-within{border-color:var(--hp-red);}
+body.hub-pilot .fc-range-row input[type=range]{min-height:44px;}
+body.hub-pilot .fc-result{background:var(--hp-sand);border-color:var(--hp-line);border-radius:10px;}
+body.hub-pilot .fc-stat{background:#fff;border-color:var(--hp-line);}
+body.hub-pilot .fc-cta,body.hub-pilot .copy-template-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-weight:700;background:var(--hp-red);}
+body.hub-pilot .fc-cta:hover,body.hub-pilot .copy-template-btn:hover{background:var(--hp-red-ink);opacity:1;}
+body.hub-pilot .fc-assumptions summary{min-height:44px;padding:12px 0;box-sizing:border-box;}
+/* numbered steps in the hub text colours, existing red number circles kept */
+body.hub-pilot .kvg-step{border-bottom-color:var(--hp-line);}
+body.hub-pilot .kvg-step-body h3{color:var(--hp-text);}
+body.hub-pilot .kvg-step-body p{color:var(--hp-soft);}
+/* savings levers as hub cards with the emoji in the icon tile */
+body.hub-pilot .savings-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+body.hub-pilot .savings-card .sc-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);font-size:1.05rem;line-height:1;margin-bottom:10px;}
+body.hub-pilot .savings-card h4{color:var(--hp-text);}
+/* existing call-to-action rows that carry their own inline flex layout: both links share the row equally, full width when stacked */
+body.hub-pilot .cta-row[style]>a{box-sizing:border-box;flex:1 1 calc(50% - 6px);min-width:min(100%,240px);}
+body.hub-pilot .cancellation-template{background:var(--hp-sand);border-color:var(--hp-line);}
+</style>
+<style id="hub-pilot-cities">
+/* City pages (package "cities A"): the existing topic tabs above the request form in the hub palette, 44 px tap
+   targets, selected tab in the night tone so the red stays on the submit button. Scoped to body.hub-pilot; CSS only,
+   tab script and form markup unchanged. */
+body.hub-pilot .lf-tab{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-color:var(--hp-line);color:var(--hp-text);}
+body.hub-pilot .lf-tab:hover{border-color:var(--hp-red);}
+body.hub-pilot .lf-tab:focus-visible{outline:3px solid var(--hp-focus);outline-offset:2px;}
+body.hub-pilot .lf-tab[aria-selected=true]{background:var(--hp-night);border-color:var(--hp-night);color:#fff;}
+</style>
+<style id="illus-pilot">
+/* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
+   drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
+   Mobile first: block scenes show at every width, directly under their section heading scaled to the column,
+   and from 640 px beside the heading. The hero scene is left out below 640 px (owner decision), shows under the
+   intro paragraph from 640 px and moves to the right of the headline from 1024 px. No motion,
+   no assets, no text; without :has() support the scenes simply stay in the mobile position. */
+.il{display:block;box-sizing:border-box;}
+.il svg{display:block;width:100%;height:auto;}
+.il-hero{display:none;width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
+@media (min-width:640px){
+  .il-hero{display:block;width:320px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > :is(h2,.topic-section-title){grid-column:1;grid-row:1;align-self:end;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > .il-block{display:block;grid-column:2;grid-row:1;aspect-ratio:8/5;margin:0 0 14px;}
+}
+@media (min-width:1024px){
+  html body :is(.topic-hero,.gh2-hero):has(> .il-hero){--il-w:clamp(300px,31vw,420px);position:relative;padding-right:calc(5vw + var(--il-w) + 40px);min-height:calc(var(--il-w) * 2 / 3 + 96px);box-sizing:border-box;}
+  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;max-width:none;transform:translateY(-50%);}
+}
+</style>
 </head>
-<body>
+<body class="standalone hub-pilot">
 <!-- site-header:start (generated by scripts/build-header.mjs - do not edit by hand) -->
 <div class="mobile-nav-drawer" id="mobileNav">
 <div class="mnd-backdrop" data-nav-close></div>
@@ -57,14 +277,19 @@
 <script src="/js/site-header.js" defer></script>
 <!-- site-header:end -->
 
-<main class="policy-page">
-  <h1>Referral &amp; Affiliate Policy</h1>
-  <p class="policy-lead">Last updated: October 2026</p>
+<main>
+<div class="guide-hero gh2-hero">
+  <h1>Referral &amp; Affiliate <span class="gh2-accent">Policy</span></h1>
+  <p class="guide-hero-desc">Last updated: October 2026</p>
+  <div class="il il-hero" aria-hidden="true"><svg viewBox="0 0 480 320" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="480" height="320" rx="20" fill="#f4f1ea"/><rect x="46" y="72" width="124" height="168" rx="14" fill="#fff" stroke="#17181a" stroke-width="6"/><path d="M46 102 H170" stroke="#17181a" stroke-width="5"/><circle cx="62" cy="87" r="4" fill="#17181a"/><circle cx="76" cy="87" r="4" fill="#d9d2c5"/><rect x="64" y="120" width="72" height="10" rx="5" fill="#17181a"/><rect x="64" y="142" width="88" height="9" rx="4" fill="#d9d2c5"/><rect x="64" y="160" width="76" height="9" rx="4" fill="#d9d2c5"/><rect x="64" y="178" width="84" height="9" rx="4" fill="#d9d2c5"/><rect x="310" y="72" width="124" height="168" rx="14" fill="#fff" stroke="#17181a" stroke-width="6"/><path d="M310 102 H434" stroke="#17181a" stroke-width="5"/><circle cx="326" cy="87" r="4" fill="#17181a"/><circle cx="340" cy="87" r="4" fill="#d9d2c5"/><rect x="328" y="120" width="72" height="10" rx="5" fill="#17181a"/><rect x="328" y="142" width="88" height="9" rx="4" fill="#d9d2c5"/><rect x="328" y="160" width="76" height="9" rx="4" fill="#d9d2c5"/><rect x="328" y="178" width="84" height="9" rx="4" fill="#d9d2c5"/><rect x="186" y="136" width="56" height="30" rx="15" stroke="#17181a" stroke-width="7"/><rect x="226" y="136" width="56" height="30" rx="15" stroke="#d0021b" stroke-width="7"/><circle cx="234" cy="151" r="44" fill="#f4f1ea" fill-opacity=".6" stroke="#17181a" stroke-width="7"/><path d="M266 183 L298 215" stroke="#17181a" stroke-width="11"/><path d="M64 268 H164 M328 268 H428" stroke="#17181a" stroke-width="5"/></svg></div>
+</div>
+<div style="max-width:860px;margin:0 auto;padding:0 5vw;">
 
   <div class="policy-highlight">
     <p><strong>Short version:</strong> Some links on SwissNewbie are referral or affiliate links. When you use one and activate a product, SwissNewbie may receive a reward from the provider. This never costs you more — in most cases you also get a welcome benefit. We only feature providers we believe are genuinely useful for expats in Switzerland.</p>
   </div>
 
+<div class="guide-section" id="how-we-earn-money">
   <h2>How we earn money</h2>
   <p>SwissNewbie earns revenue through referral partnerships, affiliate programmes, and in some cases lead-generation arrangements with Swiss product and service providers. We may receive a commission, fee, or reward when a visitor:</p>
   <ul>
@@ -73,10 +298,14 @@
     <li>Submits a contact form to a partner (where applicable)</li>
   </ul>
   <p>The final reward amount depends on the provider, the product, and whether the activation meets the provider's eligibility criteria. We do not earn from organic content links or from Priminfo (the official FOPH health insurance calculator).</p>
+</div>
 
+<div class="guide-section" id="what-it-means-for-your-price">
   <h2>What it means for your price</h2>
   <p>Referral commissions are paid by the provider from their marketing budget. They are not added to your bill. In many cases, using a SwissNewbie referral link gives you a welcome benefit (such as a fee credit, bonus, or discount) that you would not get by going directly to the provider's website.</p>
+</div>
 
+<div class="guide-section" id="how-we-select-offers">
   <h2>How we select offers</h2>
   <p>We list providers we consider genuinely suitable for expats moving to or living in Switzerland. Commercial arrangements do not automatically qualify a provider for a feature. We do not rank providers by commission alone. We consider:</p>
   <ul>
@@ -85,28 +314,42 @@
     <li>Regulatory standing (FINMA, FOPH, OFCOM etc.)</li>
     <li>Confirmed visitor benefit (we do not promise benefits we cannot verify)</li>
   </ul>
+</div>
 
+<div class="guide-section" id="benefit-accuracy-and-verification">
   <h2>Benefit accuracy and verification</h2>
   <p>We review the benefits shown on SwissNewbie against provider terms and our referral dashboard on a regular basis. Where a benefit is variable (depends on the product selected, deposit amount, or activation conditions), we state this alongside the offer. Where a benefit cannot be confirmed, we do not display a specific number — we state that the benefit is shown by the provider.</p>
   <p>If you notice a benefit that appears to be out of date or inaccurate, please <a href="/?section=contact">contact us</a>.</p>
+</div>
 
+<div class="guide-section" id="ubs-referral-program">
   <h2>UBS referral program</h2>
   <p>UBS limits its KeyClub referral program to personal contacts only. Sharing a referral code publicly — on a website, forum, or social media — is classified by UBS as misuse and can lead to exclusion from the program and to rewards being refused or reclaimed, including after a reward has already been issued. We publish our own referral code for transparency, but we cannot guarantee that it remains valid or that using it will earn you a reward. Current UBS participation and promotion terms are available directly from UBS at <a href="https://www.ubs.com/ch/en/services/private/referrals.html" target="_blank" rel="noopener">ubs.com/ch/en/services/private/referrals.html</a>.</p>
+</div>
 
-  <h2>Disclosure on pages</h2>
+<div class="guide-section" id="disclosure-on-pages">
+  <h2>Disclosure on pages</h2><div class="il il-block" aria-hidden="true"><svg viewBox="0 0 320 200" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="200" rx="20" fill="#f4f1ea"/><rect x="64" y="34" width="192" height="132" rx="14" fill="#fff" stroke="#17181a" stroke-width="6"/><rect x="84" y="56" width="44" height="44" rx="10" fill="#d9d2c5"/><rect x="142" y="60" width="70" height="10" rx="5" fill="#17181a"/><rect x="142" y="82" width="54" height="9" rx="4" fill="#d9d2c5"/><rect x="84" y="118" width="150" height="9" rx="4" fill="#d9d2c5"/><rect x="84" y="138" width="78" height="16" rx="8" fill="#17181a"/><path d="M206 34 H242 Q256 34 256 48 V62 H220 Q206 62 206 48 Z" fill="#d0021b"/></svg></div>
   <p>Every commercial offer card on SwissNewbie carries a small "Ad" ("Anzeige" / "Annonce") label in the corner of the card. This marks the card as a commercial placement without repeating the full policy text on every card. The complete disclosure — including the wording that SwissNewbie may receive a reward — is published once in the site footer (every page) and in full here on this policy page.</p>
+</div>
 
-  <h2>Privacy and data</h2>
+<div class="guide-section" id="privacy-and-data">
+  <h2>Privacy and data</h2><div class="il il-block" aria-hidden="true"><svg viewBox="0 0 320 200" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="200" rx="20" fill="#f4f1ea"/><rect x="44" y="30" width="110" height="140" rx="12" fill="#fff" stroke="#17181a" stroke-width="6"/><rect x="62" y="48" width="54" height="10" rx="5" fill="#17181a"/><rect x="62" y="70" width="74" height="9" rx="4" fill="#d9d2c5"/><path d="M86 116 V104 A14 14 0 0 1 114 104 V116" stroke="#17181a" stroke-width="6"/><rect x="76" y="116" width="48" height="36" rx="8" fill="#d0021b" stroke="#17181a" stroke-width="5"/><circle cx="100" cy="132" r="5" fill="#fff"/><path d="M168 100 H218 M204 86 L220 100 L204 114" stroke="#17181a" stroke-width="6"/><rect x="232" y="48" width="64" height="104" rx="10" fill="#fff" stroke="#17181a" stroke-width="5"/><rect x="246" y="66" width="36" height="9" rx="4" fill="#17181a"/><rect x="246" y="86" width="30" height="9" rx="4" fill="#d9d2c5"/><rect x="246" y="104" width="36" height="9" rx="4" fill="#d9d2c5"/></svg></div>
   <p>When you click a referral link, you leave SwissNewbie and land on the provider's own website. Your personal data at that point is subject to the provider's privacy policy, not SwissNewbie's. SwissNewbie does not share your personal data with providers.</p>
   <p>SwissNewbie may record that a referral link was clicked (e.g. the offer ID, provider, and source page) for internal analytics. This data does not include your name, email address, or other personally identifying information.</p>
+</div>
 
+<div class="guide-section" id="provider-verification-queue">
   <h2>Provider verification queue</h2>
   <p>We maintain an internal list of claims that we are seeking to verify with provider dashboards and current terms. Until a numeric benefit is confirmed against a source URL and a review date, we display a neutral statement such as "benefit shown by provider". Our <a href="/offers.json">offer data file</a> documents the verification status of each offer.</p>
+</div>
 
+<div class="guide-section" id="contact">
   <h2>Contact</h2>
   <p>Questions about this policy or a specific offer: <a href="/?section=contact">use our contact form</a>.</p>
+</div>
 
   <p class="policy-updated">This policy was last reviewed in October 2026. Commercial arrangements are reviewed at least annually or when provider terms change materially.</p>
+</div>
 </main>
 
 <footer class="site-footer" aria-label="Footer"><div class="footer-grid"><div class="footer-brand"><a href="/" class="logo"><span class="logo-cow">🐄</span>Swiss<span>Newbie</span></a><p>Your complete guide to life in Switzerland.</p><div class="addr">The Circle · 8058 Zürich, Switzerland<br><span class="sn-email-reveal"></span></div></div><div class="footer-col"><h4>Guides &amp; Articles</h4><ul><li><a href="/finance/">🏦 Finance &amp; Banking</a></li><li><a href="/insurance/">🛡️ Insurance</a></li><li><a href="/health-insurance/">🏥 Health Insurance</a></li><li><a href="/mobile-internet/">📱 Mobile &amp; Internet</a></li><li><a href="/public-transport/">🚆 Public Transport</a></li><li><a href="/groceries/">🛒 Groceries</a></li><li><a href="/guides/">📖 All Guides</a></li></ul></div><div class="footer-col"><h4>SwissNewbie</h4><ul><li><a href="/vouchers/">Vouchers</a></li><li><a href="/?section=community">Community Blog &amp; FAQ</a></li><li><a href="/?section=contact">Contact</a></li><li><a href="/?section=privacy">Privacy Policy</a></li><li><a href="/referral-policy/">Referral Policy</a></li><li><a href="/?section=disclaimer">Disclaimer</a></li><li><a href="/?section=terms">Terms &amp; Conditions</a></li></ul></div></div><div class="footer-bottom"><p>© 2020–<span class="sn-copy-year">2026</span> SwissNewbie. All rights reserved.</p><div class="footer-links"><a href="/?section=privacy">Privacy</a><a href="/?section=disclaimer">Disclaimer</a><a href="/?section=terms">Terms</a></div></div></footer>
