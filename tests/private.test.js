@@ -33,7 +33,7 @@ for (const p of PRIVATE_PAGES) {
     // own header: wordmark, Guides / Calculator / Contact, quiet link back
     assert.match(h, /<header class="pv-header">[\s\S]*SwissNewbie <em>Private<\/em>[\s\S]*>Guides<[\s\S]*>Calculator<[\s\S]*>Contact<[\s\S]*class="pv-back" href="\/">swissnewbie\.ch<[\s\S]*<\/header>/);
     assert.equal((h.match(/<header\b/g) || []).length, 1);
-    assert.doesNotMatch(h, /site-header|mobileNav|site-footer|style\.css|tracking\.js/);
+    assert.doesNotMatch(h, /site-header|mobileNav|site-footer|tracking\.js/);
     // no commercial elements of the main guide, no links into commercial content
     assert.doesNotMatch(h, /vg-card|dc-card|voucher|data-voucher-id|Anzeige|affiliate|referral-policy|copyCode|badge/i);
     assert.doesNotMatch(h, /\bAd\b/);
@@ -304,4 +304,42 @@ test('buyer-lead: source code has the owner as the only recipient and no partner
   assert.equal((src.match(/fetch\(|doFetch\(/g) || []).length, 1, 'one outbound call: the owner mail');
   assert.doesNotMatch(src.replace(/\/\/.*$/gm, ''), /PARTNER_|partner_to|forward/i);
   assert.match(src, /to: \[OWNER_TO\]/);
+});
+
+// ---------------------------------------------------------------- design (owner decision 29 Dec 2026: guide-page design)
+test('guide-page design: shared style sheet, no private.css, own header and footer kept, guide hero, inline blocks', () => {
+  const illus = read('living-in-zug/index.html').match(/<style id="illus-pilot">[\s\S]*?<\/style>/)[0];
+  for (const p of PRIVATE_PAGES) {
+    const h = read(pageFile(p));
+    assert.ok(h.includes('<link rel="stylesheet" href="/style.css">'), p);
+    assert.doesNotMatch(h, /private\.css|Cormorant/, p);
+    assert.ok(h.includes('<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">'), p);
+    assert.ok(h.includes('<style id="pv-guide">') && h.includes(illus + '\n</head>'), `${p}: design blocks, illustration block byte for byte as on the guide pages`);
+    assert.match(h, /<body class="pv standalone">\n<a class="pv-skip" href="#main">Skip to content<\/a>\n<header class="pv-header">/);
+    assert.match(h, /<\/main>\n<footer class="pv-footer">/);
+    assert.match(h, /<main class="pv-main" id="main">\n<div class="pv-hero guide-hero gh2-hero[^"]*"><p class="pv-eyebrow">/, `${p}: hero first, in the guide-hero classes`);
+    assert.doesNotMatch(h, /author-box|lena-keller|Lena Keller/, `${p}: no author box`);
+    assert.ok(h.includes('<script src="/private/calc.js" defer></script>\n<script src="/private/private.js" defer></script>'), p);
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'private/private.css')) && fs.existsSync(path.join(ROOT, 'private/calc.js')), 'files stay in the repository');
+});
+
+test('illustrations: one hero scene last in the hero, block scenes directly under their headings, different per page', () => {
+  const seen = new Set();
+  for (const p of PRIVATE_PAGES) {
+    const h = read(pageFile(p));
+    const sc = [...h.matchAll(/<div class="il il-(hero|block)" aria-hidden="true">(<svg [\s\S]*?<\/svg>)<\/div>/g)];
+    assert.equal(sc[0][1], 'hero', p);
+    assert.ok(sc.length >= 2 && sc.length <= 3 && sc.slice(1).every((m) => m[1] === 'block'), p);
+    assert.ok(h.includes(sc[0][0] + '</div>'), `${p}: hero scene closes the hero`);
+    for (const m of sc.slice(1)) assert.match(h.slice(0, m.index), /<h2(?: id="[^"]+")?>[^<]+<\/h2>$/, `${p}: block directly under a heading`);
+    for (const [, kind, svg] of sc) {
+      assert.ok(!seen.has(svg), `${p}: own drawing`); seen.add(svg);
+      assert.match(svg, new RegExp(`^<svg viewBox="0 0 ${kind === 'hero' ? '480 320' : '320 200'}" focusable="false" aria-hidden="true" xmlns="http://www\\.w3\\.org/2000/svg" `));
+      assert.ok(Buffer.byteLength(svg) < 4096, p);
+      for (const [, el] of svg.matchAll(/<(\w+)/g)) assert.ok(['svg', 'rect', 'circle', 'path'].includes(el), `${p}: <${el}>`);
+      for (const [, col] of svg.matchAll(/(?:fill|stroke)="(#[0-9a-f]+)"/g)) assert.ok(['#17181a', '#d0021b', '#f4f1ea', '#fff', '#d9d2c5'].includes(col), `${p}: ${col}`);
+      assert.doesNotMatch(svg, /<text|href|url\(|base64|\d\.\d/, p);
+    }
+  }
 });

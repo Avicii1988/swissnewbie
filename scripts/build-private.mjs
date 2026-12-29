@@ -173,6 +173,328 @@ function jsonLd(pg) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
 }
 
+// ---------------------------------------------------------------- illustrations
+// Decorative inline SVG line art in the site palette (same system as the guide pages): one hero scene
+// (480x320, shown from 640 px) and up to two block scenes (320x200) under section headings. No text in the art.
+const INK = '#17181a', RED = '#d0021b', PAPER = '#f4f1ea', WHITE = '#fff', SOFT = '#d9d2c5';
+const r = Math.round;
+const S = (w = 6, c = INK) => `stroke="${c}" stroke-width="${w}"`;
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="${w}" height="${h}" rx="20" fill="${PAPER}"/>${body}</svg>`;
+const bar = (x, y, w, h = 9, c = SOFT) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r(h / 2)}" fill="${c}"/>`;
+const house = (x, y, w, h, roof = RED, sw = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${WHITE}" ${S(sw)}/><path d="M${x - 8} ${y} L${x + r(w / 2)} ${y - r(h * 0.6)} L${x + w + 8} ${y} Z" fill="${roof}" ${S(sw)}/><rect x="${x + r(w / 2) - 7}" y="${y + h - 22}" width="14" height="22" fill="${INK}"/>`;
+const waves = (x, y, len, step = 32, sw = 5) => { let d = `M${x} ${y}`; for (let i = 0; i < len; i += step) d += ` q${step / 4} -8 ${step / 2} 0 t${step / 2} 0`; return `<path d="${d}" ${S(sw)}/>`; };
+const doc = (x, y, w, h, n = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${WHITE}" ${S()}/>` + bar(x + 16, y + 18, r(w * 0.5), 10, INK) + Array.from({ length: n }, (_, i) => bar(x + 16, y + 40 + i * 18, w - 32 - (i % 2) * 18)).join('');
+const seal = (cx, cy, rr = 16) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${RED}" ${S(4)}/><circle cx="${cx}" cy="${cy}" r="${r(rr / 2.6)}" fill="${WHITE}"/>`;
+const pie = (cx, cy, rr, sw = 6) => { const a = 2 * Math.PI * 0.2; return `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${WHITE}" ${S(sw)}/><path d="M${cx} ${cy} V${cy - rr} A${rr} ${rr} 0 0 1 ${cx + r(rr * Math.sin(a))} ${cy - r(rr * Math.cos(a))} Z" fill="${RED}" ${S(sw)}/>`; };
+const key = (x, y, s = 1) => `<circle cx="${x}" cy="${y}" r="${r(18 * s)}" fill="${WHITE}" ${S(6)}/><path d="M${x + r(18 * s)} ${y} H${x + r(78 * s)} M${x + r(62 * s)} ${y} V${y + r(16 * s)} M${x + r(76 * s)} ${y} V${y + r(12 * s)}" ${S(6)}/>`;
+const mountain = (d, c = SOFT) => `<path d="${d}" fill="${c}" ${S(5)}/>`;
+const sun = (cx, cy, rr = 18) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${RED}"/>`;
+const tower = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${WHITE}" ${S(5)}/><path d="M${x - 4} ${y} L${x + r(w / 2)} ${y - 30} L${x + w + 4} ${y} Z" fill="${RED}" ${S(5)}/><circle cx="${x + r(w / 2)}" cy="${y + 18}" r="7" fill="${WHITE}" ${S(4)}/>`;
+const check = (x, y) => `<path d="M${x} ${y} l7 7 l13 -14" ${S(5, RED)}/>`;
+
+const SCENES = {
+  '/private/': {
+    hero: svg(480, 320, mountain('M40 200 L120 96 L172 150 L236 70 L320 170 L370 120 L440 200 Z') + sun(392, 70, 20)
+      + house(92, 176, 56, 40) + house(196, 168, 68, 48, INK) + house(316, 180, 52, 36)
+      + `<path d="M36 222 H444" ${S(6)}/>` + waves(52, 252, 360) + waves(100, 280, 260)),
+    blocks: {
+      'pvl-start-title': svg(320, 200, `<path d="M56 150 C96 150 96 96 140 96 S196 52 236 60" stroke="${INK}" stroke-width="5" stroke-dasharray="2 14"/>`
+        + `<circle cx="56" cy="150" r="16" fill="${WHITE}" ${S(5)}/><circle cx="140" cy="96" r="16" fill="${WHITE}" ${S(5)}/>` + house(236, 76, 48, 40)),
+      'cta-title': svg(320, 200, `<rect x="72" y="46" width="176" height="112" rx="12" fill="${WHITE}" ${S()}/><path d="M74 52 L160 116 L246 52" ${S()}/>` + seal(160, 122, 18)),
+    },
+  },
+  '/private/lex-koller-explained/': {
+    hero: svg(480, 320, `<path d="M240 64 V250 M188 262 H292 M120 104 H360" ${S(7)}/><circle cx="240" cy="64" r="10" fill="${RED}" ${S(5)}/>`
+      + `<path d="M120 104 L84 190 H156 Z M360 104 L324 190 H396 Z" ${S(4)}/><path d="M76 190 H164 Q164 218 120 218 Q76 218 76 190 Z M316 190 H404 Q404 218 360 218 Q316 218 316 190 Z" fill="${WHITE}" ${S(6)}/>`
+      + house(98, 164, 44, 26, RED, 4) + `<rect x="338" y="138" width="44" height="52" rx="6" fill="${WHITE}" ${S(4)}/>` + bar(346, 150, 24, 7, INK) + bar(346, 164, 28, 7) + bar(346, 176, 20, 7)),
+    blocks: {
+      status: svg(320, 200, [0, 1, 2].map((i) => `<rect x="${44 + i * 80}" y="${54 + (i === 1 ? -10 : 0)}" width="72" height="100" rx="10" fill="${WHITE}" ${S()}/><circle cx="${80 + i * 80}" cy="${86 + (i === 1 ? -10 : 0)}" r="14" fill="${i === 1 ? RED : SOFT}"/>` + bar(56 + i * 80, 112 + (i === 1 ? -10 : 0), 48, 8, INK) + bar(56 + i * 80, 128 + (i === 1 ? -10 : 0), 36)).join('')),
+      'second-homes': svg(320, 200, mountain('M30 168 L110 60 L168 128 L208 92 L290 168 Z') + `<path d="M30 168 H290" ${S(6)}/>` + house(84, 140, 42, 28, RED, 4) + pie(232, 66, 30, 5)),
+    },
+  },
+  '/private/mortgage-for-foreigners-switzerland/': {
+    hero: svg(480, 320, house(84, 168, 140, 96) + `<rect x="128" y="196" width="24" height="24" fill="${SOFT}" ${S(4)}/><rect x="176" y="196" width="24" height="24" fill="${SOFT}" ${S(4)}/>` + pie(342, 150, 72) + `<path d="M48 264 H432" ${S(6)}/>`),
+    blocks: {
+      rules: svg(320, 200, `<path d="M60 160 H260" ${S(6)}/>` + `<rect x="80" y="70" width="40" height="90" rx="6" fill="${SOFT}" ${S(5)}/><rect x="140" y="100" width="40" height="60" rx="6" fill="${RED}" ${S(5)}/><rect x="200" y="50" width="40" height="110" rx="6" fill="${WHITE}" ${S(5)}/>` + `<path d="M64 92 H256" stroke="${INK}" stroke-width="4" stroke-dasharray="8 10"/>`),
+      documents: svg(320, 200, doc(64, 30, 116, 130, 4) + doc(140, 50, 116, 124, 4) + `<path d="M236 36 V82 Q236 94 224 94 Q212 94 212 82 V48" ${S(5, RED)}/>`),
+    },
+  },
+  '/private/buy-property-zug/': {
+    hero: svg(480, 320, mountain('M36 196 Q140 60 260 120 Q350 166 444 140 V196 Z') + tower(300, 120, 40, 76) + house(110, 160, 50, 36, INK) + house(196, 168, 44, 28)
+      + `<path d="M36 196 H444" ${S(6)}/>` + waves(64, 230, 340) + `<path d="M150 268 H228 L214 286 H164 Z" fill="${WHITE}" ${S(5)}/><path d="M188 268 V236 L212 262" ${S(5)}/>` + waves(270, 278, 140)),
+    blocks: {
+      market: svg(320, 200, house(56, 102, 46, 36) + house(132, 94, 56, 44, INK) + house(218, 104, 44, 34) + `<path d="M32 138 H288" ${S(6)}/>` + waves(48, 162, 220) + waves(96, 182, 130)),
+      process: svg(320, 200, doc(48, 38, 128, 128, 4) + seal(148, 140, 15) + key(206, 100, 1)),
+    },
+  },
+  '/private/buy-property-lake-zurich/': {
+    hero: svg(480, 320, sun(96, 74, 22) + `<path d="M32 150 Q120 110 200 176 L32 176 Z" fill="${SOFT}" ${S(5)}/><path d="M448 116 Q340 120 268 176 H448 Z" fill="${SOFT}" ${S(5)}/>`
+      + house(326, 126, 36, 26, RED, 4) + house(390, 112, 40, 30, INK, 4) + house(70, 144, 32, 22, RED, 4)
+      + `<path d="M32 176 H448" ${S(6)}/>` + waves(150, 212, 200) + waves(110, 246, 280) + waves(170, 278, 160)),
+    blocks: {
+      market: svg(320, 200, sun(74, 56, 18) + `<path d="M40 170 L120 170 L120 146 L180 146 L180 122 L240 122 L240 98 L284 98" ${S(6)}/>` + house(190, 92, 50, 30) + `<path d="M40 170 H284" ${S(6)}/>`),
+      process: svg(320, 200, `<rect x="70" y="40" width="160" height="124" rx="10" fill="${WHITE}" ${S()}/><path d="M150 40 V164" ${S(5)}/>` + bar(86, 62, 48, 9, INK) + bar(86, 82, 52) + bar(86, 100, 40) + bar(166, 62, 48, 9, INK) + bar(166, 82, 40) + `<path d="M206 40 V82 L218 72 L230 82 V40" fill="${RED}" ${S(4)}/>` + seal(236, 146, 20)),
+    },
+  },
+  '/private/buy-property-geneva/': {
+    hero: svg(480, 320, mountain('M250 196 Q330 96 450 150 V196 Z') + `<path d="M150 196 V58" ${S(6)}/><path d="M150 58 Q172 84 184 128 M150 58 Q128 84 116 128" ${S(4)}/><circle cx="150" cy="50" r="9" fill="${RED}"/>`
+      + house(330, 168, 46, 28, RED, 4) + `<path d="M36 196 H444" ${S(6)}/>` + waves(60, 228, 340) + waves(90, 274, 300)),
+    blocks: {
+      market: svg(320, 200, house(110, 86, 100, 58) + `<path d="M40 168 H280" ${S(6)}/>` + [56, 76, 236, 256].map((x) => `<path d="M${x} 168 V126 L${x + 8} 116 L${x + 16} 126 V168" fill="${WHITE}" ${S(4)}/>`).join('') + `<circle cx="74" cy="80" r="22" fill="${SOFT}" ${S(5)}/><path d="M74 102 V126" ${S(5)}/>`),
+      process: svg(320, 200, doc(56, 34, 140, 132, 4) + seal(176, 150, 16) + `<path d="M268 44 L214 128 L208 146 L224 134 L278 52 Z" fill="${WHITE}" ${S(5)}/><path d="M214 128 L224 134" ${S(5, RED)}/>`),
+    },
+  },
+  '/private/buy-property-ticino/': {
+    hero: svg(480, 320, mountain('M36 190 L130 84 L190 140 L270 64 L360 150 L444 106 V190 Z') + tower(332, 120, 28, 70) + `<path d="M120 236 Q116 170 104 128" ${S(7)}/>`
+      + `<path d="M104 128 Q70 120 52 142 M104 128 Q92 92 64 88 M104 128 Q130 96 160 100 M104 128 Q146 126 160 154" ${S(6)}/>` + house(200, 168, 52, 22, RED, 4)
+      + `<path d="M36 190 H444" ${S(6)}/>` + waves(150, 228, 280) + waves(60, 264, 360)),
+    blocks: {
+      market: svg(320, 200, `<path d="M36 170 L284 64" ${S(6)}/>` + house(70, 130, 40, 26, RED, 4) + house(146, 98, 40, 26, INK, 4) + house(222, 66, 40, 26, RED, 4)
+        + `<path d="M36 170 H284" ${S(6)}/>` + sun(254, 150, 14)),
+      'lex-koller': svg(320, 200, house(60, 98, 84, 62) + doc(178, 34, 96, 132, 0) + check(196, 76) + check(196, 108) + check(196, 140)),
+    },
+  },
+  '/private/property-purchase-costs-switzerland/': {
+    hero: svg(480, 320, `<path d="M150 40 H300 V264 L281 250 L262 264 L243 250 L224 264 L205 250 L186 264 L168 250 L150 264 Z" fill="${WHITE}" ${S(6)}/>` + bar(172, 66, 80, 11, INK)
+      + [96, 124, 152, 180].map((y, i) => bar(172, y, 60 - i * 6) + bar(250, y, 30, 9, i === 3 ? RED : SOFT)).join('') + `<path d="M172 210 H280" ${S(5)}/>` + bar(244, 222, 36, 11, RED)
+      + [0, 1, 2].map((i) => `<rect x="342" y="${212 - i * 22}" width="76" height="20" rx="10" fill="${i === 2 ? RED : SOFT}" ${S(5)}/>`).join('') + house(68, 190, 52, 40)),
+    blocks: {
+      items: svg(320, 200, doc(80, 30, 160, 140, 0) + [64, 96, 128].map((y) => check(100, y) + bar(136, y - 4, 80)).join('')),
+      'by-canton': svg(320, 200, Array.from({ length: 26 }, (_, i) => `<rect x="${44 + (i % 9) * 26}" y="${60 + Math.floor(i / 9) * 30}" width="20" height="22" rx="5" fill="${i === 12 ? RED : WHITE}" ${S(3)}/>`).join('')
+        + `<path d="M178 64 C178 40 210 40 210 64 C210 80 194 92 194 100 C194 92 178 80 178 64 Z" fill="${WHITE}" ${S(5)}/><circle cx="194" cy="62" r="6" fill="${RED}"/>`),
+    },
+  },
+  '/private/property-budget-calculator/': {
+    hero: svg(480, 320, `<rect x="72" y="52" width="148" height="216" rx="18" fill="${WHITE}" ${S(6)}/><rect x="92" y="74" width="108" height="44" rx="8" fill="${SOFT}" ${S(4)}/>` + bar(140, 92, 48, 10, INK)
+      + Array.from({ length: 9 }, (_, i) => `<rect x="${94 + (i % 3) * 36}" y="${136 + Math.floor(i / 3) * 40}" width="28" height="28" rx="7" fill="${i === 8 ? RED : PAPER}" ${S(4)}/>`).join('')
+      + house(286, 150, 120, 84) + `<path d="M262 268 H430" ${S(6)}/>`),
+    blocks: {
+      how: svg(320, 200, `<rect x="44" y="50" width="70" height="100" rx="8" fill="${SOFT}" ${S(5)}/><rect x="44" y="50" width="70" height="20" rx="8" fill="${RED}" ${S(5)}/><path d="M132 92 H156 M132 108 H156" ${S(6)}/>` + pie(214, 100, 48, 5)),
+    },
+  },
+};
+
+// Guide-page design for /private: the shared style sheet plus two inline blocks, the illustration system of the
+// guide pages (byte for byte as on living-in-zug) and the private components in the guide look.
+const ILLUS_STYLE = String.raw`<style id="illus-pilot">
+/* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
+   drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
+   Mobile first: block scenes show at every width, directly under their section heading scaled to the column,
+   and from 640 px beside the heading. The hero scene is left out below 640 px (owner decision), shows under the
+   intro paragraph from 640 px and moves to the right of the headline from 1024 px. No motion,
+   no assets, no text; without :has() support the scenes simply stay in the mobile position. */
+.il{display:block;box-sizing:border-box;}
+.il svg{display:block;width:100%;height:auto;}
+.il-hero{display:none;width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
+@media (min-width:640px){
+  .il-hero{display:block;width:320px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > :is(h2,.topic-section-title){grid-column:1;grid-row:1;align-self:end;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > .il-block{display:block;grid-column:2;grid-row:1;aspect-ratio:8/5;margin:0 0 14px;}
+}
+@media (min-width:1024px){
+  html body :is(.topic-hero,.gh2-hero):has(> .il-hero){--il-w:clamp(300px,31vw,420px);position:relative;padding-right:calc(5vw + var(--il-w) + 40px);min-height:calc(var(--il-w) * 2 / 3 + 96px);box-sizing:border-box;}
+  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;max-width:none;transform:translateY(-50%);}
+}
+</style>`;
+const PV_STYLE = String.raw`<style id="pv-guide">
+/* SwissNewbie Private in the guide-page design: shared style sheet, the dark guide hero with its red accent bar,
+   Fraunces headings, sand background and white cards. Scoped to body.pv; the private header, footer, calculator
+   and enquiry form keep their markup, words and links. */
+body.pv{--hp-night:#16130f;--hp-sand:#f6f1ea;--hp-line:#e4ddd3;--hp-red:#d0021b;--hp-red-ink:#b00218;--hp-text:#1d1a17;--hp-soft:#5f5953;--hp-tile:#fbeaec;--hp-focus:#ff8a96;background:var(--hp-sand);color:var(--hp-text);font-size:16px;line-height:1.65;}
+.pv a{color:var(--hp-red-ink);text-underline-offset:3px;}
+.pv :focus-visible{outline:3px solid var(--hp-red);outline-offset:3px;border-radius:4px;}
+.pv [hidden]{display:none!important;}
+.pv-skip{position:absolute;left:-10000px;}
+.pv-skip:focus{left:12px;top:12px;background:#fff;color:var(--hp-text);padding:8px 12px;z-index:700;}
+/* header: the dark site bar */
+.pv .pv-header{flex-wrap:wrap;gap:0 16px;height:auto;min-height:60px;}
+.pv .pv-wordmark{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.25rem;font-weight:600;color:#f7f5f0;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
+.pv .pv-wordmark em{font-style:italic;color:var(--red-light);}
+.pv .pv-header .pv-nav{display:flex;align-items:center;flex-wrap:wrap;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;}
+.pv .pv-header .pv-nav a{font-size:inherit;height:60px;padding:0 14px;color:rgba(247,245,240,0.72);text-decoration:none;}
+.pv .pv-header .pv-nav a:hover,.pv .pv-header .pv-nav a[aria-current="page"]{color:#fff;}
+.pv .pv-header .pv-nav .pv-back{text-transform:none;letter-spacing:0.01em;color:rgba(247,245,240,0.55);border-left:1px solid rgba(247,245,240,0.18);margin-left:6px;}
+.pv .pv-header :focus-visible{outline-color:var(--hp-focus);}
+@media(max-width:640px){
+  .pv .pv-header{position:static;padding:6px 4vw 2px;}
+  .pv .pv-header .pv-nav{width:100%;flex-wrap:nowrap;font-size:0.66rem;letter-spacing:0.04em;}
+  .pv .pv-header .pv-nav a{height:44px;padding:0 6px;white-space:nowrap;}
+  .pv .pv-header .pv-nav .pv-back{border-left:none;}
+  .pv .pv-header .pv-nav a:first-child{padding-left:0;}
+  .pv .pv-header .pv-nav .pv-back{margin-left:auto;padding-right:0;}
+}
+/* layout: full-width hero, then the guide text column */
+.pv-main{display:block;padding:0 0 32px;}
+.pv-main>:not(.gh2-hero){max-width:860px;margin-left:auto;margin-right:auto;padding-left:5vw;padding-right:5vw;}
+.pv-main>.pv-article>*,.pv-main>.pv-enquiry{max-width:760px;margin-left:auto;margin-right:auto;}
+/* hero: as on the guide pages */
+.pv .pv-hero.gh2-hero{position:relative;background:var(--hp-night);color:#f7f5f0;text-align:left;margin:0;max-width:none;}
+body .pv-hero{padding:52px 5vw 48px;}
+.pv .pv-hero.gh2-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+.pv .pv-hero .pv-eyebrow{display:inline-flex;align-items:center;background:rgba(208,2,27,0.15);border:1px solid rgba(208,2,27,0.25);color:var(--red-light);font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin:0 0 1.4rem;max-width:100%;overflow-wrap:anywhere;}
+.pv .pv-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:500;color:#f7f5f0;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;letter-spacing:-0.03em;margin:0 0 1.2rem;overflow-wrap:break-word;hyphens:manual;max-width:820px;}
+.pv .pv-hero h1 em{font-style:italic;color:var(--red-light);}
+.pv .pv-hero .pv-lede{color:rgba(247,245,240,0.86);max-width:600px;margin:0 0 4px;font-size:1.02rem;line-height:1.7;}
+.pv .pv-hero .pv-meta{color:rgba(247,245,240,0.6);font-size:0.78rem;margin:18px 0 0;}
+@media(max-width:480px){
+  body .pv-hero{padding:28px 4vw 34px;}
+  .pv .pv-hero.gh2-hero::after{left:4vw;}
+  .pv .pv-hero .pv-eyebrow{font-size:0.63rem;}
+  .pv .pv-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+}
+/* text in the guide rhythm */
+.pv h2,.pv h3{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;color:var(--hp-text);letter-spacing:-0.01em;}
+.pv h2{font-size:1.4rem;font-weight:600;line-height:1.25;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto;}
+.pv h3{font-size:1.02rem;font-weight:600;line-height:1.35;margin:20px 0 6px;}
+.pv-main p{margin:0 0 12px;font-size:0.95rem;color:#3a3a3a;}
+.pv-main ul,.pv-main ol{padding-left:1.25em;margin:0 0 14px;}
+.pv-main li{margin:0 0 8px;font-size:0.95rem;color:#3a3a3a;}
+.pv strong{font-weight:600;color:var(--hp-text);}
+.pv-kicker{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--hp-red-ink);font-weight:600;margin:0 0 8px!important;}
+.pv-note{font-size:0.85rem!important;color:var(--hp-soft)!important;}
+.pv-disclaim{font-size:0.82rem!important;color:var(--hp-soft)!important;margin:14px 0 0!important;}
+.pv-section{margin:36px 0;padding:0;}
+.pv-steps{counter-reset:pv;list-style:none;padding:0!important;}
+.pv-steps li{counter-increment:pv;position:relative;padding:0 0 0 46px;margin:0 0 16px;}
+.pv-steps li::before{content:counter(pv,upper-roman);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-size:0.9rem;font-weight:600;}
+/* quick answer: framed as on the guide pages */
+.pv-quick{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;margin:28px 0 8px;}
+.pv-quick p:not(.pv-kicker){margin:0;font-size:0.95rem;color:var(--hp-text);}
+/* hub index and related links as white cards */
+.pv-index,.pv-related{list-style:none;padding:0!important;margin:0;display:grid;gap:10px;}
+.pv-index li,.pv-related li{margin:0;}
+.pv .pv-index a{display:grid;grid-template-columns:40px 1fr;gap:2px 14px;align-items:start;padding:14px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;text-decoration:none;color:var(--hp-text);}
+.pv .pv-index a:hover,.pv .pv-related a:hover{border-color:var(--hp-red);}
+.pv-index .pv-num{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:0.9rem;}
+.pv-index .pv-t{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.08rem;font-weight:600;line-height:1.3;}
+.pv-index .pv-d{font-size:0.88rem;color:var(--hp-soft);line-height:1.45;}
+.pv .pv-related a{display:flex;align-items:center;min-height:52px;padding:10px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;color:var(--hp-text);text-decoration:none;font-size:0.92rem;font-weight:500;}
+.pv-statement{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.15rem!important;line-height:1.5;color:var(--hp-text)!important;}
+.pv .pv-link-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--hp-red);color:#fff;font-weight:700;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;}
+.pv .pv-link-cta:hover{background:var(--hp-red-ink);}
+.pv-sources{font-size:0.82rem!important;color:var(--hp-soft)!important;line-height:1.7;}
+.pv-sources a{color:var(--hp-soft);}
+/* table: night header row, cards on narrow screens */
+.pv-table-wrap{overflow-x:auto;margin:8px 0 14px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+.pv-table{width:100%;border-collapse:collapse;font-size:0.88rem;line-height:1.5;}
+.pv-table th,.pv-table td{text-align:left;padding:12px;border-bottom:1px solid var(--hp-line);vertical-align:top;}
+.pv-table th{background:var(--hp-night);color:#fff;font-weight:600;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;}
+.pv-table td:first-child{font-weight:600;white-space:nowrap;}
+.pv-source{font-size:0.8rem!important;color:var(--hp-soft)!important;margin:6px 0 0!important;}
+@media(max-width:600px){.pv-table thead{display:none;}.pv-table,.pv-table tbody,.pv-table tr,.pv-table td{display:block;width:100%;}.pv-table tr{border-bottom:1px solid var(--hp-line);padding:10px 12px;}.pv-table td{border:none;padding:2px 0;white-space:normal!important;}.pv-table td[data-label]::before{content:attr(data-label) ": ";color:var(--hp-soft);font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;}}
+/* calculator and enquiry: white cards, boxed fields, red primary button */
+.pv-calc,.pv-enquiry{background:#fff;border:1px solid var(--hp-line);border-radius:12px;padding:28px 28px 24px;margin:36px 0;}
+.pv-main>.pv-enquiry{padding:28px 5vw 24px;}
+@media(min-width:900px){.pv-main>.pv-enquiry{padding:32px 40px 28px;}}
+.pv-calc h2{margin-bottom:8px;}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin:22px 0 20px;}
+.pv-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.pv-field label,.pv-fieldset legend{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--hp-soft);font-weight:600;line-height:1.4;}
+.pv input[type=text],.pv input[type=email],.pv select,.pv textarea{font:inherit;font-size:1rem;color:var(--hp-text);background:var(--hp-sand);border:1px solid var(--hp-line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;}
+.pv select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--hp-soft) 50%),linear-gradient(135deg,var(--hp-soft) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;}
+.pv textarea{min-height:110px;resize:vertical;}
+.pv input:focus,.pv select:focus,.pv textarea:focus{outline:none;border-color:var(--hp-red);background:#fff;}
+.pv-btn{font:inherit;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;background:var(--hp-red);border:none;border-radius:10px;min-height:44px;padding:0 24px;cursor:pointer;}
+.pv-btn:hover{background:var(--hp-red-ink);}
+.pv-btn[disabled]{opacity:0.6;cursor:wait;}
+.pv-fieldset{border:none;padding:0;margin:0 0 20px;min-width:0;}
+.pv-fieldset legend{margin-bottom:10px;padding:0;}
+.pv-assume{background:var(--hp-sand);border-radius:12px;padding:16px 18px 6px;}
+.pv-assume .pv-grid{margin-top:4px;}
+.pv-assume input[type=text]{background:#fff;}
+.pv-result{border-top:1px solid var(--hp-line);margin-top:24px;padding-top:22px;}
+.pv-result dl{display:grid;grid-template-columns:1fr auto;gap:10px 20px;margin:0 0 14px;font-size:0.93rem;}
+.pv-result dt{color:var(--hp-soft);}
+.pv-result dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+.pv-verdict{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.15rem!important;line-height:1.45;color:var(--hp-text)!important;}
+.pv-verdict .ok{color:#2d5a3d;}
+.pv-verdict .no{color:var(--hp-red-ink);}
+.pv-result h3{font-size:1rem;margin:20px 0 8px;}
+.pv-assumptions{font-size:0.82rem;color:var(--hp-soft);line-height:1.6;margin:16px 0 0;padding-left:1.1em;}
+.pv-assumptions li{font-size:0.82rem;color:var(--hp-soft);}
+.pv-label-ind{display:inline-block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--hp-red-ink);font-weight:600;margin:0 0 10px;}
+.pv-calc-cta{margin:22px 0 0;padding:16px 18px;background:var(--hp-sand);border-radius:12px;}
+.pv-calc-cta p{font-family:'Fraunces',Georgia,serif;font-size:1.05rem!important;color:var(--hp-text)!important;margin:0 0 10px!important;}
+.pv-err{font-size:0.82rem!important;color:var(--hp-red-ink)!important;min-height:1.2em;margin:4px 0 0!important;}
+.pv-form{margin-top:20px;}
+.pv-check{display:flex;gap:12px;align-items:flex-start;font-size:0.86rem;line-height:1.6;color:#3a3a3a;margin:20px 0;}
+.pv-check input{margin-top:4px;flex-shrink:0;width:20px;height:20px;accent-color:var(--hp-red);}
+.pv-options{display:flex;flex-wrap:wrap;gap:8px;}
+.pv-opt{position:relative;}
+.pv-opt input{position:absolute;opacity:0;width:1px;height:1px;}
+.pv-opt span{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--hp-line);border-radius:100px;padding:0 16px;font-size:0.88rem;cursor:pointer;background:var(--hp-sand);}
+.pv-opt input:checked+span{border-color:var(--hp-text);background:var(--hp-text);color:#fff;}
+.pv-opt input:focus-visible+span{outline:3px solid var(--hp-red);outline-offset:2px;}
+.pv-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+.pv-status{font-size:0.9rem;margin:14px 0 0;min-height:1.2em;}
+.pv-status.err{color:var(--hp-red-ink);}
+.pv-done{font-family:'Fraunces',Georgia,serif;font-size:1.15rem!important;line-height:1.5;color:var(--hp-text)!important;}
+.pv-invalid input,.pv-invalid select{border-color:var(--hp-red);}
+@media(max-width:640px){.pv-calc{padding:22px 16px 20px;}.pv-grid{grid-template-columns:1fr;}}
+/* footer: the dark site footer */
+.pv .pv-footer{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:0.82rem;line-height:1.6;color:rgba(247,245,240,0.62);margin-top:40px;}
+.pv .pv-footer nav{display:flex;flex-wrap:wrap;gap:0 18px;}
+.pv .pv-footer a{display:inline-flex;align-items:center;min-height:44px;color:rgba(247,245,240,0.78);}
+.pv .pv-footer a:hover{color:#fff;}
+.pv .pv-footer :focus-visible{outline-color:var(--hp-focus);}
+/* hub: photo, start cards and locations */
+.pvl-photo{margin:28px auto 0;}
+.pvl-photo img{display:block;width:100%;height:auto;aspect-ratio:960/688;border-radius:12px;background:#e8e1d4;}
+.pvl-credit{margin:8px 0 0;font-size:0.76rem;line-height:1.55;color:var(--hp-soft);}
+.pv .pvl-credit a{color:var(--hp-soft);}
+.pvl-start{margin-top:36px;margin-bottom:36px;}
+.pv .pvl-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.pv .pvl-step{margin:0;}
+.pvl-card{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+.pv a.pvl-card{text-decoration:none;color:var(--hp-text);}
+.pv a.pvl-card:hover{border-color:var(--hp-red);}
+.pvl-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-size:1rem;font-weight:600;line-height:1;}
+.pvl-txt{display:flex;flex-direction:column;min-width:0;}
+.pvl-t{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.08rem;font-weight:600;line-height:1.25;}
+.pvl-d{font-size:0.88rem;color:var(--hp-soft);line-height:1.45;margin-top:2px;}
+.pvl-acc{display:block;padding:0;}
+.pvl-acc summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none;}
+.pvl-acc summary::-webkit-details-marker{display:none;}
+.pvl-pm{margin-left:auto;flex:0 0 auto;width:28px;text-align:center;font-size:1.4rem;line-height:1;color:var(--hp-red);}
+.pvl-pm::before{content:"+";}
+.pvl-acc[open] .pvl-pm::before{content:"\2212";}
+.pv .pvl-locs{list-style:none;margin:0;padding:0 16px 10px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+.pv .pvl-locs li{margin:0;}
+.pvl-locs a{display:flex;align-items:center;min-height:44px;font-size:0.95rem;}
+@media(min-width:768px){.pv .pvl-locs{grid-template-columns:repeat(4,auto);justify-content:start;}}
+/* block scenes beside their heading from 640 px, as in the guide sections */
+@media(min-width:640px){
+  :is(.pv-section,.pvl-start):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > h2{grid-column:1;grid-row:1;align-self:end;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > .il-block{display:block;grid-column:2;grid-row:1;aspect-ratio:8/5;margin:0 0 14px;}
+}
+</style>` + '\n' + ILLUS_STYLE;
+
+// Hero in the guide-hero classes with its scene as the last element, the hero moved in front of the article column,
+// block scenes directly under the named section headings. Words, links and order of the text do not change.
+function design(pg) {
+  const sc = SCENES[pg.path];
+  let html = pg.body;
+  const h0 = html.indexOf('<div class="pv-hero');
+  const h1 = html.indexOf(reviewed + '</div>', h0) + reviewed.length;
+  if (h0 < 0 || h1 < reviewed.length) throw new Error(`${pg.path}: hero not found`);
+  const hero = html.slice(h0, h1).replace('<div class="pv-hero', '<div class="pv-hero guide-hero gh2-hero')
+    + `<div class="il il-hero" aria-hidden="true">${sc.hero}</div></div>`;
+  html = html.slice(0, h0) + html.slice(h1 + 6);
+  if (html.startsWith('<div class="pv-article">')) html = hero + html; else if (h0 === 0) html = hero + html; else throw new Error(pg.path);
+  for (const [id, art] of Object.entries(sc.blocks)) {
+    const m = new RegExp(`<section class="pv-section" id="${id}"><h2>[^<]*</h2>|<section class="pv(?:-section|l-start)" aria-labelledby="${id}">\\n?<h2 id="${id}">[^<]*</h2>`).exec(html);
+    if (!m) throw new Error(`${pg.path}: no heading ${id}`);
+    const at = m.index + m[0].length;
+    html = html.slice(0, at) + `<div class="il il-block" aria-hidden="true">${art}</div>` + html.slice(at);
+  }
+  return html;
+}
+
 function render(pg) {
   const url = BASE + pg.path;
   const title = pg.title + TITLE_SUFFIX;
@@ -196,15 +518,16 @@ function render(pg) {
 <script type="application/ld+json">${jsonLd(pg)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/private/private.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
+${PV_STYLE}
 </head>
-<body class="pv">
+<body class="pv standalone">
 ${header(pg.path)}
 <main class="pv-main" id="main">
-${pg.body}
+${design(pg)}
 ${enquiry(pg.path)}
 </main>
 ${footer}

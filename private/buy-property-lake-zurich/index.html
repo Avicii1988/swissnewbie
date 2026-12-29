@@ -77,12 +77,209 @@
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/private/private.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
+<style id="pv-guide">
+/* SwissNewbie Private in the guide-page design: shared style sheet, the dark guide hero with its red accent bar,
+   Fraunces headings, sand background and white cards. Scoped to body.pv; the private header, footer, calculator
+   and enquiry form keep their markup, words and links. */
+body.pv{--hp-night:#16130f;--hp-sand:#f6f1ea;--hp-line:#e4ddd3;--hp-red:#d0021b;--hp-red-ink:#b00218;--hp-text:#1d1a17;--hp-soft:#5f5953;--hp-tile:#fbeaec;--hp-focus:#ff8a96;background:var(--hp-sand);color:var(--hp-text);font-size:16px;line-height:1.65;}
+.pv a{color:var(--hp-red-ink);text-underline-offset:3px;}
+.pv :focus-visible{outline:3px solid var(--hp-red);outline-offset:3px;border-radius:4px;}
+.pv [hidden]{display:none!important;}
+.pv-skip{position:absolute;left:-10000px;}
+.pv-skip:focus{left:12px;top:12px;background:#fff;color:var(--hp-text);padding:8px 12px;z-index:700;}
+/* header: the dark site bar */
+.pv .pv-header{flex-wrap:wrap;gap:0 16px;height:auto;min-height:60px;}
+.pv .pv-wordmark{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.25rem;font-weight:600;color:#f7f5f0;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
+.pv .pv-wordmark em{font-style:italic;color:var(--red-light);}
+.pv .pv-header .pv-nav{display:flex;align-items:center;flex-wrap:wrap;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;}
+.pv .pv-header .pv-nav a{font-size:inherit;height:60px;padding:0 14px;color:rgba(247,245,240,0.72);text-decoration:none;}
+.pv .pv-header .pv-nav a:hover,.pv .pv-header .pv-nav a[aria-current="page"]{color:#fff;}
+.pv .pv-header .pv-nav .pv-back{text-transform:none;letter-spacing:0.01em;color:rgba(247,245,240,0.55);border-left:1px solid rgba(247,245,240,0.18);margin-left:6px;}
+.pv .pv-header :focus-visible{outline-color:var(--hp-focus);}
+@media(max-width:640px){
+  .pv .pv-header{position:static;padding:6px 4vw 2px;}
+  .pv .pv-header .pv-nav{width:100%;flex-wrap:nowrap;font-size:0.66rem;letter-spacing:0.04em;}
+  .pv .pv-header .pv-nav a{height:44px;padding:0 6px;white-space:nowrap;}
+  .pv .pv-header .pv-nav .pv-back{border-left:none;}
+  .pv .pv-header .pv-nav a:first-child{padding-left:0;}
+  .pv .pv-header .pv-nav .pv-back{margin-left:auto;padding-right:0;}
+}
+/* layout: full-width hero, then the guide text column */
+.pv-main{display:block;padding:0 0 32px;}
+.pv-main>:not(.gh2-hero){max-width:860px;margin-left:auto;margin-right:auto;padding-left:5vw;padding-right:5vw;}
+.pv-main>.pv-article>*,.pv-main>.pv-enquiry{max-width:760px;margin-left:auto;margin-right:auto;}
+/* hero: as on the guide pages */
+.pv .pv-hero.gh2-hero{position:relative;background:var(--hp-night);color:#f7f5f0;text-align:left;margin:0;max-width:none;}
+body .pv-hero{padding:52px 5vw 48px;}
+.pv .pv-hero.gh2-hero::after{content:'';position:absolute;left:5vw;bottom:0;width:72px;height:4px;background:var(--hp-red);border-radius:2px 2px 0 0;}
+.pv .pv-hero .pv-eyebrow{display:inline-flex;align-items:center;background:rgba(208,2,27,0.15);border:1px solid rgba(208,2,27,0.25);color:var(--red-light);font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin:0 0 1.4rem;max-width:100%;overflow-wrap:anywhere;}
+.pv .pv-hero h1{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-weight:500;color:#f7f5f0;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.07;letter-spacing:-0.03em;margin:0 0 1.2rem;overflow-wrap:break-word;hyphens:manual;max-width:820px;}
+.pv .pv-hero h1 em{font-style:italic;color:var(--red-light);}
+.pv .pv-hero .pv-lede{color:rgba(247,245,240,0.86);max-width:600px;margin:0 0 4px;font-size:1.02rem;line-height:1.7;}
+.pv .pv-hero .pv-meta{color:rgba(247,245,240,0.6);font-size:0.78rem;margin:18px 0 0;}
+@media(max-width:480px){
+  body .pv-hero{padding:28px 4vw 34px;}
+  .pv .pv-hero.gh2-hero::after{left:4vw;}
+  .pv .pv-hero .pv-eyebrow{font-size:0.63rem;}
+  .pv .pv-hero h1{font-size:clamp(1.6rem,8vw,2.4rem);}
+}
+/* text in the guide rhythm */
+.pv h2,.pv h3{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;color:var(--hp-text);letter-spacing:-0.01em;}
+.pv h2{font-size:1.4rem;font-weight:600;line-height:1.25;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto;}
+.pv h3{font-size:1.02rem;font-weight:600;line-height:1.35;margin:20px 0 6px;}
+.pv-main p{margin:0 0 12px;font-size:0.95rem;color:#3a3a3a;}
+.pv-main ul,.pv-main ol{padding-left:1.25em;margin:0 0 14px;}
+.pv-main li{margin:0 0 8px;font-size:0.95rem;color:#3a3a3a;}
+.pv strong{font-weight:600;color:var(--hp-text);}
+.pv-kicker{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--hp-red-ink);font-weight:600;margin:0 0 8px!important;}
+.pv-note{font-size:0.85rem!important;color:var(--hp-soft)!important;}
+.pv-disclaim{font-size:0.82rem!important;color:var(--hp-soft)!important;margin:14px 0 0!important;}
+.pv-section{margin:36px 0;padding:0;}
+.pv-steps{counter-reset:pv;list-style:none;padding:0!important;}
+.pv-steps li{counter-increment:pv;position:relative;padding:0 0 0 46px;margin:0 0 16px;}
+.pv-steps li::before{content:counter(pv,upper-roman);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-size:0.9rem;font-weight:600;}
+/* quick answer: framed as on the guide pages */
+.pv-quick{background:#fff;border:1px solid var(--hp-line);border-left:5px solid var(--hp-red);border-radius:10px;padding:16px 18px;margin:28px 0 8px;}
+.pv-quick p:not(.pv-kicker){margin:0;font-size:0.95rem;color:var(--hp-text);}
+/* hub index and related links as white cards */
+.pv-index,.pv-related{list-style:none;padding:0!important;margin:0;display:grid;gap:10px;}
+.pv-index li,.pv-related li{margin:0;}
+.pv .pv-index a{display:grid;grid-template-columns:40px 1fr;gap:2px 14px;align-items:start;padding:14px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;text-decoration:none;color:var(--hp-text);}
+.pv .pv-index a:hover,.pv .pv-related a:hover{border-color:var(--hp-red);}
+.pv-index .pv-num{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:0.9rem;}
+.pv-index .pv-t{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.08rem;font-weight:600;line-height:1.3;}
+.pv-index .pv-d{font-size:0.88rem;color:var(--hp-soft);line-height:1.45;}
+.pv .pv-related a{display:flex;align-items:center;min-height:52px;padding:10px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;color:var(--hp-text);text-decoration:none;font-size:0.92rem;font-weight:500;}
+.pv-statement{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.15rem!important;line-height:1.5;color:var(--hp-text)!important;}
+.pv .pv-link-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--hp-red);color:#fff;font-weight:700;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;}
+.pv .pv-link-cta:hover{background:var(--hp-red-ink);}
+.pv-sources{font-size:0.82rem!important;color:var(--hp-soft)!important;line-height:1.7;}
+.pv-sources a{color:var(--hp-soft);}
+/* table: night header row, cards on narrow screens */
+.pv-table-wrap{overflow-x:auto;margin:8px 0 14px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+.pv-table{width:100%;border-collapse:collapse;font-size:0.88rem;line-height:1.5;}
+.pv-table th,.pv-table td{text-align:left;padding:12px;border-bottom:1px solid var(--hp-line);vertical-align:top;}
+.pv-table th{background:var(--hp-night);color:#fff;font-weight:600;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;}
+.pv-table td:first-child{font-weight:600;white-space:nowrap;}
+.pv-source{font-size:0.8rem!important;color:var(--hp-soft)!important;margin:6px 0 0!important;}
+@media(max-width:600px){.pv-table thead{display:none;}.pv-table,.pv-table tbody,.pv-table tr,.pv-table td{display:block;width:100%;}.pv-table tr{border-bottom:1px solid var(--hp-line);padding:10px 12px;}.pv-table td{border:none;padding:2px 0;white-space:normal!important;}.pv-table td[data-label]::before{content:attr(data-label) ": ";color:var(--hp-soft);font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;}}
+/* calculator and enquiry: white cards, boxed fields, red primary button */
+.pv-calc,.pv-enquiry{background:#fff;border:1px solid var(--hp-line);border-radius:12px;padding:28px 28px 24px;margin:36px 0;}
+.pv-main>.pv-enquiry{padding:28px 5vw 24px;}
+@media(min-width:900px){.pv-main>.pv-enquiry{padding:32px 40px 28px;}}
+.pv-calc h2{margin-bottom:8px;}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin:22px 0 20px;}
+.pv-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.pv-field label,.pv-fieldset legend{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--hp-soft);font-weight:600;line-height:1.4;}
+.pv input[type=text],.pv input[type=email],.pv select,.pv textarea{font:inherit;font-size:1rem;color:var(--hp-text);background:var(--hp-sand);border:1px solid var(--hp-line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;}
+.pv select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--hp-soft) 50%),linear-gradient(135deg,var(--hp-soft) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;}
+.pv textarea{min-height:110px;resize:vertical;}
+.pv input:focus,.pv select:focus,.pv textarea:focus{outline:none;border-color:var(--hp-red);background:#fff;}
+.pv-btn{font:inherit;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;background:var(--hp-red);border:none;border-radius:10px;min-height:44px;padding:0 24px;cursor:pointer;}
+.pv-btn:hover{background:var(--hp-red-ink);}
+.pv-btn[disabled]{opacity:0.6;cursor:wait;}
+.pv-fieldset{border:none;padding:0;margin:0 0 20px;min-width:0;}
+.pv-fieldset legend{margin-bottom:10px;padding:0;}
+.pv-assume{background:var(--hp-sand);border-radius:12px;padding:16px 18px 6px;}
+.pv-assume .pv-grid{margin-top:4px;}
+.pv-assume input[type=text]{background:#fff;}
+.pv-result{border-top:1px solid var(--hp-line);margin-top:24px;padding-top:22px;}
+.pv-result dl{display:grid;grid-template-columns:1fr auto;gap:10px 20px;margin:0 0 14px;font-size:0.93rem;}
+.pv-result dt{color:var(--hp-soft);}
+.pv-result dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+.pv-verdict{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.15rem!important;line-height:1.45;color:var(--hp-text)!important;}
+.pv-verdict .ok{color:#2d5a3d;}
+.pv-verdict .no{color:var(--hp-red-ink);}
+.pv-result h3{font-size:1rem;margin:20px 0 8px;}
+.pv-assumptions{font-size:0.82rem;color:var(--hp-soft);line-height:1.6;margin:16px 0 0;padding-left:1.1em;}
+.pv-assumptions li{font-size:0.82rem;color:var(--hp-soft);}
+.pv-label-ind{display:inline-block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--hp-red-ink);font-weight:600;margin:0 0 10px;}
+.pv-calc-cta{margin:22px 0 0;padding:16px 18px;background:var(--hp-sand);border-radius:12px;}
+.pv-calc-cta p{font-family:'Fraunces',Georgia,serif;font-size:1.05rem!important;color:var(--hp-text)!important;margin:0 0 10px!important;}
+.pv-err{font-size:0.82rem!important;color:var(--hp-red-ink)!important;min-height:1.2em;margin:4px 0 0!important;}
+.pv-form{margin-top:20px;}
+.pv-check{display:flex;gap:12px;align-items:flex-start;font-size:0.86rem;line-height:1.6;color:#3a3a3a;margin:20px 0;}
+.pv-check input{margin-top:4px;flex-shrink:0;width:20px;height:20px;accent-color:var(--hp-red);}
+.pv-options{display:flex;flex-wrap:wrap;gap:8px;}
+.pv-opt{position:relative;}
+.pv-opt input{position:absolute;opacity:0;width:1px;height:1px;}
+.pv-opt span{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--hp-line);border-radius:100px;padding:0 16px;font-size:0.88rem;cursor:pointer;background:var(--hp-sand);}
+.pv-opt input:checked+span{border-color:var(--hp-text);background:var(--hp-text);color:#fff;}
+.pv-opt input:focus-visible+span{outline:3px solid var(--hp-red);outline-offset:2px;}
+.pv-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+.pv-status{font-size:0.9rem;margin:14px 0 0;min-height:1.2em;}
+.pv-status.err{color:var(--hp-red-ink);}
+.pv-done{font-family:'Fraunces',Georgia,serif;font-size:1.15rem!important;line-height:1.5;color:var(--hp-text)!important;}
+.pv-invalid input,.pv-invalid select{border-color:var(--hp-red);}
+@media(max-width:640px){.pv-calc{padding:22px 16px 20px;}.pv-grid{grid-template-columns:1fr;}}
+/* footer: the dark site footer */
+.pv .pv-footer{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:0.82rem;line-height:1.6;color:rgba(247,245,240,0.62);margin-top:40px;}
+.pv .pv-footer nav{display:flex;flex-wrap:wrap;gap:0 18px;}
+.pv .pv-footer a{display:inline-flex;align-items:center;min-height:44px;color:rgba(247,245,240,0.78);}
+.pv .pv-footer a:hover{color:#fff;}
+.pv .pv-footer :focus-visible{outline-color:var(--hp-focus);}
+/* hub: photo, start cards and locations */
+.pvl-photo{margin:28px auto 0;}
+.pvl-photo img{display:block;width:100%;height:auto;aspect-ratio:960/688;border-radius:12px;background:#e8e1d4;}
+.pvl-credit{margin:8px 0 0;font-size:0.76rem;line-height:1.55;color:var(--hp-soft);}
+.pv .pvl-credit a{color:var(--hp-soft);}
+.pvl-start{margin-top:36px;margin-bottom:36px;}
+.pv .pvl-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.pv .pvl-step{margin:0;}
+.pvl-card{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;background:#fff;border:1px solid var(--hp-line);border-radius:12px;}
+.pv a.pvl-card{text-decoration:none;color:var(--hp-text);}
+.pv a.pvl-card:hover{border-color:var(--hp-red);}
+.pvl-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--hp-tile);color:var(--hp-red-ink);font-family:'Fraunces',Georgia,serif;font-size:1rem;font-weight:600;line-height:1;}
+.pvl-txt{display:flex;flex-direction:column;min-width:0;}
+.pvl-t{font-family:'Fraunces',Georgia,'DejaVu Serif',serif;font-size:1.08rem;font-weight:600;line-height:1.25;}
+.pvl-d{font-size:0.88rem;color:var(--hp-soft);line-height:1.45;margin-top:2px;}
+.pvl-acc{display:block;padding:0;}
+.pvl-acc summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none;}
+.pvl-acc summary::-webkit-details-marker{display:none;}
+.pvl-pm{margin-left:auto;flex:0 0 auto;width:28px;text-align:center;font-size:1.4rem;line-height:1;color:var(--hp-red);}
+.pvl-pm::before{content:"+";}
+.pvl-acc[open] .pvl-pm::before{content:"\2212";}
+.pv .pvl-locs{list-style:none;margin:0;padding:0 16px 10px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+.pv .pvl-locs li{margin:0;}
+.pvl-locs a{display:flex;align-items:center;min-height:44px;font-size:0.95rem;}
+@media(min-width:768px){.pv .pvl-locs{grid-template-columns:repeat(4,auto);justify-content:start;}}
+/* block scenes beside their heading from 640 px, as in the guide sections */
+@media(min-width:640px){
+  :is(.pv-section,.pvl-start):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > h2{grid-column:1;grid-row:1;align-self:end;}
+  :is(.pv-section,.pvl-start):has(> .il-block) > .il-block{display:block;grid-column:2;grid-row:1;aspect-ratio:8/5;margin:0 0 14px;}
+}
+</style>
+<style id="illus-pilot">
+/* Topic illustrations (pilot): decorative inline SVG scenes in the site palette, one scene per topic, the same
+   drawing in EN, DE and FR. Fixed aspect-ratio boxes (hero 3:2, block 8:5) so nothing shifts while loading.
+   Mobile first: block scenes show at every width, directly under their section heading scaled to the column,
+   and from 640 px beside the heading. The hero scene is left out below 640 px (owner decision), shows under the
+   intro paragraph from 640 px and moves to the right of the headline from 1024 px. No motion,
+   no assets, no text; without :has() support the scenes simply stay in the mobile position. */
+.il{display:block;box-sizing:border-box;}
+.il svg{display:block;width:100%;height:auto;}
+.il-hero{display:none;width:100%;max-width:360px;aspect-ratio:3/2;margin:20px 0 22px;}
+.il-block{width:100%;max-width:320px;aspect-ratio:8/5;margin:6px 0 16px;}
+@media (min-width:640px){
+  .il-hero{display:block;width:320px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block){display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,200px);column-gap:24px;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > *{grid-column:1/-1;min-width:0;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > :is(h2,.topic-section-title){grid-column:1;grid-row:1;align-self:end;}
+  :is(.topic-section,.guide-section,.guide-section>div):has(> .il-block) > .il-block{display:block;grid-column:2;grid-row:1;aspect-ratio:8/5;margin:0 0 14px;}
+}
+@media (min-width:1024px){
+  html body :is(.topic-hero,.gh2-hero):has(> .il-hero){--il-w:clamp(300px,31vw,420px);position:relative;padding-right:calc(5vw + var(--il-w) + 40px);min-height:calc(var(--il-w) * 2 / 3 + 96px);box-sizing:border-box;}
+  html body :is(.topic-hero,.gh2-hero) > .il-hero{position:absolute;right:5vw;top:50%;width:var(--il-w);margin:0;max-width:none;transform:translateY(-50%);}
+}
+</style>
 </head>
-<body class="pv">
+<body class="pv standalone">
 <a class="pv-skip" href="#main">Skip to content</a>
 <header class="pv-header">
 <a class="pv-wordmark" href="/private/">SwissNewbie <em>Private</em></a>
@@ -94,7 +291,7 @@
 </nav>
 </header>
 <main class="pv-main" id="main">
-<div class="pv-article"><div class="pv-hero"><p class="pv-eyebrow">Regions · Lake Zurich</p><h1>Buying property on Lake Zurich</h1><p class="pv-lede">Two banks with different characters, short distances to the city of Zurich and an upper end of the market where many sales never reach the public portals.</p><p class="pv-meta">SwissNewbie editorial team · Last reviewed: December 2026 · English only</p></div><div class="pv-quick"><p class="pv-kicker">Quick answer</p><p>On Lake Zurich, the right bank (Küsnacht, Zollikon) enjoys evening sun and lake views and is the classic prime address; the left bank (Kilchberg, Thalwil) is close to the city with excellent rail links; the Rapperswil side at the upper end of the lake is quieter and spans more than one canton. B permit residents may buy their primary residence; confirm closing costs with the canton concerned.</p></div><section class="pv-calc" id="calculator" aria-labelledby="calc-title">
+<div class="pv-hero guide-hero gh2-hero"><p class="pv-eyebrow">Regions · Lake Zurich</p><h1>Buying property on Lake Zurich</h1><p class="pv-lede">Two banks with different characters, short distances to the city of Zurich and an upper end of the market where many sales never reach the public portals.</p><p class="pv-meta">SwissNewbie editorial team · Last reviewed: December 2026 · English only</p><div class="il il-hero" aria-hidden="true"><svg viewBox="0 0 480 320" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="480" height="320" rx="20" fill="#f4f1ea"/><circle cx="96" cy="74" r="22" fill="#d0021b"/><path d="M32 150 Q120 110 200 176 L32 176 Z" fill="#d9d2c5" stroke="#17181a" stroke-width="5"/><path d="M448 116 Q340 120 268 176 H448 Z" fill="#d9d2c5" stroke="#17181a" stroke-width="5"/><rect x="326" y="126" width="36" height="26" fill="#fff" stroke="#17181a" stroke-width="4"/><path d="M318 126 L344 110 L370 126 Z" fill="#d0021b" stroke="#17181a" stroke-width="4"/><rect x="337" y="130" width="14" height="22" fill="#17181a"/><rect x="390" y="112" width="40" height="30" fill="#fff" stroke="#17181a" stroke-width="4"/><path d="M382 112 L410 94 L438 112 Z" fill="#17181a" stroke="#17181a" stroke-width="4"/><rect x="403" y="120" width="14" height="22" fill="#17181a"/><rect x="70" y="144" width="32" height="22" fill="#fff" stroke="#17181a" stroke-width="4"/><path d="M62 144 L86 131 L110 144 Z" fill="#d0021b" stroke="#17181a" stroke-width="4"/><rect x="79" y="144" width="14" height="22" fill="#17181a"/><path d="M32 176 H448" stroke="#17181a" stroke-width="6"/><path d="M150 212 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0" stroke="#17181a" stroke-width="5"/><path d="M110 246 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0" stroke="#17181a" stroke-width="5"/><path d="M170 278 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0 q8 -8 16 0 t16 0" stroke="#17181a" stroke-width="5"/></svg></div></div><div class="pv-article"><div class="pv-quick"><p class="pv-kicker">Quick answer</p><p>On Lake Zurich, the right bank (Küsnacht, Zollikon) enjoys evening sun and lake views and is the classic prime address; the left bank (Kilchberg, Thalwil) is close to the city with excellent rail links; the Rapperswil side at the upper end of the lake is quieter and spans more than one canton. B permit residents may buy their primary residence; confirm closing costs with the canton concerned.</p></div><section class="pv-calc" id="calculator" aria-labelledby="calc-title">
 <p class="pv-kicker">Budget calculator</p>
 <h2 id="calc-title">What could your budget carry?</h2>
 <p class="pv-note">Own funds, affordability and closing costs in one view. Indicative only - not financial advice.</p>
@@ -126,7 +323,7 @@
 <div class="pv-calc-cta"><p>Would you like this reviewed for your situation? Private and non-binding.</p><a class="pv-link-cta" href="#enquiry">Private enquiry</a></div>
 </div>
 </form>
-</section><section class="pv-section" id="market"><h2>Market character</h2><h3>Right bank - Küsnacht, Zollikon and beyond</h3><p>Often called the Gold Coast: south-west facing slopes with sun late into the evening and wide lake views. Villas, lakeside plots and large apartments; a market where discretion is common.</p><h3>Left bank - Kilchberg, Thalwil and beyond</h3><p>Close to the city of Zurich, with fast train connections and views across the lake. Popular with families and commuters who want the lake without the right-bank premium.</p><h3>The Rapperswil side</h3><p>At the upper end of the lake, around Rapperswil-Jona and the shore communities nearby, the market is calmer and the lake narrows. The area spans the cantons of Zurich, St. Gallen and Schwyz - and with them different cantonal rules on purchase costs and taxes.</p><p>We publish no price levels per square metre: they vary too much between plots, views and buildings to be meaningful as one number.</p></section><section class="pv-section" id="buyers"><h2>Who buys on Lake Zurich</h2><p>Executives and professionals working in Zurich, international families looking for schools within reach, and Swiss buyers trading up. Most are residents buying their own home.</p></section><section class="pv-section" id="process"><h2>Buying step by step</h2><ol class="pv-steps">
+</section><section class="pv-section" id="market"><h2>Market character</h2><div class="il il-block" aria-hidden="true"><svg viewBox="0 0 320 200" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="200" rx="20" fill="#f4f1ea"/><circle cx="74" cy="56" r="18" fill="#d0021b"/><path d="M40 170 L120 170 L120 146 L180 146 L180 122 L240 122 L240 98 L284 98" stroke="#17181a" stroke-width="6"/><rect x="190" y="92" width="50" height="30" fill="#fff" stroke="#17181a" stroke-width="5"/><path d="M182 92 L215 74 L248 92 Z" fill="#d0021b" stroke="#17181a" stroke-width="5"/><rect x="208" y="100" width="14" height="22" fill="#17181a"/><path d="M40 170 H284" stroke="#17181a" stroke-width="6"/></svg></div><h3>Right bank - Küsnacht, Zollikon and beyond</h3><p>Often called the Gold Coast: south-west facing slopes with sun late into the evening and wide lake views. Villas, lakeside plots and large apartments; a market where discretion is common.</p><h3>Left bank - Kilchberg, Thalwil and beyond</h3><p>Close to the city of Zurich, with fast train connections and views across the lake. Popular with families and commuters who want the lake without the right-bank premium.</p><h3>The Rapperswil side</h3><p>At the upper end of the lake, around Rapperswil-Jona and the shore communities nearby, the market is calmer and the lake narrows. The area spans the cantons of Zurich, St. Gallen and Schwyz - and with them different cantonal rules on purchase costs and taxes.</p><p>We publish no price levels per square metre: they vary too much between plots, views and buildings to be meaningful as one number.</p></section><section class="pv-section" id="buyers"><h2>Who buys on Lake Zurich</h2><p>Executives and professionals working in Zurich, international families looking for schools within reach, and Swiss buyers trading up. Most are residents buying their own home.</p></section><section class="pv-section" id="process"><h2>Buying step by step</h2><div class="il il-block" aria-hidden="true"><svg viewBox="0 0 320 200" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="200" rx="20" fill="#f4f1ea"/><rect x="70" y="40" width="160" height="124" rx="10" fill="#fff" stroke="#17181a" stroke-width="6"/><path d="M150 40 V164" stroke="#17181a" stroke-width="5"/><rect x="86" y="62" width="48" height="9" rx="5" fill="#17181a"/><rect x="86" y="82" width="52" height="9" rx="5" fill="#d9d2c5"/><rect x="86" y="100" width="40" height="9" rx="5" fill="#d9d2c5"/><rect x="166" y="62" width="48" height="9" rx="5" fill="#17181a"/><rect x="166" y="82" width="40" height="9" rx="5" fill="#d9d2c5"/><path d="M206 40 V82 L218 72 L230 82 V40" fill="#d0021b" stroke="#17181a" stroke-width="4"/><circle cx="236" cy="146" r="20" fill="#d0021b" stroke="#17181a" stroke-width="4"/><circle cx="236" cy="146" r="8" fill="#fff"/></svg></div><ol class="pv-steps">
 <li><strong>Clarify your status first.</strong> Your residence status decides whether Lex Koller applies and whether you need an authorisation (see <a href="/private/lex-koller-explained/">Lex Koller explained</a>).</li>
 <li><strong>Agree financing in principle.</strong> Ask a bank to confirm, in writing, the amount it would lend against your income and own funds (see <a href="/private/mortgage-for-foreigners-switzerland/">financing for foreign buyers</a>).</li>
 <li><strong>Search and check the property.</strong> Ask for the land-register extract, the building insurance value, the condominium rules and minutes where applicable, and any easements or zoning restrictions.</li>
