@@ -87,7 +87,7 @@ test('homepage topic-overlay footers use the shared structure', () => {
 
 test('SWICA price badge is Mid / Mittel / Moyen; other insurers unchanged', () => {
   const want = { 'health-insurance/index.html': 'Mid', 'de/health-insurance/index.html': 'Mittel',
-    'fr/health-insurance/index.html': 'Moyen', 'index.html': 'Mid', 'de/index.html': 'Mid', 'fr/index.html': 'Mid' };
+    'fr/health-insurance/index.html': 'Moyen', 'index.html': 'Mid', 'de/index.html': 'Mittel', 'fr/index.html': 'Moyen' };
   for (const [page, label] of Object.entries(want)) {
     const html = read(page);
     const row = html.match(/<div class="pt-name">SWICA ⭐<\/div><\/td><td[^>]*>[^<]*<\/td><td[^>]*><span class="pt-badge ([a-z]+)">([^<]*)<\/span>/);
