@@ -45,7 +45,7 @@ test('no rendered headline number exceeds the ceiling total', () => {
     new RegExp(amount + String.raw`(?=[^<]{0,12}(first-year value|total first-year|Gesamtvorteil|de valeur|d'avantage|in the first year|im ersten Jahr|la première année))`, 'gi'),
     new RegExp(String.raw`(family of four|vierköpfige Familie|famille de quatre personnes)[^<]{0,40}` + amount, 'gi'),
     new RegExp(String.raw`class="sb-amount">` + amount, 'g'),
-    new RegExp(String.raw`class="ths-val">` + amount + String.raw`</div><div class="ths-label">Total potential savings`, 'g'),
+    new RegExp(String.raw`class="ths-val">` + amount + String.raw`</div><div class="ths-label">(?:Total potential savings|Mögliche Gesamtersparnis|Économies totales possibles)`, 'g'),
   ];
   for (const p of PAGES) {
     const html = read(p);
