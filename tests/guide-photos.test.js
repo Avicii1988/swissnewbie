@@ -9,8 +9,22 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(ROOT, p), 'utf8');
-// Shipped families; the getting-married family follows once its photo has a crop that keeps the whole building
+// getting married: 16:9 crop without the roof top, facade, entrance door and steps in frame (Jan, 31 Dec 2026)
 const FAMILIES = {
+  "married": {
+    "asset": "getting-married-zivilstandsamt-basel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rittergasse_11_in_Basel_-_Zivilstandsamt_(2023).jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "getting-married-switzerland",
+      "de/heiraten-schweiz",
+      "fr/se-marier-suisse"
+    ]
+  },
   "first90": {
     "asset": "first-90-days-bahnhof-st-saphorin.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bahnhof_St-Saphorin_mit_Re_460_086_(2018).jpg",
