@@ -39,7 +39,9 @@ test('everyday A: dating and dental keep one Lena Keller author box, directly un
     assert.ok(underHero(html), `${p}: author box is the first element under the hero`);
     assert.match(html, /<img class="author-avatar" src="\/assets\/lena-keller-avatar\.webp"/, `${p}: portrait`);
     assert.match(html, /color:var\(--ink\);">Lena Keller<\/div>/, `${p}: name`);
-    assert.match(html, /<strong>(November|novembre) 2026<\/strong>/, `${p}: existing review month`);
+    // the German dental page was re-reviewed on 2026-12-31 (scripts/review-date.json, SEO bundle 30 Dec); the others keep November
+    const month = p === 'de/zahnzusatzversicherung-schweiz/index.html' ? /<strong>Dezember 2026<\/strong>/ : /<strong>(November|novembre) 2026<\/strong>/;
+    assert.match(html, month, `${p}: existing review month`);
   }
 });
 
