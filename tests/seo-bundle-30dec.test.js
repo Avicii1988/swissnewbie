@@ -25,7 +25,9 @@ test('comparison pages: Wingo vs Sunrise section directly after the overview tab
     assert.equal((s.match(/<tr>/g) || []).length, 5, p);
     assert.ok(s.includes(`<td data-label="Wingo">${minTerm}</td>`), `${p}: Wingo minimum term as stated on the page`);
     for (const fig of strip(s).match(/CHF [0-9.]+/g)) assert.ok(strip(h.replace(s, '')).includes(fig), `${p}: ${fig} already on the page`);
-    assert.doesNotMatch(s, /<a |data-voucher|dc-card|vg-card/, `${p}: no links or offer cards in the new section`);
+    // 31 Dec 2026 (monetised links only): the section names the Sunrise visitor benefit with one Sunrise referral link; no Wingo link, no offer cards
+    assert.deepStrictEqual(s.match(/<a [^>]*>/g), ['<a href="https://aklam.io/7SAazrKj" target="_blank" rel="sponsored noopener">'], `${p}: only the Sunrise link in the new section`);
+    assert.doesNotMatch(s, /data-voucher|dc-card|vg-card/, `${p}: no offer cards in the new section`);
   }
   assert.ok(read('de/mobilfunkanbieter-vergleich-schweiz/index.html').includes('<li><a href="#uebersicht">Übersicht</a></li><li><a href="#wingo-oder-sunrise">Wingo oder Sunrise: was passt zu dir?</a></li><li><a href="#sunrise">Sunrise</a></li>'));
 });

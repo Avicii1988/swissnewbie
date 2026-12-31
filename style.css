@@ -195,6 +195,8 @@ nav a[href="#"][href] { }
 .dc-body{flex:1;min-width:0;padding-right:54px;}
 .dc-benefit{font-size:0.85rem;font-weight:500;color:rgba(220,255,235,0.95);line-height:1.42;overflow-wrap:anywhere;}
 .dc-condition{font-size:0.68rem;color:rgba(255,255,255,0.45);margin-top:4px;line-height:1.5;overflow-wrap:anywhere;}
+/* ad card: condition line and "Ad" label at least 4.5:1 on the dark card */
+.dc-card .dc-condition,.dc-card .dc-disclosure{color:rgba(255,255,255,0.62);}
 .dc-btn{flex-shrink:0;background:var(--red);color:white;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:0.8rem;font-weight:600;white-space:nowrap;transition:background 0.2s;display:inline-flex;align-items:center;}
 .dc-btn:hover{background:#B5001A;}
 @media (max-width:600px){.dc-card{flex-wrap:wrap;padding:16px 16px 14px;}.dc-btn{width:100%;justify-content:center;}.dc-btn-col{width:100%;margin-top:4px;}}

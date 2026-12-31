@@ -108,8 +108,10 @@ body.de-pilot-guide .dp-toc ol{margin:0;padding:0 14px 12px 34px;}
 body.de-pilot-guide .dp-toc li{margin:4px 0;}
 body.de-pilot-guide .dp-toc a{color:var(--dp-text);}
 
-/* editorial vs. advertising: the ad keeps its own markup, gets a separated frame */
-body.de-pilot-guide .guide-section .dc-card{border:1px dashed #b9b0a5;background:#fffdfa;}
+/* editorial vs. advertising: the ad keeps its own markup and dark background, gets a separated frame */
+body.de-pilot-guide .guide-section .dc-card{border:1px dashed #b9b0a5;}
+/* the editorial link colour must not reach the button on the dark ad card */
+body.de-pilot-guide .guide-section .dc-card .dc-btn{color:#fff;}
 body.de-pilot-guide .last-reviewed-bar{background:#fff;border-color:var(--dp-line);color:var(--dp-soft);}
 
 /* comparison: cards on narrow screens come from style.css (data-label); keep the

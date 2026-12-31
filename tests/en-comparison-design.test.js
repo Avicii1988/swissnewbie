@@ -39,17 +39,20 @@ test('EN comparison: order is intro, quick answer box, criteria, table', () => {
 });
 
 test('EN comparison: provider content, links, ad card and review metadata unchanged', () => {
-  // 15 = the original 10 plus 5 in the "Wingo vs Sunrise" section, which only repeats figures already on the page
-  assert.strictEqual(count('CHF'), 15, 'no price mention added or removed');
-  // the distinct amounts are pinned: a section may repeat a figure, but no new amount can appear
-  assert.deepStrictEqual([...new Set(html.match(/CHF [0-9][0-9'.,]*[0-9]/g))].sort(), ['CHF 101.80', 'CHF 131.80', 'CHF 29.90', 'CHF 31.80', 'CHF 37', 'CHF 59.90', 'CHF 71.80']);
+  // 15 = the original 10 plus 5 in the "Wingo vs Sunrise" section, which only repeats figures already on the page;
+  // 17 = plus 2 in the yallo recommendation (documented benefit and CTA text from offers.json, 31 Dec 2026)
+  assert.strictEqual(count('CHF'), 17, 'no price mention added or removed');
+  // the distinct amounts are pinned: a section may repeat a figure, but no new amount can appear;
+  // CHF 100 is the yallo visitor benefit as documented in offers.json (up to CHF 100, depends on plan and online activation)
+  assert.deepStrictEqual([...new Set(html.match(/CHF [0-9][0-9'.,]*[0-9]/g))].sort(), ['CHF 100', 'CHF 101.80', 'CHF 131.80', 'CHF 29.90', 'CHF 31.80', 'CHF 37', 'CHF 59.90', 'CHF 71.80']);
   for (const n of ['12.95', '42.95', '75.95', '19.95', '13.95', '17.95', '24.95', '27.95', '34.95', '45.95', 'CHF 69']) assert.strictEqual(count(n), 0, n);
   // 28 = the original 20 plus 8 cells of the "Wingo vs Sunrise" table, which only repeats figures already on the page
   assert.strictEqual(count('data-label='), 28);
   assert.strictEqual(count('href="https://aklam.io/7SAazrKj" target="_blank" rel="noopener" class="dc-btn" data-voucher-id="sunrise-mobile-family-referral" data-voucher-slot="inline-top"'), 1);
   assert.strictEqual(count('<div class="dc-disclosure">Ad</div>'), 1);
-  assert.strictEqual(count('href="https://www.salt.ch/'), 6);
-  assert.strictEqual(count('href="https://www.wingo.ch/'), 3);
+  // 0 (was 6 and 3): no links to providers SwissNewbie earns nothing on (Jan, 31 Dec 2026)
+  assert.strictEqual(count('href="https://www.salt.ch/'), 0);
+  assert.strictEqual(count('href="https://www.wingo.ch/'), 0);
   assert.strictEqual(count('"dateModified": "2026-12-31"'), 1);
   assert.match(html, /class="last-reviewed-bar">Last reviewed: December 2026\./);
 });
