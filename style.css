@@ -313,5 +313,9 @@ a.nav-deals-btn:focus-visible,.mnd-deals-btn:focus-visible,.topic-topbar-deals:f
 @media (min-width:640px){.guide-visual-pilot{padding:24px 24px;}.guide-visual-pilot .gvp-cards-3{grid-template-columns:repeat(3,1fr);}.guide-visual-pilot .gvp-cards-2{grid-template-columns:repeat(2,1fr);}}
 /* guides hub: the category pill at the foot of each card hugs its text instead of stretching across the card */
 .guide-index-card>.gic-tag{align-self:flex-start;}
+/* Sunrise yearly franc line (31 Dec 2026): only "CHF 428" is bold, the rest normal weight; in the voucher card the line may use the width under the ad label so it stays within two lines at 320 px */
+.dc-benefit:has(> strong),.dc-condition:has(> strong),.vg-reward:has(> strong){font-weight:400;}
+.dc-benefit > strong,.dc-condition > strong,.vg-reward > strong{font-weight:700;}
+.vg-info > .vg-reward:has(> strong){margin-right:-54px;}
 /* a voucher grid with exactly one visible card: the card spans the full row instead of leaving an empty half */
 .voucher-grid:not(:has(>:not(.cssq-hidden)~:not(.cssq-hidden)))>*{grid-column:1/-1;}

@@ -21,11 +21,15 @@ const pages = [];
 })('');
 const lang = (p) => (p.startsWith('de/') ? 'de' : p.startsWith('fr/') ? 'fr' : 'en');
 
-const EXAMPLE = {
-  en: 'Family Benefit example: CHF 35.70 instead of CHF 71.40 per month for an additional Swiss Connect Neighbors line.',
-  de: 'Beispiel Family Benefit: CHF 35.70 statt 71.40 pro Monat für eine zusätzliche Swiss Connect-Neighbors-Linie.',
-  fr: 'Exemple Family Benefit\u00a0: CHF 35.70 au lieu de CHF 71.40 par mois pour une ligne Swiss Connect Neighbors supplémentaire.',
+// 31 Dec 2026, 20:32: the 50 % shown as its yearly franc amount: CHF 35.70 a month on an additional
+// Swiss Connect Neighbors line, x 12 = CHF 428.40, stated as CHF 428. One short line, CHF 428 in bold.
+const YEARLY = {
+  en: '50% = <strong>CHF 428</strong> saved per year',
+  de: '50 % = <strong>CHF 428</strong> pro Jahr gespart',
+  fr: '50 % = <strong>CHF 428</strong> économisés par an',
 };
+// shortest line each slot carried before (ad-card benefit, comparison grey line, voucher reward line)
+const OLD_MIN_LEN = { en: 45, de: 46, fr: 50 };
 const HEADLINE_PAGES = {
   'index.html': ['Up to 50% off, save up to CHF 480/year', 3],
   'de/index.html': ['Bis zu 50% Rabatt, spare bis zu CHF 480/Jahr', 3],
@@ -38,18 +42,37 @@ const sunriseCards = (h) =>
   (h.match(/<div class="dc-card">[\s\S]*?<div class="dc-disclosure">[^<]*<\/div><\/div><\/div>/g) || [])
     .filter((c) => c.includes('data-voucher-id="sunrise-mobile-family-referral"'));
 
-test('franc example in the grey line of every Sunrise mobile ad card, EN/DE/FR', () => {
-  const perLang = { en: 0, de: 0, fr: 0 };
+test('yearly CHF 428 line on every Sunrise mobile ad card and voucher card, EN/DE/FR', () => {
+  const ad = { en: 0, de: 0, fr: 0 }, vg = { en: 0, de: 0, fr: 0 };
   for (const p of pages) {
-    for (const card of sunriseCards(read(p))) {
-      const cond = card.match(/<div class="dc-condition">([^<]*)<\/div>/);
-      assert.ok(cond, `${p}: grey line`);
-      assert.ok(cond[1].endsWith(`. ${EXAMPLE[lang(p)]}`), `${p}: ${cond[1]}`);
-      assert.equal(cond[1].split(EXAMPLE[lang(p)]).length, 2, `${p}: example once`);
-      perLang[lang(p)]++;
+    if (p in HEADLINE_PAGES) continue;
+    const h = read(p), l = lang(p);
+    for (const card of sunriseCards(h)) {
+      const lines = card.match(/<div class="dc-(?:benefit|condition)">([\s\S]*?)<\/div>/g).map((x) => x.replace(/^<div class="dc-\w+">|<\/div>$/g, ''));
+      assert.equal(lines.filter((x) => x === YEARLY[l]).length, 1, `${p}: ${lines.join(' | ')}`);
+      for (const x of lines) assert.doesNotMatch(x, /35\.70|71\.40|Family Benefit example|Beispiel Family Benefit|Exemple Family Benefit/, p);
+      ad[l]++;
+    }
+    for (const seg of h.split('<div class="vg-card">').slice(1).map((x) => x.split('<div class="vg-disclosure">')[0])) {
+      if (!seg.includes('data-voucher-id="sunrise-mobile-family-referral"')) continue;
+      assert.equal(seg.match(/<div class="vg-reward">([\s\S]*?)<\/div>/)[1], YEARLY[l], p);
+      vg[l]++;
     }
   }
-  assert.deepEqual(perLang, { en: 12, de: 12, fr: 12 });
+  assert.deepEqual(ad, { en: 12, de: 12, fr: 12 });
+  assert.deepEqual(vg, { en: 2, de: 1, fr: 2 });
+});
+
+test('no per-month example left as a card line outside the six headline pages', () => {
+  for (const p of pages) {
+    if (p in HEADLINE_PAGES) continue;
+    const h = read(p);
+    for (const s of ['35.70 instead of', '35.70 statt 71.40', '35.70 au lieu de CHF 71.40']) assert.ok(!h.includes(s), `${p}: ${s}`);
+  }
+});
+
+test('the yearly line is shorter than any line its slots carried before', () => {
+  for (const [l, line] of Object.entries(YEARLY)) assert.ok(line.replace(/<[^>]+>/g, '').length < OLD_MIN_LEN[l], l);
 });
 
 test('no CHF 480 Sunrise line outside the six pages with the CHF 4,000+ headline', () => {
@@ -92,4 +115,11 @@ test('comparison pages: both inline Sunrise links name the benefit', () => {
     assert.ok(!h.includes(old), `${p}: old text "${old}" left`);
   }
   assert.ok(!read('fr/comparatif-operateurs-mobiles-suisse/index.html').replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, '').includes('480'));
+});
+
+test('style.css: only CHF 428 is bold in the yearly line, and the voucher line may use the width under the ad label', () => {
+  const css = read('style.css');
+  assert.ok(css.includes('.dc-benefit:has(> strong),.dc-condition:has(> strong),.vg-reward:has(> strong){font-weight:400;}'));
+  assert.ok(css.includes('.dc-benefit > strong,.dc-condition > strong,.vg-reward > strong{font-weight:700;}'));
+  assert.ok(css.includes('.vg-info > .vg-reward:has(> strong){margin-right:-54px;}'));
 });

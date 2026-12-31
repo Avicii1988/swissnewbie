@@ -43,12 +43,8 @@ test('Sunrise internet keeps the referral-price wording; the 50% Family Benefit 
 });
 
 test('comparison cards keep their grey line and slot attributes', () => {
-  // 31 Dec 2026: the grey line now ends with the franc example of the Family Benefit (sunrise.ch, Swiss Connect Neighbors)
-  const COND = {
-    en: 'Order online - activation and SIM card free. Family Benefit example: CHF 35.70 instead of CHF 71.40 per month for an additional Swiss Connect Neighbors line.',
-    de: 'Online bestellen - Aktivierung und SIM gratis. Beispiel Family Benefit: CHF 35.70 statt 71.40 pro Monat für eine zusätzliche Swiss Connect-Neighbors-Linie.',
-    fr: 'Commandez en ligne - activation et SIM gratuites. Exemple Family Benefit\u00a0: CHF 35.70 au lieu de CHF 71.40 par mois pour une ligne Swiss Connect Neighbors supplémentaire.',
-  };
+  // 31 Dec 2026, 20:32: the grey line of the comparison cards is the yearly franc amount of the 50 % Family Benefit
+  const COND = { en: '50% = <strong>CHF 428</strong> saved per year', de: '50 % = <strong>CHF 428</strong> pro Jahr gespart', fr: '50 % = <strong>CHF 428</strong> économisés par an' };
   for (const p of PAGES.slice(0, 3)) {
     const h = read(`${p}/index.html`), l = langOf(p);
     assert.ok(h.includes(`<div class="dc-condition">${COND[l]}</div></div><div class="dc-btn-col"><a href="https://aklam.io/7SAazrKj" target="_blank" rel="noopener" class="dc-btn" data-voucher-id="sunrise-mobile-family-referral" data-voucher-slot="inline-top">${TEXT['sunrise-mobile-family-referral'][l]}</a>`), p);
