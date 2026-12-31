@@ -3,7 +3,8 @@
   "pageOverrides": {
     "2026-12-31": [
       "mobile-plan-comparison-switzerland", "de/mobilfunkanbieter-vergleich-schweiz", "fr/comparatif-operateurs-mobiles-suisse",
-      "de/zahnzusatzversicherung-schweiz"
+      "de/zahnzusatzversicherung-schweiz",
+      "fr/assurance-responsabilite-civile"
     ],
     "2026-12-11": [
       "private", "private/lex-koller-explained", "private/mortgage-for-foreigners-switzerland", "private/buy-property-zug", "private/buy-property-lake-zurich", "private/buy-property-geneva", "private/buy-property-ticino", "private/property-purchase-costs-switzerland", "private/property-budget-calculator",
