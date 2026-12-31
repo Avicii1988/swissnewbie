@@ -11,3 +11,5 @@
 /* CARIFY copy control: native button (visible label + full code), keyboard focus ring */
 button.vg-code{line-height:1.4;-webkit-appearance:none;appearance:none;}
 button.vg-code:focus-visible{outline:2px solid #6EE89A;outline-offset:2px;}
+/* ad card (.dc-card): condition line and "Ad" label at least 4.5:1 on the dark card; pages without /style.css (homepages) */
+.dc-card .dc-condition,.dc-card .dc-disclosure{color:rgba(255,255,255,0.62);}
