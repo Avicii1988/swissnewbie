@@ -41,10 +41,11 @@ test('EN comparison: order is intro, quick answer box, criteria, table', () => {
 test('EN comparison: provider content, links, ad card and review metadata unchanged', () => {
   // 15 = the original 10 plus 5 in the "Wingo vs Sunrise" section, which only repeats figures already on the page;
   // 17 = plus 2 in the yallo recommendation (documented benefit and CTA text from offers.json, 31 Dec 2026)
-  assert.strictEqual(count('CHF'), 17, 'no price mention added or removed');
+  // 19 = plus 2 in the Family Benefit franc example on the ad card (CHF 35.70 instead of CHF 71.40, sunrise.ch, 31 Dec 2026)
+  assert.strictEqual(count('CHF'), 19, 'no price mention added or removed');
   // the distinct amounts are pinned: a section may repeat a figure, but no new amount can appear;
   // CHF 100 is the yallo visitor benefit as documented in offers.json (up to CHF 100, depends on plan and online activation)
-  assert.deepStrictEqual([...new Set(html.match(/CHF [0-9][0-9'.,]*[0-9]/g))].sort(), ['CHF 100', 'CHF 101.80', 'CHF 131.80', 'CHF 29.90', 'CHF 31.80', 'CHF 37', 'CHF 59.90', 'CHF 71.80']);
+  assert.deepStrictEqual([...new Set(html.match(/CHF [0-9][0-9'.,]*[0-9]/g))].sort(), ['CHF 100', 'CHF 101.80', 'CHF 131.80', 'CHF 29.90', 'CHF 31.80', 'CHF 35.70', 'CHF 37', 'CHF 59.90', 'CHF 71.40', 'CHF 71.80']);
   for (const n of ['12.95', '42.95', '75.95', '19.95', '13.95', '17.95', '24.95', '27.95', '34.95', '45.95', 'CHF 69']) assert.strictEqual(count(n), 0, n);
   // 28 = the original 20 plus 8 cells of the "Wingo vs Sunrise" table, which only repeats figures already on the page
   assert.strictEqual(count('data-label='), 28);

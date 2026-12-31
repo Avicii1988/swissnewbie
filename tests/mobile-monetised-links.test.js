@@ -29,19 +29,21 @@ test('no outbound link to salt.ch, wingo.ch or swisscom.ch in any HTML page', ()
   for (const f of htmlFiles(ROOT)) assert.doesNotMatch(readFileSync(f, 'utf8'), /href="https?:\/\/(?:[\w-]+\.)?(?:salt|wingo|swisscom)\.ch/, path.relative(ROOT, f));
 });
 
+// 31 Dec 2026: the two inline Sunrise links name the benefit like the ad buttons (offers.json ctaText unchanged)
+const SUN_LINK = { en: 'Get the 50% Family Benefit →', de: '50 % Family Benefit sichern →', fr: 'Obtenir le Family Benefit de 50 % →' };
 test('comparison pages: Sunrise pick and yallo with their documented benefits and CTA texts', () => {
   const sun = offer('sunrise-mobile-family'), yal = offer('yallo-mobile');
   for (const [l, p] of Object.entries(CMP)) {
     const h = read(p);
     const ben = BEN[l] || sun.benefitText[l];
     const pick = h.match(/<li><strong>(?:Our pick|Unsere Wahl|Notre choix)[^<]*<\/strong>[\s\S]*?<\/li>/)[0];
-    assert.ok(pick.includes(`Sunrise - `) && pick.includes(`${ben}. ${link('https://aklam.io/7SAazrKj', sun.ctaText[l])} <small>${AD[l]}</small>`), `${p}: Sunrise pick`);
+    assert.ok(pick.includes(`Sunrise - `) && pick.includes(`${ben}. ${link('https://aklam.io/7SAazrKj', SUN_LINK[l])} <small>${AD[l]}</small>`), `${p}: Sunrise pick`);
     const next = h.slice(h.indexOf(pick) + pick.length);
     assert.ok(next.startsWith(`<li><strong>`) && next.slice(0, next.indexOf('</li>')).includes(`yallo - ${yal.benefitText[l]}. ${link('https://aklam.io/5xD8wiqf', yal.ctaText[l])} <small>${AD[l]}</small>`), `${p}: yallo second`);
     assert.doesNotMatch(h, /<strong>[^<]*(?:Kleinstes Budget|Smallest budget|cheapest|le moins cher|günstigst)[^<]*<\/strong>/i, `${p}: no cheapest claim in the recommendations`);
     assert.doesNotMatch(h, /<li><strong>[^<]*<\/strong>\s*Wingo\b/, `${p}: no recommendation line for Wingo`);
     const wvs = h.match(/<h2 id="wingo-(?:vs|oder|ou)-sunrise">[\s\S]*?<\/div><div class="guide-section">/)[0];
-    assert.ok(wvs.includes(`${ben}. ${link('https://aklam.io/7SAazrKj', sun.ctaText[l])}`), `${p}: Sunrise benefit and CTA beside the comparison`);
+    assert.ok(wvs.includes(`${ben}. ${link('https://aklam.io/7SAazrKj', SUN_LINK[l])}`), `${p}: Sunrise benefit and CTA beside the comparison`);
     assert.doesNotMatch(wvs, /wingo\.ch"|href="[^"]*wingo/i, `${p}: no Wingo link`);
     assert.doesNotMatch(h, /referrerReward|SwissNewbie (?:earns|receives|erhält|reçoit)/i, `${p}: no own reward shown`);
   }
