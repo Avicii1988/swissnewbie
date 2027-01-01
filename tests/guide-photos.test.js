@@ -565,6 +565,34 @@ const FAMILIES = {
       "de/krankenkassen-praemien-2027",
       "fr/primes-maladie-2027"
     ]
+  },
+  "sickNote": {
+    "asset": "guide-stetoskop.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+    "author": "Jacek Halicki",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "permits/sick-note",
+      "de/permits/sick-note",
+      "fr/permits/sick-note"
+    ]
+  },
+  "insuranceSwitch": {
+    "asset": "guide-briefkasten.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Briefkasten._Werdenberg,_Schweiz._2021-01-24_13-46-57.jpg",
+    "author": "Shesmax",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-switch",
+      "de/health-insurance-switch",
+      "fr/health-insurance-switch"
+    ]
   }
 };
 
@@ -628,8 +656,11 @@ const BATCH7 = ['lawyer', 'permitsHub', 'buyProperty'];
 const BATCH8 = ['dental', 'bPermit'];
 // Batch 9: the provider-switch guide (figure before the quick answer) and the 2027 premium hub (placed like batch 5).
 const BATCH9 = ['internetSwitch', 'premiumsHub'];
-test('guide photos, batches 1 to 9: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9]) {
+// Batch 10: the sick-note guide (figure before the quick answer) and the health insurance switch guide, where the
+// author box follows the hero without a column: the figure gets a column of the author box's width, before the calculator.
+const BATCH10 = ['sickNote', 'insuranceSwitch'];
+test('guide photos, batches 1 to 10: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9, ...BATCH10]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
