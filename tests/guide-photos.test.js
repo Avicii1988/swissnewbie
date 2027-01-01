@@ -466,6 +466,49 @@ const FAMILIES = {
       "de/permits/arrival-card",
       "fr/permits/arrival-card"
     ]
+  },
+  "lawyer": {
+    "asset": "guide-verwaltungsgericht-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Verwaltungsgericht_Z%C3%BCrich.jpg",
+    "author": "Verwaltungsgericht des Kantons Zürich",
+    "wrap": true,
+    "licence": [
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ],
+    "pages": [
+      "legal-questions-switzerland-lawyer",
+      "de/rechtsfragen-schweiz-anwalt",
+      "fr/questions-juridiques-suisse-avocat"
+    ]
+  },
+  "permitsHub": {
+    "asset": "guide-stadthaus-adliswil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adliswil_neues_Stadthaus_20211015.jpg",
+    "author": "Daniel Kraft",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "permits",
+      "de/permits",
+      "fr/permits"
+    ]
+  },
+  "buyProperty": {
+    "asset": "guide-musegghof-luzern.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Musegghof_in_Luzern_(2019).jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "buy-property-switzerland-foreigner",
+      "de/immobilie-kaufen-schweiz-auslaender",
+      "fr/acheter-immobilier-suisse-etranger"
+    ]
   }
 };
 
@@ -522,8 +565,11 @@ const BATCH5 = ['premiumsBern', 'premiumsGeneva', 'premiumsVaud', 'premiumsBasel
 // The Zurich premium page is placed like batch 5; the broker guides, like batch 1, have no notice box and the figure
 // sits in a column of the author box's width, the first thing after the author box.
 const BATCH6 = ['zurichPremiums', 'arrivalCard', 'brokers'];
-test('guide photos, batches 1 to 6: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6]) {
+// Batch 7: legal questions, permits hub and buying property (the dental photo did not download); the figure
+// follows the author box in its column, right before the first notice box.
+const BATCH7 = ['lawyer', 'permitsHub', 'buyProperty'];
+test('guide photos, batches 1 to 7: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
