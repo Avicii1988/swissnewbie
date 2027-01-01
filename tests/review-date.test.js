@@ -8,7 +8,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT } = require('../scripts/apply-review-date.js');
+const { DATE_MODIFIED_KEPT, LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT } = require('../scripts/apply-review-date.js');
 const pages = htmlFiles(ROOT);
 const rel = (f) => path.relative(ROOT, f);
 
@@ -52,7 +52,9 @@ test('JSON-LD dateModified equals the page\'s review date on every page that has
     if (!blocks.length) continue;
     const vals = blocks.flatMap((b) => [...b.matchAll(/"dateModified":\s*"([^"]*)"/g)].map((x) => x[1]));
     if (!vals.length) wrong.push(`${rel(f)}: missing dateModified`);
-    for (const v of vals) if (v !== dateFor(f)) wrong.push(`${rel(f)}: ${v}`);
+    // voucher pages: dateModified stays at the last deliberate voucher check, not the review date
+    const want = DATE_MODIFIED_KEPT.includes(rel(f).replace(/\/index\.html$/, '')) ? '2026-11-26' : dateFor(f);
+    for (const v of vals) if (v !== want) wrong.push(`${rel(f)}: ${v}`);
     for (const b of blocks) JSON.parse(b);
   }
   assert.deepStrictEqual(wrong, []);

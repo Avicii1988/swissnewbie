@@ -83,7 +83,13 @@ function applyLabels(s, file) {
   });
 }
 
+// Voucher codes are re-checked only when they are deliberately re-checked, so the
+// JSON-LD dateModified of the voucher pages never follows the review date (it is
+// left as it is in the HTML). Their visible labels still follow the review date.
+const DATE_MODIFIED_KEPT = ['vouchers', 'de/vouchers', 'fr/vouchers'];
+
 function applyJsonLd(s, file) {
+  if (DATE_MODIFIED_KEPT.includes(pageOf(file))) return s;
   const date = dateFor(file);
   return s.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, open, body, close) => {
     let b = body.replace(/("dateModified":\s*")[^"]*(")/g, `$1${date}$2`);
@@ -167,4 +173,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };
+module.exports = { DATE_MODIFIED_KEPT, LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };
