@@ -30,9 +30,9 @@ test('guide families: the eight guide-design blocks of living-in-zug byte for by
 });
 
 test('guide families: exactly one author box, directly under the hero; newcomer boxes carry only the page date', () => {
-  const upd = { 'newcomer-or-resident-guide': ['Updated November 2026', '✓ Updated: <strong>November 2026</strong>'],
-    'de/neuankoemmling-oder-einwohner': ['Aktualisiert November 2026', '✓ Aktualisiert: <strong>November 2026</strong>'],
-    'fr/nouveau-venu-ou-resident': ['Mis à jour novembre 2026', '✓ Mis à jour : <strong>novembre 2026</strong>'] };
+  const upd = { 'newcomer-or-resident-guide': ['Updated January 2027', '✓ Updated: <strong>January 2027</strong>'],
+    'de/neuankoemmling-oder-einwohner': ['Aktualisiert Januar 2027', '✓ Aktualisiert: <strong>Januar 2027</strong>'],
+    'fr/nouveau-venu-ou-resident': ['Mis à jour janvier 2027', '✓ Mis à jour : <strong>janvier 2027</strong>'] };
   for (const p of PAGES) {
     const html = read(p);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, p);

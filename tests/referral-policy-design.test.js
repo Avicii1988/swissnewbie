@@ -55,9 +55,9 @@ test('referral policy: one hero and two block scenes, decorative, no money motif
 });
 
 test('comparison pages: exactly one author box directly under the hero, guide markup, provider source line', () => {
-  const pages = { 'mobile-plan-comparison-switzerland': ['living-in-zug', '✓ Last reviewed: <strong>December 2026</strong> · Based on provider price lists and terms'],
-    'de/mobilfunkanbieter-vergleich-schweiz': ['de/leben-in-zug', '✓ Zuletzt geprüft: <strong>Dezember 2026</strong> · Basierend auf den Preislisten und Bedingungen der Anbieter'],
-    'fr/comparatif-operateurs-mobiles-suisse': ['fr/vivre-a-zoug', "✓ Dernière vérification : <strong>décembre 2026</strong> · D'après les listes de prix et conditions des fournisseurs"] };
+  const pages = { 'mobile-plan-comparison-switzerland': ['living-in-zug', '✓ Last reviewed: <strong>January 2027</strong> · Based on provider price lists and terms'],
+    'de/mobilfunkanbieter-vergleich-schweiz': ['de/leben-in-zug', '✓ Zuletzt geprüft: <strong>Januar 2027</strong> · Basierend auf den Preislisten und Bedingungen der Anbieter'],
+    'fr/comparatif-operateurs-mobiles-suisse': ['fr/vivre-a-zoug', "✓ Dernière vérification : <strong>janvier 2027</strong> · D'après les listes de prix et conditions des fournisseurs"] };
   for (const [d, [guide, line]] of Object.entries(pages)) {
     const html = read(`${d}/index.html`); const g = read(`${guide}/index.html`);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, d);

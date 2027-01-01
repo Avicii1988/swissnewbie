@@ -53,8 +53,8 @@ test('DE insurance hub: exactly one link to the dental page, anchor text Zahnzus
 test('review dates: the four pages with new content on 2026-12-31, the insurance hub unchanged', () => {
   const sm = read('sitemap.xml');
   for (const p of ['mobile-plan-comparison-switzerland', 'de/mobilfunkanbieter-vergleich-schweiz', 'fr/comparatif-operateurs-mobiles-suisse', 'de/zahnzusatzversicherung-schweiz']) {
-    assert.match(read(`${p}/index.html`), /"dateModified": "2026-12-31"/, p);
-    assert.ok(sm.includes(`<loc>https://www.swissnewbie.ch/${p}/</loc>\n    <lastmod>2026-12-31</lastmod>`), p);
+    assert.match(read(`${p}/index.html`), /"dateModified": "2027-01-01"/, p);
+    assert.ok(sm.includes(`<loc>https://www.swissnewbie.ch/${p}/</loc>\n    <lastmod>2027-01-01</lastmod>`), p);
   }
   assert.doesNotMatch(read('de/insurance/index.html'), /2026-12-31/);
 });

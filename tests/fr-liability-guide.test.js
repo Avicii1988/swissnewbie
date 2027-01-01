@@ -31,7 +31,7 @@ test('RC guide: French, self-canonical, no hreflang, Article JSON-LD dated Decem
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const art = ld['@graph'].find((n) => n['@type'] === 'Article');
   assert.equal(art.datePublished, '2026-12-31');
-  assert.equal(art.dateModified, '2026-12-31');
+  assert.equal(art.dateModified, '2027-01-01');
   assert.equal(art.inLanguage, 'fr');
 });
 
@@ -46,7 +46,7 @@ test('RC guide: author box under the hero with the sources actually used', () =>
   assert.ok(hero > 0 && box > hero && box < html.indexOf('<div class="toc-box">'));
   const b = html.slice(box, html.indexOf('<div class="alert blue">'));
   assert.ok(b.includes('Lena Keller') && b.includes('Spécialiste en relocation suisse · SwissNewbie'));
-  assert.ok(b.includes('Dernière vérification\u00a0: <strong>décembre 2026</strong>'));
+  assert.ok(b.includes('Dernière vérification\u00a0: <strong>janvier 2027</strong>'));
   assert.ok(b.includes('D\u2019après ch.ch, moneyland.ch et les offres et conditions des assureurs'));
   assert.doesNotMatch(b, /sources officielles suisses/);
 });
@@ -67,7 +67,7 @@ test('RC guide: every external link is one of the six source pages; no affiliate
 
 test('RC guide: only figures from the supplied passages, each sourced figure next to its source link', () => {
   const nums = [...new Set(text.match(/\d[\d\u00a0]*\d|\d/g).map((n) => n.replace(/\u00a0/g, '')))].sort();
-  assert.deepEqual(nums, ['0', '10', '1000', '20', '200', '2000', '20000', '2026', '25', '26', '3', '300', '400', '5', '50', '500', '5000']);
+  assert.deepEqual(nums, ['0', '10', '1000', '20', '200', '2000', '20000', '2027', '25', '26', '3', '300', '400', '5', '50', '500', '5000']);
   for (const [frag, src] of [
     ['entre 3 et 20 millions de francs', 'www.ch.ch'], ['entre 3 et 10 millions de francs', 'www.moneyland.ch'],
     ['environ 50 francs par an', 'www.moneyland.ch'], ['entre 0 et 500 francs', 'www.moneyland.ch'],
@@ -107,5 +107,5 @@ test('wiring: one contextual link from the French insurance hub, one sitemap ent
   const entries = sm.match(/<url>\s*<loc>https:\/\/www\.swissnewbie\.ch\/fr\/assurance-responsabilite-civile\/<\/loc>[\s\S]*?<\/url>/g);
   assert.equal(entries.length, 1);
   assert.doesNotMatch(entries[0], /xhtml:link/);
-  assert.match(entries[0], /<lastmod>2026-12-31<\/lastmod>/);
+  assert.match(entries[0], /<lastmod>2027-01-01<\/lastmod>/);
 });

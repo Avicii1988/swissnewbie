@@ -20,7 +20,7 @@ const PAGES = {
 };
 // Dossier figures (plus dates/labels: years, 31 December, 20 August, "first 30 / 90 days")
 const ALLOWED = new Set(['28', '30.6', '37.3', '31', '25', '2528100', '9127100', '5311', '17039', '1901', '7505',
-  '2025', '2026', '30', '90', '20']);
+  '2025', '2026', '2027', '30', '90', '20']);
 const DOSSIER_URLS = [
   'https://www.bfs.admin.ch/bfs/de/home/aktuell/medienmitteilungen.assetdetail.36680491.html',
   'https://statistik.zg.ch/produkte/00127/',
@@ -57,7 +57,7 @@ for (const [lang, p] of Object.entries(PAGES)) {
     assert.equal(faq.mainEntity.length, 5);
     assert.equal((main.match(/class="faq-item"/g) || []).length, 5, 'visible FAQ matches the schema');
     for (const q of faq.mainEntity) assert.ok(main.includes(q.name.replace(/'/g, "'")) || text.includes(q.name), q.name);
-    assert.match(main, lang === 'de' ? /Aktualisiert: <strong>Dezember 2026/ : lang === 'fr' ? /Mis à jour : <strong>décembre 2026/ : /Last updated: <strong>December 2026/);
+    assert.match(main, lang === 'de' ? /Aktualisiert: <strong>Januar 2027/ : lang === 'fr' ? /Mis à jour : <strong>janvier 2027/ : /Last updated: <strong>January 2027/);
     assert.match(main, /color:var\(--ink\);">SwissNewbie<\/div>/, 'neutral SwissNewbie byline');
     assert.doesNotMatch(html, /Lena|Keller|Specialist|Spezialist|Spécialiste|reviewed|überprüft|vérification|>LK</, 'no named reviewer or review claim');
   });

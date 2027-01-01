@@ -34,7 +34,7 @@ test('everyday C: one Lena Keller author box per page, the first element under t
     const after = html.slice(html.indexOf('class="guide-hero-desc'));
     const m = after.match(UNDER);
     assert.ok(m && after.indexOf(m[0]) === after.indexOf('\n</div>\n<div style="max-width:860px'), `${p}: box directly under the hero`);
-    const month = html.match(/(?:Updated|Aktualisiert|Mis à jour) ((?:November|novembre|December|Dezember|décembre) 2026)<\/span>/)[1];
+    const month = html.match(/(?:Updated|Aktualisiert|Mis à jour) ((?:January|Januar|janvier) 2027)<\/span>/)[1];
     assert.ok(m[0].includes(`<strong>${month}</strong>`), `${p}: reviewed month matches the page's own date`);
   }
 });

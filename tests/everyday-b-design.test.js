@@ -25,14 +25,14 @@ test('everyday B: the six blocks of the everyday A pages byte for byte before </
   }
 });
 
-test('everyday B: one Lena Keller author box per page, the first element under the hero, with the page\'s November 2026 date', () => {
+test('everyday B: one Lena Keller author box per page, the first element under the hero, with the page\'s January 2027 date', () => {
   for (const p of PAGES) {
     const html = read(p);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, `${p}: one author box`);
     const hero = html.indexOf('class="guide-hero-desc');
     assert.match(html.slice(hero), /^[^]*?\n<\/div>\n<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div class="author-box gh2-author"[^>]*>\n  <img class="author-avatar" src="\/assets\/lena-keller-avatar\.webp"/, `${p}: box directly under the hero`);
     assert.match(html, /color:var\(--ink\);">Lena Keller<\/div>/, `${p}: name`);
-    assert.match(html, /<strong>(November|novembre) 2026<\/strong>/, `${p}: existing review month`);
-    assert.match(html, /(Updated|Aktualisiert|Mis à jour) (November|novembre) 2026<\/span>/, `${p}: badge date matches`);
+    assert.match(html, /<strong>(January|Januar|janvier) 2027<\/strong>/, `${p}: existing review month`);
+    assert.match(html, /(Updated|Aktualisiert|Mis à jour) (January|Januar|janvier) 2027<\/span>/, `${p}: badge date matches`);
   }
 });

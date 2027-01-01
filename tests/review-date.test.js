@@ -20,8 +20,7 @@ test('the central constant is a valid date and has been applied (script is idemp
 
 test('page overrides: valid dates, existing pages, each with a visible review label', () => {
   const { visibleLabels } = require('../scripts/apply-review-date.js');
-  const listed = Object.keys(PAGE_OVERRIDES);
-  assert.ok(listed.length > 0);
+  const listed = Object.keys(PAGE_OVERRIDES); // empty after the January 2027 review of every page
   for (const p of listed) {
     assert.match(PAGE_OVERRIDES[p], /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(visibleLabels(fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8')).length > 0, `${p}: no review label`);

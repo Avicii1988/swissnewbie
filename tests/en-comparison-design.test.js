@@ -54,8 +54,8 @@ test('EN comparison: provider content, links, ad card and review metadata unchan
   // 0 (was 6 and 3): no links to providers SwissNewbie earns nothing on (Jan, 31 Dec 2026)
   assert.strictEqual(count('href="https://www.salt.ch/'), 0);
   assert.strictEqual(count('href="https://www.wingo.ch/'), 0);
-  assert.strictEqual(count('"dateModified": "2026-12-31"'), 1);
-  assert.match(html, /class="last-reviewed-bar">Last reviewed: December 2026\./);
+  assert.strictEqual(count('"dateModified": "2027-01-01"'), 1);
+  assert.match(html, /class="last-reviewed-bar">Last reviewed: January 2027\./);
 });
 
 test('EN comparison: narrow-screen card labels are visual only', () => {

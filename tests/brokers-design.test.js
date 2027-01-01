@@ -38,7 +38,7 @@ test('brokers: one Lena Keller author box straight after the hero, with the page
     const html = read(p); const l = lang(p);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, `${p}: one author box`);
     const role = read(SIB[l]).match(/<div class="author-role">([^<]+)<\/div>/)[1];
-    const own = html.match(new RegExp(`class="last-reviewed-bar">${LABEL[l]} ([^.]+)\\.`)) || html.match(/Aktualisiert (November 2026)<\/span>/);
+    const own = html.match(new RegExp(`class="last-reviewed-bar">${LABEL[l]} ([^.]+)\\.`)) || html.match(/Aktualisiert (Januar 2027)<\/span>/);
     assert.ok(own, `${p}: page has its own review or update month`);
     const box = '<div class="author-box gh2-author">\n  <img class="author-avatar" src="/assets/lena-keller-avatar.webp" width="48" height="48" alt="">\n  <div class="author-meta">\n'
       + `    <div class="author-name">Lena Keller</div>\n    <div class="author-role">${role}</div>\n    <div class="author-reviewed">✓ ${LABEL[l]} <strong>${own[1]}</strong></div>\n  </div>\n</div>\n`;

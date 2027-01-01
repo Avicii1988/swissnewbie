@@ -96,5 +96,5 @@ test('FR comparison: framed quick answer, then the approved criteria lines, then
 test('FR comparison: ad card, disclosure and review label unchanged', () => {
   assert.strictEqual(count(cmp, 'data-voucher-id="sunrise-mobile-family-referral"'), 1);
   assert.strictEqual(count(cmp, '<div class="dc-disclosure">'), 1);
-  assert.match(cmp, /class="last-reviewed-bar">Dernière vérification : décembre 2026\./);
+  assert.match(cmp, /class="last-reviewed-bar">Dernière vérification : janvier 2027\./);
 });

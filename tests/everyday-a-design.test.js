@@ -39,14 +39,14 @@ test('everyday A: dating and dental keep one Lena Keller author box, directly un
     assert.ok(underHero(html), `${p}: author box is the first element under the hero`);
     assert.match(html, /<img class="author-avatar" src="\/assets\/lena-keller-avatar\.webp"/, `${p}: portrait`);
     assert.match(html, /color:var\(--ink\);">Lena Keller<\/div>/, `${p}: name`);
-    // the German dental page was re-reviewed on 2026-12-31 (scripts/review-date.json, SEO bundle 30 Dec); the others keep November
-    const month = p === 'de/zahnzusatzversicherung-schweiz/index.html' ? /<strong>Dezember 2026<\/strong>/ : /<strong>(November|novembre) 2026<\/strong>/;
+    // January 2027 review: every page carries the central review date
+    const month = /<strong>(January|Januar|janvier) 2027<\/strong>/;
     assert.match(html, month, `${p}: existing review month`);
   }
 });
 
 test('everyday A: making-friends pages keep the neutral SwissNewbie byline under the hero, no named reviewer', () => {
-  const UPDATED = { en: 'Last updated: <strong>December 2026</strong>', de: 'Aktualisiert: <strong>Dezember 2026</strong>', fr: 'Mis à jour : <strong>décembre 2026</strong>' };
+  const UPDATED = { en: 'Last updated: <strong>January 2027</strong>', de: 'Aktualisiert: <strong>Januar 2027</strong>', fr: 'Mis à jour : <strong>janvier 2027</strong>' };
   for (const [i, lang] of ['en', 'de', 'fr'].entries()) {
     const html = read(FRIENDS[i]);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, `${FRIENDS[i]}: one byline box`);

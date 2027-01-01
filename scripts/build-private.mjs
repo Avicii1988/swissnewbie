@@ -17,7 +17,8 @@ const { CANTONS, DEFAULTS } = require('../private/calc.js');
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://www.swissnewbie.ch';
 export const PUBLISHED = '2026-12-11';
-const REVIEWED = 'December 2026';
+export const MODIFIED = '2027-01-01';
+const REVIEWED = 'January 2027';
 const TITLE_SUFFIX = ' | SwissNewbie Private';
 
 export const CONSENT_HTML = 'I agree that SwissNewbie stores my details and, if a suitable vetted partner is available for my enquiry, may share them with that partner so they can respond. Free and non-binding. I can withdraw at any time via <a href="mailto:info@swissnewbie.ch">info@swissnewbie.ch</a>. See the <a href="/?section=privacy">Privacy Policy</a>.';
@@ -162,10 +163,10 @@ function jsonLd(pg) {
   const graph = [
     { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'SwissNewbie', url: BASE, logo: `${BASE}/og-image-v2.jpg` },
     { '@type': pg.hub ? 'CollectionPage' : 'WebPage', '@id': url, url, name: pg.title + TITLE_SUFFIX, inLanguage: 'en',
-      ...(pg.hub ? { dateModified: PUBLISHED } : {}), publisher: { '@id': `${BASE}/#organization` } },
+      ...(pg.hub ? { dateModified: MODIFIED } : {}), publisher: { '@id': `${BASE}/#organization` } },
   ];
   if (!pg.hub) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: pg.h1, description: pg.description, inLanguage: 'en',
-    datePublished: PUBLISHED, dateModified: PUBLISHED, author: { '@id': `${BASE}/#organization` }, publisher: { '@id': `${BASE}/#organization` },
+    datePublished: PUBLISHED, dateModified: MODIFIED, author: { '@id': `${BASE}/#organization` }, publisher: { '@id': `${BASE}/#organization` },
     mainEntityOfPage: { '@id': url }, isPartOf: { '@id': `${BASE}/private/` } });
   const crumbs = [['SwissNewbie Private', `${BASE}/private/`]];
   if (!pg.hub) crumbs.push([pg.crumb, url]);

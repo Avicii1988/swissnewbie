@@ -41,7 +41,7 @@ test('premiums B: the same author box as the same-language Zurich page, directly
       const html = read(p);
       assert.equal((html.match(/class="author-box/g) || []).length, 1, `${p}: one author box`);
       assert.equal(authorBox(html), ref, `${p}: identical to the sibling box, incl. the reviewed month`);
-      assert.match(html, /"dateModified":\s*"2026-11-26"/, `${p}: dateModified unchanged`);
+      assert.match(html, /"dateModified":\s*"2027-01-01"/, `${p}: dateModified matches the January 2027 review`);
       const between = html.slice(html.indexOf('class="guide-hero-desc'), html.indexOf(ref));
       assert.ok(between.length > 0 && !/class="(toc-box|guide-section|table-scroll)/.test(between), `${p}: box under the hero, before the contents`);
     }

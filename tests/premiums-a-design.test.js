@@ -53,7 +53,7 @@ test('premiums A: one Lena Keller author box per page, directly under the hero, 
       assert.ok(box.includes('<div class="author-name">Lena Keller</div>'), `${p}: name`);
       assert.ok(box.includes(`<div class="author-role">${role}</div>`), `${p}: role`);
       assert.ok(box.includes(`<div class="author-reviewed">${reviewed}</div>`), `${p}: reviewed line`);
-      assert.match(html, /"dateModified":\s*"2026-11-26"/, `${p}: dateModified unchanged, matches the November 2026 reviewed line`);
+      assert.match(html, /"dateModified":\s*"2027-01-01"/, `${p}: dateModified matches the January 2027 reviewed line`);
       const hero = html.indexOf('class="guide-hero-desc');
       const between = html.slice(hero, html.indexOf(box));
       assert.ok(hero > 0 && !/class="(toc-box|guide-section|table-scroll)/.test(between), `${p}: box sits under the hero, before the contents`);

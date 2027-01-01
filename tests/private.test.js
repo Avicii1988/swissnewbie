@@ -49,7 +49,7 @@ for (const p of PRIVATE_PAGES) {
       if (dir) assert.ok(fs.existsSync(path.join(ROOT, dir, dir.endsWith('/') ? 'index.html' : '')), href);
     }
     for (const [, href] of h.matchAll(/href="(https?:[^"]+)"/g)) assert.doesNotMatch(href, /swissnewbie\.ch\/(?!private\/)./, href);
-    assert.match(h, /Last reviewed: December 2026/);
+    assert.match(h, /Last reviewed: January 2027/);
     for (const [, b] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(b);
   });
 }
@@ -60,7 +60,7 @@ for (const p of GUIDES) {
     assert.match(h, /<div class="pv-quick"><p class="pv-kicker">Quick answer<\/p>/);
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const art = ld['@graph'].find((n) => n['@type'] === 'Article');
-    assert.ok(art && art.headline && art.datePublished === '2026-12-11' && art.dateModified === '2026-12-11');
+    assert.ok(art && art.headline && art.datePublished === '2026-12-11' && art.dateModified === '2027-01-01');
     assert.equal(art.mainEntityOfPage['@id'], `https://www.swissnewbie.ch${p}`);
     assert.equal(WITH_CALC.includes(p), h.includes('class="pv-calc"'), 'calculator on pages 1-6 and 8');
     if (WITH_CALC.includes(p)) assert.ok(h.indexOf('class="pv-calc"') < h.indexOf('class="pv-section"'), 'calculator near the top');
@@ -129,7 +129,7 @@ test('integration: sitemap, llms.txt, review dates, inbound links', () => {
   for (const p of PRIVATE_PAGES) {
     assert.ok(sm.includes(`<loc>https://www.swissnewbie.ch${p}</loc>`), p);
     assert.ok(llms.includes(`(https://www.swissnewbie.ch${p})`), p);
-    assert.ok(rd.pageOverrides['2026-12-11'].includes(p.slice(1, -1)), p);
+    assert.ok(rd.reviewDate === '2027-01-01' && !Object.values(rd.pageOverrides).some((l) => l.includes(p.slice(1, -1))), p);
   }
   const inbound = {
     'buy-property-switzerland-foreigner': '/private/', finance: '/private/mortgage-for-foreigners-switzerland/',

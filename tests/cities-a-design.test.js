@@ -42,7 +42,7 @@ test('cities A: one Lena Keller author box per page, the first element under the
     const first = after.indexOf('\n</div>\n<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div class="author-box gh2-author"');
     assert.ok(first >= 0 && first === after.indexOf('\n</div>\n'), `${p}: box directly under the hero`);
     assert.match(html, /<img class="author-avatar" src="\/assets\/lena-keller-avatar\.webp"/, `${p}: portrait`);
-    assert.match(html, /<strong>(December|Dezember|décembre) 2026<\/strong>/, `${p}: existing review month`);
+    assert.match(html, /<strong>(January|Januar|janvier) 2027<\/strong>/, `${p}: existing review month`);
     assert.equal((html.match(/<form class="lead-form"/g) || []).length, 3, `${p}: the three request forms`);
   }
 });

@@ -20,5 +20,5 @@ test('DE comparison: no smallest-budget claim, yallo recommended instead of Wing
   assert.ok(html.includes('<li><strong>Preisbewusst starten:</strong> yallo - Bis zu CHF 100 — Betrag abhängig vom Tarif und erfolgreicher Online-Aktivierung. <a href="https://aklam.io/5xD8wiqf" target="_blank" rel="sponsored noopener">Bis zu CHF 100 mit yallo →</a> <small>Anzeige</small></li>'));
   assert.ok(html.includes('<td data-label="Günstigstes Abo">CHF 13.95/Mt. (Swiss Mini)</td>'), 'Wingo Swiss Mini CHF 13.95 stays the lowest table price');
   for (const old of ['12.95', '22.95', 'Salt Start Max', 'für immer gültig']) assert.ok(!html.includes(old), old);
-  assert.ok(html.includes('Zuletzt geprüft: Dezember 2026. Quellen: sunrise.ch, swisscom.ch, salt.ch, wingo.ch.'));
+  assert.ok(html.includes('Zuletzt geprüft: Januar 2027. Quellen: sunrise.ch, swisscom.ch, salt.ch, wingo.ch.'));
 });

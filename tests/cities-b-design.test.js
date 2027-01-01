@@ -34,7 +34,7 @@ test('cities B: author box directly under the hero, city photo, request forms an
     const html = read(`${d}/index.html`);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, d);
     assert.match(html, /<div class="il il-hero" aria-hidden="true"><svg [\s\S]*?<\/svg><\/div>\n<\/div>\n<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div class="author-box gh2-author"/, `${d}: hero scene last in the hero, author box right after`);
-    assert.match(html, /<strong>(December|Dezember|décembre) 2026<\/strong>/, `${d}: review month`);
+    assert.match(html, /<strong>(January|Januar|janvier) 2027<\/strong>/, `${d}: review month`);
     assert.equal(html.split(`<figure class="gh2-figure"><img src="/assets/${c.photo}"`).length - 1, 1, `${d}: ${city} photo in place`);
     assert.equal((html.match(/<form class="lead-form"/g) || []).length, 3, d);
     assert.equal((html.match(/class="lf-tab"/g) || []).length, 3, d);

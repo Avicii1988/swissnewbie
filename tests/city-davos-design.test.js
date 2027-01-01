@@ -27,7 +27,7 @@ test('Davos: author box under the hero, city photo, forms and tabs kept', () => 
     const html = read(p);
     assert.equal((html.match(/class="author-box/g) || []).length, 1, p);
     assert.match(html, /<div class="il il-hero" aria-hidden="true"><svg [\s\S]*?<\/svg><\/div>\n<\/div>\n<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div class="author-box gh2-author"/, `${p}: hero scene last in the hero, author box right after`);
-    assert.match(html, /<strong>(December|Dezember|décembre) 2026<\/strong>/, p);
+    assert.match(html, /<strong>(January|Januar|janvier) 2027<\/strong>/, p);
     assert.equal(html.split('<figure class="gh2-figure"><img src="/assets/stadt-davos.jpg"').length - 1, 1, `${p}: photo in place`);
     assert.equal((html.match(/<form class="lead-form"/g) || []).length, 3, p);
     assert.equal((html.match(/class="lf-tab"/g) || []).length, 3, p);
