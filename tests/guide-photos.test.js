@@ -757,9 +757,29 @@ const SECOND = {
       "anmeldung-in-lausanne",
       "inscription-a-lausanne"
     ]
+  },
+  // batch 16: end of "The situation", before "Registration in Basel"; the Marktplatz photo (option A) downloaded,
+  // so the Wettstein bridge alternative was not used. No minster: it is already in the photo under the author box
+  "baselSecond": {
+    "asset": "guide-basel-marktplatz.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Basel_Marktplatz_Rotes_Rathaus_by_Niederkasseler_-_panoramio.jpg",
+    "author": "Niederkasseler",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "living-in-basel",
+      "de/leben-in-basel",
+      "fr/vivre-a-bale"
+    ],
+    "next": [
+      "registration-in-basel",
+      "anmeldung-in-basel",
+      "inscription-a-b-le"
+    ]
   }
 };
-// batch 15: the Basel Marktplatz photo (baselSecond) did not download (ten times 429) and is not placed
 // batch 14: the Basel photo (Münsterplatz) was held back: the minster is already in the photo under the author box
 const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
 
@@ -873,7 +893,7 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
   }
 });
 
-test('guide photos, batches 11 to 15: one credited second photo inside the article body, before the named section', () => {
+test('guide photos, batches 11 to 16: one credited second photo inside the article body, before the named section', () => {
   for (const [family, f] of Object.entries(SECOND)) {
     f.pages.forEach((p, i) => {
       const h = read(`${p}/index.html`);
