@@ -509,6 +509,34 @@ const FAMILIES = {
       "de/immobilie-kaufen-schweiz-auslaender",
       "fr/acheter-immobilier-suisse-etranger"
     ]
+  },
+  "dental": {
+    "asset": "guide-dental-treatment-room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Behandlungsraum_der_Zahnmedizinischen_Klinik_in_Mannheim_(ZKW).jpg",
+    "author": "Dr. Dr. Valentin",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "dental-insurance-switzerland",
+      "de/zahnzusatzversicherung-schweiz",
+      "fr/assurance-dentaire-suisse"
+    ]
+  },
+  "bPermit": {
+    "asset": "guide-identitaetskarte-schweiz.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NIDK-front.jpg",
+    "author": "Fedpol (Federal Office of Police)",
+    "licence": [
+      "CC BY 3.0 ch",
+      "https://creativecommons.org/licenses/by/3.0/ch/deed.en"
+    ],
+    "pages": [
+      "permits/b-permit",
+      "de/permits/b-permit",
+      "fr/permits/b-permit"
+    ]
   }
 };
 
@@ -568,8 +596,10 @@ const BATCH6 = ['zurichPremiums', 'arrivalCard', 'brokers'];
 // Batch 7: legal questions, permits hub and buying property (the dental photo did not download); the figure
 // follows the author box in its column, right before the first notice box.
 const BATCH7 = ['lawyer', 'permitsHub', 'buyProperty'];
-test('guide photos, batches 1 to 7: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7]) {
+// Batch 8: dental insurance and the B permit, the figure right after the author box, before the first notice box.
+const BATCH8 = ['dental', 'bPermit'];
+test('guide photos, batches 1 to 8: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
