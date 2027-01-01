@@ -3,7 +3,7 @@
 // Wikimedia Commons file page and the licence deed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, statSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -656,6 +656,26 @@ const SECOND = {
       "tragbarkeit",
       "capacite"
     ]
+  },
+  // batch 12 (Jan, 1 Jan 2027): in section 2 (days 1-7), directly before the list of documents for the registration
+  "first90Second": {
+    "asset": "guide-gemeindeverwaltung-duebendorf.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BCbendorf_-_Gemeindeverwaltung_(alt)_IMG_1045_ShiftN.jpg",
+    "author": "Roland zh",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "first-90-days-switzerland",
+      "de/erste-90-tage-schweiz",
+      "fr/premiers-90-jours-suisse"
+    ],
+    "beforeH3": [
+      "Documents for Anmeldung",
+      "Dokumente für die Anmeldung",
+      "Documents pour l'inscription communale"
+    ]
   }
 };
 const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
@@ -770,7 +790,7 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
   }
 });
 
-test('guide photos, batch 11: one credited second photo inside the article body, before the named section', () => {
+test('guide photos, batches 11 and 12: one credited second photo inside the article body, before the named section', () => {
   for (const [family, f] of Object.entries(SECOND)) {
     f.pages.forEach((p, i) => {
       const h = read(`${p}/index.html`);
@@ -786,8 +806,13 @@ test('guide photos, batch 11: one credited second photo inside the article body,
       assert.ok(cap, `${p}: figcaption.gh2-credit`);
       assert.ok(cap[1].includes(`<a href="${f.page}" target="_blank" rel="noopener">${f.author} / Wikimedia Commons</a>`), `${p}: Commons file page`);
       assert.ok(cap[1].includes(`<a href="${f.licence[1]}" target="_blank" rel="noopener">${f.licence[0]}</a>`), `${p}: licence deed`);
-      // last element of the section before the named one, so inside the article body
-      assert.ok(h.includes(`${fig}\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`), `${p}: figure right before #${f.next[i]}`);
+      if (f.next) {
+        // last element of the section before the named one, so inside the article body
+        assert.ok(h.includes(`${fig}\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`), `${p}: figure right before #${f.next[i]}`);
+      } else {
+        // directly before the heading of the documents list, inside the days 1-7 section
+        assert.ok(h.includes(`  ${fig}\n  <h3>${f.beforeH3[i]}</h3>\n  <ul>`), `${p}: figure right before the documents list`);
+      }
       assert.ok(h.lastIndexOf('<div class="guide-section"', h.indexOf(fig)) > h.indexOf('class="author-box'), `${p}: inside a guide section below the author box`);
       const file = path.join(ROOT, 'assets', f.asset);
       assert.ok(statSync(file).size < 200 * 1000, `${f.asset} under 200 KB`);
@@ -796,4 +821,23 @@ test('guide photos, batch 11: one credited second photo inside the article body,
       assert.deepEqual(size, [1280, 720], f.asset);
     });
   }
+});
+
+// Jan, 1 Jan 2027: the German captions address the reader with "du", like the articles. No polite-form pronoun may
+// come back in the caption sentence of a guide figure (the credit links after it are not checked). No exceptions.
+test('guide photos: German captions use du, never Sie or Ihr', () => {
+  const polite = /(?<![\p{L}])(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)(?![\p{L}])/u;
+  const pages = new Set();
+  for (const f of [...Object.values(FAMILIES), ...Object.values(SECOND)]) for (const p of f.pages) if (p.startsWith('de/')) pages.add(p);
+  for (const p of readdirSync(path.join(ROOT, 'de'), { recursive: true })) if (p.endsWith('index.html')) pages.add(`de/${path.dirname(p)}`.replace(/\/\.$/, ''));
+  let checked = 0;
+  for (const p of pages) {
+    const h = read(`${p}/index.html`);
+    for (const m of h.matchAll(/<figcaption class="gh2-credit">([\s\S]*?)<\/figcaption>/g)) {
+      const sentence = m[1].split(' · <a')[0];
+      assert.ok(!polite.test(sentence), `${p}: caption uses du, not the polite form: "${sentence}"`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 40, `German captions checked: ${checked}`);
 });
