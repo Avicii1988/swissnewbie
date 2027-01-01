@@ -676,6 +676,27 @@ const SECOND = {
       "Dokumente für die Anmeldung",
       "Documents pour l'inscription communale"
     ]
+  },
+  // batch 13 (Jan, 1 Jan 2027): the hub has no section on supplementary insurance, so the photo closes the part on
+  // what basic insurance covers (after its dental note), directly before the FAQ; the Zurich tram photo was held back
+  "healthInsuranceSecond": {
+    "asset": "guide-triemli-spital.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Triemli_Hospital,_Z%C3%BCrich,_Switzerland_(Ank_Kumar,_Infosys_Limited)_01.jpg",
+    "author": "Ank Kumar",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance",
+      "de/health-insurance",
+      "fr/health-insurance"
+    ],
+    "beforeFaq": [
+      "Frequently asked questions",
+      "Häufig gestellte Fragen",
+      "Questions fréquentes"
+    ]
   }
 };
 const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
@@ -790,7 +811,7 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
   }
 });
 
-test('guide photos, batches 11 and 12: one credited second photo inside the article body, before the named section', () => {
+test('guide photos, batches 11 to 13: one credited second photo inside the article body, before the named section', () => {
   for (const [family, f] of Object.entries(SECOND)) {
     f.pages.forEach((p, i) => {
       const h = read(`${p}/index.html`);
@@ -809,11 +830,17 @@ test('guide photos, batches 11 and 12: one credited second photo inside the arti
       if (f.next) {
         // last element of the section before the named one, so inside the article body
         assert.ok(h.includes(`${fig}\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`), `${p}: figure right before #${f.next[i]}`);
+      } else if (f.beforeFaq) {
+        assert.ok(h.includes(`</p>${fig}<div class="topic-section"><div class="topic-section-title">${f.beforeFaq[i]}`), `${p}: figure right before the FAQ`);
+        const cover = h.indexOf(['What basic insurance covers', 'Was die Grundversicherung deckt', "Ce que couvre l'assurance de base"][i]);
+        assert.ok(cover > 0 && cover < h.indexOf(fig), `${p}: after the basic insurance coverage section`);
       } else {
         // directly before the heading of the documents list, inside the days 1-7 section
         assert.ok(h.includes(`  ${fig}\n  <h3>${f.beforeH3[i]}</h3>\n  <ul>`), `${p}: figure right before the documents list`);
       }
-      assert.ok(h.lastIndexOf('<div class="guide-section"', h.indexOf(fig)) > h.indexOf('class="author-box'), `${p}: inside a guide section below the author box`);
+      // guides use div.guide-section, the health insurance hub div.topic-section
+      const section = Math.max(h.lastIndexOf('<div class="guide-section"', h.indexOf(fig)), h.lastIndexOf('<div class="topic-section"', h.indexOf(fig)));
+      assert.ok(section > h.indexOf('class="author-box'), `${p}: inside the article body below the author box`);
       const file = path.join(ROOT, 'assets', f.asset);
       assert.ok(statSync(file).size < 200 * 1000, `${f.asset} under 200 KB`);
       const b = readFileSync(file); let j = 2, size = null;
