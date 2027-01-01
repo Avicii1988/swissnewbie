@@ -310,6 +310,63 @@ const FAMILIES = {
       "de/wohnung-finden-anmelden-schweiz",
       "fr/trouver-logement-sinscrire-suisse"
     ]
+  },
+  // batch 4 (1 Jan 2027)
+  "savingsCheck": {
+    "asset": "guide-sparschwein.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Domplatz,_Sparschwein_--_2022_--_0863.jpg",
+    "author": "Dietmar Rabich",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "annual-savings-check-switzerland",
+      "de/jaehrlicher-sparcheck-schweiz",
+      "fr/bilan-epargne-annuel-suisse"
+    ]
+  },
+  "financeHub": {
+    "asset": "guide-nationalbank-bern.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SNB_(Swiss_National_Bank)_headquarters_at_Bundesplatz,_Bern,_Switzerland_(Ank_Kumar,_Infosys_Limited)_01.jpg",
+    "author": "Ank Kumar",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "finance",
+      "de/finance",
+      "fr/finance"
+    ]
+  },
+  "legalProtection": {
+    "asset": "guide-bezirksgericht-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aussersihl_-_Bezirksgeb%C3%A4ude_Z%C3%BCrich_-_Badenerstrasse_2012-11-23_14-42-11_(P7700)_ShiftN.jpg",
+    "author": "Roland zh",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "legal-protection-insurance-switzerland",
+      "de/rechtsschutz-schweiz",
+      "fr/assurance-protection-juridique-suisse"
+    ]
+  },
+  "mobileComparison": {
+    "asset": "guide-mobilfunkantenne.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Antenne_5G_-_Chelin.jpg",
+    "author": "Chelin",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "mobile-plan-comparison-switzerland",
+      "de/mobilfunkanbieter-vergleich-schweiz",
+      "fr/comparatif-operateurs-mobiles-suisse"
+    ]
   }
 };
 
@@ -360,14 +417,27 @@ test('guide photos: 16:9 JPEG assets at 1280x720', () => {
 const BATCH1 = ['living', 'broker', 'mortgage', 'legal', 'moving', 'driving', 'esim', 'mobilePlan', 'newcomer'];
 const BATCH2 = ['holidays', 'pets', 'friends', 'creditCards'];
 const BATCH3 = ['healthHub', 'healthExpats', 'healthSubsidy', 'housing'];
-test('guide photos, batches 1 to 3: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3]) {
+const BATCH4 = ['savingsCheck', 'financeHub', 'legalProtection', 'mobileComparison'];
+test('guide photos, batches 1 to 4: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
         // these guides have no author box: the figure opens the content column, directly before the first notice box
         assert.ok(!h.includes('class="author-box'), `${p}: still no author box`);
         assert.match(h, /<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div style="margin-top:28px;"><figure class="gh2-figure">[\s\S]*?<\/figure><\/div>\n<div class="editorial-disclaimer"/, `${p}: figure opens the column, before the disclaimer`);
+        continue;
+      }
+      if (family === 'legalProtection' && !h.includes('class="author-box')) {
+        // the English guide has the older layout without an author box: the figure follows the hero, before the quick answer
+        assert.match(h, /<\/figure><\/div>\n<div class="topic-body"><div class="alert green">/, `${p}: figure right before the quick answer`);
+        assert.ok(h.indexOf('<figure class="gh2-figure">') > h.indexOf('<div class="topic-hero">'), `${p}: figure after the hero`);
+        continue;
+      }
+      if (family === 'mobileComparison') {
+        // no notice box under the author box, and referral-policy-design keeps the author box alone in its column:
+        // the figure gets its own column right after it
+        assert.match(h, /<\/div>\n  <\/div>\n<\/div>\n<\/div>\n<div style="max-width:860px;margin:24px auto 0;padding:0 5vw;"><figure class="gh2-figure">[\s\S]*?<\/figure><\/div>\n/, `${p}: figure in its own column right after the author box column`);
         continue;
       }
       const box = h.indexOf('class="author-box');
