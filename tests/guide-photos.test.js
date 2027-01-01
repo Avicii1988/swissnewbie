@@ -596,11 +596,76 @@ const FAMILIES = {
   }
 };
 
+// Batch 11 (Jan, 1 Jan 2027): second photos on the strongest guides, inside the article body at the end of a
+// named section, right before the next one; the first figure under the author box stays as it is. The first-90-days
+// photo is not placed: the brief asks for it before a list of offices that the page does not have.
+const SECOND = {
+  "housingSecond": {
+    "asset": "guide-rapperswil-wohnhaus.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CH_Rapperswil-Jona,_Rathausstrasse_004.jpg",
+    "author": "-wuppertaler",
+    "licence": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "pages": [
+      "find-housing-register-switzerland",
+      "de/wohnung-finden-anmelden-schweiz",
+      "fr/trouver-logement-sinscrire-suisse"
+    ],
+    "next": [
+      "step-3-lease-and-deposit",
+      "schritt-3-mietvertrag-und-kaution",
+      "etape-3-bail-et-garantie"
+    ]
+  },
+  "propertySecond": {
+    "asset": "guide-solothurn-wohnueberbauung.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Solothurn_2017_03_12_Riedmatt_Sonnenpark_1.jpg",
+    "author": "Gestumblindi",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "buy-property-switzerland-foreigner",
+      "de/immobilie-kaufen-schweiz-auslaender",
+      "fr/acheter-immobilier-suisse-etranger"
+    ],
+    "next": [
+      "financing-the-20-percent-rule",
+      "finanzierung-die-20-prozent-regel",
+      "financement-la-regle-des-20-pour-cent"
+    ]
+  },
+  "mortgageSecond": {
+    "asset": "guide-unterstammheim-haus.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kellhofstasse_11,_Unterstammheim_ZH.jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "mortgage-switzerland",
+      "de/hypothek-schweiz",
+      "fr/hypotheque-suisse"
+    ],
+    "next": [
+      "affordability",
+      "tragbarkeit",
+      "capacite"
+    ]
+  }
+};
+const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
+
 for (const [family, f] of Object.entries(FAMILIES)) {
   test(`guide photo, ${family}: one credited figure on each language version`, () => {
     for (const p of f.pages) {
       const h = read(`${p}/index.html`);
-      const figs = h.match(/<figure class="gh2-figure">[\s\S]*?<\/figure>/g) || [];
+      // a batch 11 second photo on the same page is checked on its own below
+      const figs = (h.match(/<figure class="gh2-figure">[\s\S]*?<\/figure>/g) || []).filter((g) => !SECOND_ASSETS.some((a) => g.includes(` src="${a}"`)));
       assert.equal(figs.length, 1, `${p}: exactly one figure.gh2-figure`);
       const fig = figs[0];
       const img = fig.match(/<img [^>]*>/)[0];
@@ -702,5 +767,33 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
       assert.ok(!/<h2|guide-section/.test(h.slice(box, fig)), `${p}: no section between author box and figure`);
       assert.ok(between.length < 400, `${p}: only the author box before the figure`);
     }
+  }
+});
+
+test('guide photos, batch 11: one credited second photo inside the article body, before the named section', () => {
+  for (const [family, f] of Object.entries(SECOND)) {
+    f.pages.forEach((p, i) => {
+      const h = read(`${p}/index.html`);
+      const figs = h.match(/<figure class="gh2-figure">[\s\S]*?<\/figure>/g) || [];
+      assert.equal(figs.length, 2, `${p}: the first photo and the second one`);
+      assert.ok(!figs[0].includes(f.asset), `${p}: the first figure is still the author box photo`);
+      const fig = figs[1];
+      assert.equal(figs.filter((g) => g.includes(`/assets/${f.asset}"`)).length, 1, `${p}: one ${family} figure`);
+      const img = fig.match(/<img [^>]*>/)[0];
+      assert.equal(img.match(/ src="([^"]+)"/)[1], `/assets/${f.asset}`, p);
+      for (const a of [/ width="1280"/, / height="720"/, / loading="lazy"/, / decoding="async"/, / alt="[^"]{10,}"/]) assert.match(img, a, p);
+      const cap = fig.match(/<figcaption class="gh2-credit">([\s\S]*?)<\/figcaption>/);
+      assert.ok(cap, `${p}: figcaption.gh2-credit`);
+      assert.ok(cap[1].includes(`<a href="${f.page}" target="_blank" rel="noopener">${f.author} / Wikimedia Commons</a>`), `${p}: Commons file page`);
+      assert.ok(cap[1].includes(`<a href="${f.licence[1]}" target="_blank" rel="noopener">${f.licence[0]}</a>`), `${p}: licence deed`);
+      // last element of the section before the named one, so inside the article body
+      assert.ok(h.includes(`${fig}\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`), `${p}: figure right before #${f.next[i]}`);
+      assert.ok(h.lastIndexOf('<div class="guide-section"', h.indexOf(fig)) > h.indexOf('class="author-box'), `${p}: inside a guide section below the author box`);
+      const file = path.join(ROOT, 'assets', f.asset);
+      assert.ok(statSync(file).size < 200 * 1000, `${f.asset} under 200 KB`);
+      const b = readFileSync(file); let j = 2, size = null;
+      while (j < b.length) { const m = b[j + 1], len = b.readUInt16BE(j + 2); if (m >= 0xc0 && m <= 0xc2) { size = [b.readUInt16BE(j + 7), b.readUInt16BE(j + 5)]; break; } j += 2 + len; }
+      assert.deepEqual(size, [1280, 720], f.asset);
+    });
   }
 });
