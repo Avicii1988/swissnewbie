@@ -537,6 +537,34 @@ const FAMILIES = {
       "de/permits/b-permit",
       "fr/permits/b-permit"
     ]
+  },
+  "internetSwitch": {
+    "asset": "guide-glasfaser.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:12_Optical_fibers_(2).jpg",
+    "author": "Cjp24",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "switch-mobile-internet-switzerland",
+      "de/anbieter-wechseln-schweiz",
+      "fr/changer-operateur-suisse"
+    ]
+  },
+  "premiumsHub": {
+    "asset": "guide-spital-buelach.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spital_B%C3%BClach.jpg",
+    "author": "Spital Bülach",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027",
+      "de/krankenkassen-praemien-2027",
+      "fr/primes-maladie-2027"
+    ]
   }
 };
 
@@ -598,8 +626,10 @@ const BATCH6 = ['zurichPremiums', 'arrivalCard', 'brokers'];
 const BATCH7 = ['lawyer', 'permitsHub', 'buyProperty'];
 // Batch 8: dental insurance and the B permit, the figure right after the author box, before the first notice box.
 const BATCH8 = ['dental', 'bPermit'];
-test('guide photos, batches 1 to 8: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8]) {
+// Batch 9: the provider-switch guide (figure before the quick answer) and the 2027 premium hub (placed like batch 5).
+const BATCH9 = ['internetSwitch', 'premiumsHub'];
+test('guide photos, batches 1 to 9: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
@@ -614,7 +644,7 @@ test('guide photos, batches 1 to 8: figure placed under the author box, before t
         assert.ok(h.indexOf('<figure class="gh2-figure">') > h.indexOf('<div class="topic-hero">'), `${p}: figure after the hero`);
         continue;
       }
-      if (BATCH5.includes(family) || family === 'zurichPremiums') {
+      if (BATCH5.includes(family) || family === 'zurichPremiums' || family === 'premiumsHub') {
         // the premium pages have no notice box: the figure follows the author box, before the table of contents
         assert.match(h, /<\/div>\n<\/div>\n(?:<div style="margin-top:24px;">)?<figure class="gh2-figure">[\s\S]*?<\/figure>(?:<\/div>)?\n\n<div class="toc-box">/, `${p}: figure between author box and contents`);
         continue;
