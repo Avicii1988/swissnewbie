@@ -253,6 +253,63 @@ const FAMILIES = {
       "de/kreditkarten-schweiz",
       "fr/cartes-credit-suisse"
     ]
+  },
+  // batch 3 (1 Jan 2027)
+  "healthHub": {
+    "asset": "guide-unispital-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zuerich_ETH_Unispital.jpg",
+    "author": "Ikiwaner",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "health-insurance",
+      "de/health-insurance",
+      "fr/health-insurance"
+    ]
+  },
+  "healthExpats": {
+    "asset": "guide-kantonsspital-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zuerich_Kantonsspital_alt.jpg",
+    "author": "Ikiwaner",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "health-insurance-expats-switzerland",
+      "de/krankenkasse-expats-schweiz",
+      "fr/assurance-maladie-expats-suisse"
+    ]
+  },
+  "healthSubsidy": {
+    "asset": "guide-gemeindehaus-herisau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_Herisau.jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-subsidy-switzerland",
+      "de/praemienverbilligung-schweiz",
+      "fr/reduction-prime-maladie-suisse"
+    ]
+  },
+  "housing": {
+    "asset": "guide-zuerich-wohnhaus.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zurich_Houses_and_Architecture_-_panoramio.jpg",
+    "author": "Patrick Nouhailler",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "find-housing-register-switzerland",
+      "de/wohnung-finden-anmelden-schweiz",
+      "fr/trouver-logement-sinscrire-suisse"
+    ]
   }
 };
 
@@ -302,10 +359,17 @@ test('guide photos: 16:9 JPEG assets at 1280x720', () => {
 // have no notice box, so there it is the first thing after the author box.
 const BATCH1 = ['living', 'broker', 'mortgage', 'legal', 'moving', 'driving', 'esim', 'mobilePlan', 'newcomer'];
 const BATCH2 = ['holidays', 'pets', 'friends', 'creditCards'];
-test('guide photos, batches 1 and 2: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2]) {
+const BATCH3 = ['healthHub', 'healthExpats', 'healthSubsidy', 'housing'];
+test('guide photos, batches 1 to 3: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
+      if (family === 'healthExpats') {
+        // these guides have no author box: the figure opens the content column, directly before the first notice box
+        assert.ok(!h.includes('class="author-box'), `${p}: still no author box`);
+        assert.match(h, /<div style="max-width:860px;margin:0 auto;padding:0 5vw;">\n<div style="margin-top:28px;"><figure class="gh2-figure">[\s\S]*?<\/figure><\/div>\n<div class="editorial-disclaimer"/, `${p}: figure opens the column, before the disclaimer`);
+        continue;
+      }
       const box = h.indexOf('class="author-box');
       const fig = h.indexOf('<figure class="gh2-figure">');
       assert.ok(box > 0 && fig > box, `${p}: figure after the author box`);
@@ -316,7 +380,7 @@ test('guide photos, batches 1 and 2: figure placed under the author box, before 
         assert.ok(easter > box && /^<\/section>\n<figure class="gh2-figure">/.test(h.slice(h.indexOf('</section>', easter))), `${p}: figure right after the Easter box`);
         continue;
       }
-      const alert = h.search(/<div class="alert [a-z]+"/);
+      const alert = h.search(/<div class="(?:alert [a-z]+|editorial-disclaimer)"/); // the subsidy guides open with the disclaimer
       if (alert > 0 && alert > box) assert.ok(fig < alert && alert - h.indexOf('</figure>', fig) < 60, `${p}: figure right before the first notice box`);
       const between = h.slice(box, fig).replace(/<[^>]+>|\s/g, '');
       assert.ok(!/<h2|guide-section/.test(h.slice(box, fig)), `${p}: no section between author box and figure`);
