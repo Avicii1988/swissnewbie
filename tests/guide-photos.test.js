@@ -697,8 +697,49 @@ const SECOND = {
       "Häufig gestellte Fragen",
       "Questions fréquentes"
     ]
+  },
+  // batch 14: end of the section with the 2027 average premiums, before the switching deadlines
+  "premiumsSecond": {
+    "asset": "guide-bag-bern.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bundesamt_f%C3%BCr_Gesundheit_(Schweiz)_Eingang.jpg",
+    "author": "Hadi",
+    "licence": [
+      "CC0",
+      "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027",
+      "de/krankenkassen-praemien-2027",
+      "fr/primes-maladie-2027"
+    ],
+    "next": [
+      "fristen",
+      "fristen",
+      "fristen"
+    ]
+  },
+  // batch 14: end of "Registration in Geneva", before "Read more"
+  "genevaSecond": {
+    "asset": "guide-genf-altstadt-gasse.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cafes_Consulat_Geneve_4168.JPG",
+    "author": "Hynek Moravec",
+    "licence": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "pages": [
+      "living-in-geneva",
+      "de/leben-in-genf",
+      "fr/vivre-a-geneve"
+    ],
+    "next": [
+      "read-more",
+      "weiterlesen",
+      "a-lire-aussi"
+    ]
   }
 };
+// batch 14: the Basel photo (Münsterplatz) was held back: the minster is already in the photo under the author box
 const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
 
 for (const [family, f] of Object.entries(FAMILIES)) {
@@ -811,7 +852,7 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
   }
 });
 
-test('guide photos, batches 11 to 13: one credited second photo inside the article body, before the named section', () => {
+test('guide photos, batches 11 to 14: one credited second photo inside the article body, before the named section', () => {
   for (const [family, f] of Object.entries(SECOND)) {
     f.pages.forEach((p, i) => {
       const h = read(`${p}/index.html`);
@@ -829,7 +870,9 @@ test('guide photos, batches 11 to 13: one credited second photo inside the artic
       assert.ok(cap[1].includes(`<a href="${f.licence[1]}" target="_blank" rel="noopener">${f.licence[0]}</a>`), `${p}: licence deed`);
       if (f.next) {
         // last element of the section before the named one, so inside the article body
-        assert.ok(h.includes(`${fig}\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`), `${p}: figure right before #${f.next[i]}`);
+        // a paragraph without bottom margin above it puts the figure in a div with margin-top 24px
+        const end = `\n</div>\n\n<div class="guide-section" id="${f.next[i]}">`;
+        assert.ok(h.includes(`${fig}${end}`) || h.includes(`\n<div style="margin-top:24px;">${fig}</div>${end}`), `${p}: figure right before #${f.next[i]}`);
       } else if (f.beforeFaq) {
         assert.ok(h.includes(`</p>${fig}<div class="topic-section"><div class="topic-section-title">${f.beforeFaq[i]}`), `${p}: figure right before the FAQ`);
         const cover = h.indexOf(['What basic insurance covers', 'Was die Grundversicherung deckt', "Ce que couvre l'assurance de base"][i]);
