@@ -31,7 +31,7 @@ for (const p of PAGES) {
     assert.match(h, new RegExp(`<link rel="canonical" href="https://www.swissnewbie.ch${p.replace(/\//g, '\\/')}">`));
     assert.deepStrictEqual([...h.matchAll(/hreflang="([^"]+)"/g)].map((m) => m[1]), ['en', 'de', 'fr', 'x-default']);
     assert.doesNotMatch(h, /sunrise|ibkr|interactive brokers|aklam/i);
-    const body = h.slice(h.indexOf('<body'));
+    const body = h.slice(h.indexOf('<body')).replace(/<figcaption class="gh2-credit">[\s\S]*?<\/figcaption>/g, ''); // photo credits are checked in guide-photos.test.js
     for (const m of body.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
       const u = m[1];
       if (u.startsWith('https://www.swissnewbie.ch')) continue;
@@ -108,7 +108,7 @@ for (const [lang, cfg] of Object.entries(LANG_PAGES)) {
       assert.match(h, /<title>[^<]*2027[^<]*<\/title>/);
       if (lang === 'en') assert.match(h, /<title>[^<]*for Expats<\/title>/);
       assert.ok(h.includes(`hreflang="de" href="https://www.swissnewbie.ch${de}"`), 'links the DE original');
-      const body = h.slice(h.indexOf('<body'));
+      const body = h.slice(h.indexOf('<body')).replace(/<figcaption class="gh2-credit">[\s\S]*?<\/figcaption>/g, ''); // photo credits are checked in guide-photos.test.js
       for (const m of body.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
         const u = m[1];
         if (u.startsWith('https://www.swissnewbie.ch')) continue;

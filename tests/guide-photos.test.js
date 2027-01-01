@@ -367,6 +367,63 @@ const FAMILIES = {
       "de/mobilfunkanbieter-vergleich-schweiz",
       "fr/comparatif-operateurs-mobiles-suisse"
     ]
+  },
+  // batch 5 (1 Jan 2027): cantonal premium pages; the Zurich photo is not in this batch (download throttled)
+  "premiumsBern": {
+    "asset": "guide-bern-altstadt-aare.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Altstadt_Bern_(S%C3%BCdostseite).jpg",
+    "author": "August Geyler",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027/bern",
+      "de/krankenkassen-praemien-2027/bern",
+      "fr/primes-maladie-2027/berne"
+    ]
+  },
+  "premiumsGeneva": {
+    "asset": "guide-genf-jet-deau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arc-en-ciel_sur_le_jet_d%27eau_de_Gen%C3%A8ve_-_GT_2025.jpg",
+    "author": "Terragio67",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027/geneva",
+      "de/krankenkassen-praemien-2027/genf",
+      "fr/primes-maladie-2027/geneve"
+    ]
+  },
+  "premiumsVaud": {
+    "asset": "guide-lausanne-grand-conseil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Council_of_the_Canton_of_Vaud_in_Lausanne_02.jpg",
+    "author": "Krzysztof Golik",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027/vaud",
+      "de/krankenkassen-praemien-2027/waadt",
+      "fr/primes-maladie-2027/vaud"
+    ]
+  },
+  "premiumsBasel": {
+    "asset": "guide-basel-mittlere-bruecke.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mittlere_Br%C3%BCcke_-_Basel.jpg",
+    "author": "WikiEuropian",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027/basel-city",
+      "de/krankenkassen-praemien-2027/basel-stadt",
+      "fr/primes-maladie-2027/bale-ville"
+    ]
   }
 };
 
@@ -418,8 +475,9 @@ const BATCH1 = ['living', 'broker', 'mortgage', 'legal', 'moving', 'driving', 'e
 const BATCH2 = ['holidays', 'pets', 'friends', 'creditCards'];
 const BATCH3 = ['healthHub', 'healthExpats', 'healthSubsidy', 'housing'];
 const BATCH4 = ['savingsCheck', 'financeHub', 'legalProtection', 'mobileComparison'];
-test('guide photos, batches 1 to 4: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4]) {
+const BATCH5 = ['premiumsBern', 'premiumsGeneva', 'premiumsVaud', 'premiumsBasel'];
+test('guide photos, batches 1 to 5: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
@@ -432,6 +490,11 @@ test('guide photos, batches 1 to 4: figure placed under the author box, before t
         // the English guide has the older layout without an author box: the figure follows the hero, before the quick answer
         assert.match(h, /<\/figure><\/div>\n<div class="topic-body"><div class="alert green">/, `${p}: figure right before the quick answer`);
         assert.ok(h.indexOf('<figure class="gh2-figure">') > h.indexOf('<div class="topic-hero">'), `${p}: figure after the hero`);
+        continue;
+      }
+      if (BATCH5.includes(family)) {
+        // the premium pages have no notice box: the figure follows the author box, before the table of contents
+        assert.match(h, /<\/div>\n<\/div>\n(?:<div style="margin-top:24px;">)?<figure class="gh2-figure">[\s\S]*?<\/figure>(?:<\/div>)?\n\n<div class="toc-box">/, `${p}: figure between author box and contents`);
         continue;
       }
       if (family === 'mobileComparison') {
