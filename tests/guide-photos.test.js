@@ -66,6 +66,134 @@ const FAMILIES = {
       "de/groceries",
       "fr/groceries"
     ]
+  },
+  // batch 1 of the fifty more photos (1 Jan 2027): one per family, licences checked by the operator on each file page
+  "living": {
+    "asset": "guide-opernhaus-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Opernhaus_Z%C3%BCrich_2013.jpg",
+    "author": "Thomas Wolf, www.foto-tw.de",
+    "licence": [
+      "CC BY-SA 3.0 DE",
+      "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+    ],
+    "pages": [
+      "living-in-switzerland",
+      "de/leben-in-der-schweiz",
+      "fr/vivre-en-suisse"
+    ]
+  },
+  "broker": {
+    "asset": "guide-bahnhofstrasse.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse,_Zurich_(Ank_Kumar,_Infosys)_11.jpg",
+    "author": "Ank Kumar",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "best-broker-expats-switzerland",
+      "de/bester-broker-expats-schweiz",
+      "fr/meilleur-courtier-expatries-suisse"
+    ]
+  },
+  "mortgage": {
+    "asset": "guide-appenzeller-haus.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nageldach53.jpg",
+    "author": "Zivilschutz Appenzell Ausserrhoden KGS",
+    "wrap": true,
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "mortgage-switzerland",
+      "de/hypothek-schweiz",
+      "fr/hypotheque-suisse"
+    ]
+  },
+  "legal": {
+    "asset": "guide-bundesgericht.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2012-10-20_Federal_Supreme_Court_of_Switzerland_in_Lausanne_2590.JPG",
+    "author": "Norbert Aepli, Switzerland (User:Noebu)",
+    "licence": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "pages": [
+      "legal-help-switzerland",
+      "de/rechtliche-hilfe-schweiz",
+      "fr/aide-juridique-suisse"
+    ]
+  },
+  "moving": {
+    "asset": "guide-flughafen-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flughafen_Z%C3%BCrich_December_2018_03.jpg",
+    "author": "Renek78",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "moving-to-switzerland",
+      "de/umzug-schweiz",
+      "fr/sinstaller-en-suisse"
+    ]
+  },
+  "driving": {
+    "asset": "guide-autobahn.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Autobahn_A1_A3_Baden_West.jpg",
+    "author": "Arkelin",
+    "licence": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "pages": [
+      "driving-switzerland",
+      "de/autofahren-schweiz",
+      "fr/conduire-suisse"
+    ]
+  },
+  "esim": {
+    "asset": "guide-sim-karten.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Formats_de_cartes_SIM.jpg",
+    "author": "Bidouille82",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "esim-switzerland",
+      "de/esim-schweiz",
+      "fr/esim-suisse"
+    ]
+  },
+  "mobilePlan": {
+    "asset": "guide-handy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Girl_listening_to_music_with_a_smartphone.jpg",
+    "author": "Jerónimo Roure",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "mobile-plan-switzerland",
+      "de/mobilplan-schweiz",
+      "fr/forfait-mobile-suisse"
+    ]
+  },
+  "newcomer": {
+    "asset": "guide-bern-altstadt.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Rosengarten_auf_Nydeggkirche_%26_Altstadt_Bern_(2022).jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "newcomer-or-resident-guide",
+      "de/neuankoemmling-oder-einwohner",
+      "fr/nouveau-venu-ou-resident"
+    ]
   }
 };
 
@@ -89,7 +217,9 @@ for (const [family, f] of Object.entries(FAMILIES)) {
       assert.match(img, / alt="[^"]{10,}"/, `${p}: non-empty alt`);
       const cap = fig.match(/<figcaption class="gh2-credit">([\s\S]*?)<\/figcaption>/);
       assert.ok(cap, `${p}: figcaption.gh2-credit`);
-      assert.ok(cap[1].includes(`<a href="${f.page}" target="_blank" rel="noopener">${f.author} / Wikimedia Commons</a>`), `${p}: Commons file page`);
+      // a long author name may wrap (otherwise the nowrap credit link overflows a 320 px screen)
+      const wrap = f.wrap ? ' style="white-space:normal"' : '';
+      assert.ok(cap[1].includes(`<a href="${f.page}" target="_blank" rel="noopener"${wrap}>${f.author} / Wikimedia Commons</a>`), `${p}: Commons file page`);
       assert.ok(cap[1].includes(`<a href="${f.licence[1]}" target="_blank" rel="noopener">${f.licence[0]}</a>`), `${p}: licence deed`);
     }
   });
@@ -106,5 +236,24 @@ test('guide photos: 16:9 JPEG assets at 1280x720', () => {
       i += 2 + len;
     }
     assert.deepEqual(size, [1280, 720], f.asset);
+  }
+});
+
+// Batch 1 (1 Jan 2027): the figure sits under the author box and before the first notice box; the broker guides
+// have no notice box, so there it is the first thing after the author box.
+const BATCH1 = ['living', 'broker', 'mortgage', 'legal', 'moving', 'driving', 'esim', 'mobilePlan', 'newcomer'];
+test('guide photos, batch 1: figure placed under the author box, before the first notice box', () => {
+  for (const family of BATCH1) {
+    for (const p of FAMILIES[family].pages) {
+      const h = read(`${p}/index.html`);
+      const box = h.indexOf('class="author-box');
+      const fig = h.indexOf('<figure class="gh2-figure">');
+      assert.ok(box > 0 && fig > box, `${p}: figure after the author box`);
+      const alert = h.search(/<div class="alert [a-z]+"/);
+      if (alert > 0 && alert > box) assert.ok(fig < alert && alert - h.indexOf('</figure>', fig) < 60, `${p}: figure right before the first notice box`);
+      const between = h.slice(box, fig).replace(/<[^>]+>|\s/g, '');
+      assert.ok(!/<h2|guide-section/.test(h.slice(box, fig)), `${p}: no section between author box and figure`);
+      assert.ok(between.length < 400, `${p}: only the author box before the figure`);
+    }
   }
 });
