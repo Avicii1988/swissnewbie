@@ -424,6 +424,48 @@ const FAMILIES = {
       "de/krankenkassen-praemien-2027/basel-stadt",
       "fr/primes-maladie-2027/bale-ville"
     ]
+  },
+  "brokers": {
+    "asset": "guide-boerse-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zuerich_Boerse.jpg",
+    "author": "Ikiwaner",
+    "licence": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "pages": [
+      "interactive-brokers-switzerland",
+      "de/interactive-brokers-schweiz",
+      "fr/interactive-brokers-suisse"
+    ]
+  },
+  "zurichPremiums": {
+    "asset": "guide-zuerich-limmatquai.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Limmatquai_and_Grossm%C3%BCnster,_Z%C3%BCrich_20120626_1.jpg",
+    "author": "DXR",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "health-insurance-premiums-2027/zurich",
+      "de/krankenkassen-praemien-2027/zuerich",
+      "fr/primes-maladie-2027/zurich"
+    ]
+  },
+  "arrivalCard": {
+    "asset": "guide-arrival-zuerich-hb.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Endstation_Z%C3%BCrich_HB_-_DB-ICE_und_SBB-ICN.jpg",
+    "author": "JoachimKohler-HB",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "permits/arrival-card",
+      "de/permits/arrival-card",
+      "fr/permits/arrival-card"
+    ]
   }
 };
 
@@ -476,8 +518,12 @@ const BATCH2 = ['holidays', 'pets', 'friends', 'creditCards'];
 const BATCH3 = ['healthHub', 'healthExpats', 'healthSubsidy', 'housing'];
 const BATCH4 = ['savingsCheck', 'financeHub', 'legalProtection', 'mobileComparison'];
 const BATCH5 = ['premiumsBern', 'premiumsGeneva', 'premiumsVaud', 'premiumsBasel'];
-test('guide photos, batches 1 to 5: figure placed under the author box, before the first notice box', () => {
-  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5]) {
+// Batch 6: Zurich premiums, arrival registration and Interactive Brokers (dental and legal questions did not download).
+// The Zurich premium page is placed like batch 5; the broker guides, like batch 1, have no notice box and the figure
+// sits in a column of the author box's width, the first thing after the author box.
+const BATCH6 = ['zurichPremiums', 'arrivalCard', 'brokers'];
+test('guide photos, batches 1 to 6: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       if (family === 'healthExpats') {
@@ -492,7 +538,7 @@ test('guide photos, batches 1 to 5: figure placed under the author box, before t
         assert.ok(h.indexOf('<figure class="gh2-figure">') > h.indexOf('<div class="topic-hero">'), `${p}: figure after the hero`);
         continue;
       }
-      if (BATCH5.includes(family)) {
+      if (BATCH5.includes(family) || family === 'zurichPremiums') {
         // the premium pages have no notice box: the figure follows the author box, before the table of contents
         assert.match(h, /<\/div>\n<\/div>\n(?:<div style="margin-top:24px;">)?<figure class="gh2-figure">[\s\S]*?<\/figure>(?:<\/div>)?\n\n<div class="toc-box">/, `${p}: figure between author box and contents`);
         continue;
