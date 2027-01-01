@@ -30,7 +30,10 @@ const DOSSIER_URLS = [
   'https://www.glocals.com/about/',
   'https://www.meetup.com/',
 ];
-const mainOf = (html) => html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
+// The photo credit (figcaption.gh2-credit: licence version, Commons and licence links) is not a dossier fact;
+// guide-photos.test.js checks it. Every other number and link in the page still has to come from the dossier.
+const mainOf = (html) => html.slice(html.indexOf('<main>'), html.indexOf('</main>'))
+  .replace(/<figcaption class="gh2-credit">[\s\S]*?<\/figcaption>/g, '');
 const textOf = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
 
 for (const [lang, p] of Object.entries(PAGES)) {

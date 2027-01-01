@@ -194,6 +194,65 @@ const FAMILIES = {
       "de/neuankoemmling-oder-einwohner",
       "fr/nouveau-venu-ou-resident"
     ]
+  },
+  // batch 2 (1 Jan 2027)
+  "holidays": {
+    "asset": "guide-feuerwerk-zuerich.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Feuerwerk_in_Z%C3%BCrich,_Schweiz_(27471005063).jpg",
+    "author": "Thomas Woodtli from Zürich, Switzerland",
+    "wrap": true,
+    "licence": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "pages": [
+      "public-holidays-switzerland-2027",
+      "de/feiertage-schulferien-2027",
+      "fr/jours-feries-suisse-2027"
+    ]
+  },
+  "pets": {
+    "asset": "guide-hund-kloental.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kl%C3%B6ntal_Hund_(13570585465).jpg",
+    "author": "Wendelin Jacober from Luzern, Schweiz",
+    "wrap": true,
+    "licence": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "pages": [
+      "pets-switzerland",
+      "de/haustiere-schweiz",
+      "fr/animaux-suisse"
+    ]
+  },
+  "friends": {
+    "asset": "guide-terrasse-eigernordwand.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eigernordwand_Restaurant_Terrace.jpg",
+    "author": "Jpatokal",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "making-friends-switzerland",
+      "de/freunde-finden-schweiz",
+      "fr/se-faire-des-amis-suisse"
+    ]
+  },
+  "creditCards": {
+    "asset": "guide-kreditkarte.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_card_on_laptop_closeup.jpg",
+    "author": "Shixart1985",
+    "licence": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "pages": [
+      "credit-cards-switzerland",
+      "de/kreditkarten-schweiz",
+      "fr/cartes-credit-suisse"
+    ]
   }
 };
 
@@ -242,13 +301,21 @@ test('guide photos: 16:9 JPEG assets at 1280x720', () => {
 // Batch 1 (1 Jan 2027): the figure sits under the author box and before the first notice box; the broker guides
 // have no notice box, so there it is the first thing after the author box.
 const BATCH1 = ['living', 'broker', 'mortgage', 'legal', 'moving', 'driving', 'esim', 'mobilePlan', 'newcomer'];
-test('guide photos, batch 1: figure placed under the author box, before the first notice box', () => {
-  for (const family of BATCH1) {
+const BATCH2 = ['holidays', 'pets', 'friends', 'creditCards'];
+test('guide photos, batches 1 and 2: figure placed under the author box, before the first notice box', () => {
+  for (const family of [...BATCH1, ...BATCH2]) {
     for (const p of FAMILIES[family].pages) {
       const h = read(`${p}/index.html`);
       const box = h.indexOf('class="author-box');
       const fig = h.indexOf('<figure class="gh2-figure">');
       assert.ok(box > 0 && fig > box, `${p}: figure after the author box`);
+      if (family === 'holidays') {
+        // everyday-c-design.test.js keeps the Easter and Ascension box directly under the author box (Jan, 1 Jan 2027),
+        // so the fireworks photo follows that box instead
+        const easter = h.indexOf('<section class="alert blue" id="easter-ascension-2027"');
+        assert.ok(easter > box && /^<\/section>\n<figure class="gh2-figure">/.test(h.slice(h.indexOf('</section>', easter))), `${p}: figure right after the Easter box`);
+        continue;
+      }
       const alert = h.search(/<div class="alert [a-z]+"/);
       if (alert > 0 && alert > box) assert.ok(fig < alert && alert - h.indexOf('</figure>', fig) < 60, `${p}: figure right before the first notice box`);
       const between = h.slice(box, fig).replace(/<[^>]+>|\s/g, '');
