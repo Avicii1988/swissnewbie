@@ -737,8 +737,29 @@ const SECOND = {
       "weiterlesen",
       "a-lire-aussi"
     ]
+  },
+  // batch 15: end of "The situation", before "Registration in Lausanne"
+  "lausanneSecond": {
+    "asset": "guide-lausanne-ufer.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2020062702_Lausanne.jpg",
+    "author": "Joachim Lutz",
+    "licence": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "pages": [
+      "living-in-lausanne",
+      "de/leben-in-lausanne",
+      "fr/vivre-a-lausanne"
+    ],
+    "next": [
+      "registration-in-lausanne",
+      "anmeldung-in-lausanne",
+      "inscription-a-lausanne"
+    ]
   }
 };
+// batch 15: the Basel Marktplatz photo (baselSecond) did not download (ten times 429) and is not placed
 // batch 14: the Basel photo (Münsterplatz) was held back: the minster is already in the photo under the author box
 const SECOND_ASSETS = Object.values(SECOND).map((f) => `/assets/${f.asset}`);
 
@@ -852,7 +873,7 @@ test('guide photos, batches 1 to 10: figure placed under the author box, before 
   }
 });
 
-test('guide photos, batches 11 to 14: one credited second photo inside the article body, before the named section', () => {
+test('guide photos, batches 11 to 15: one credited second photo inside the article body, before the named section', () => {
   for (const [family, f] of Object.entries(SECOND)) {
     f.pages.forEach((p, i) => {
       const h = read(`${p}/index.html`);
