@@ -76,7 +76,6 @@ function htmlFiles(dir, out = []) {
 
 function applyLabels(s, file) {
   if (/referral-policy/.test(file)) return s;
-  if (DATE_MODIFIED_KEPT.includes(pageOf(file))) return s; // voucher pages: see DATE_MODIFIED_KEPT
   const [Y, M] = ym(dateFor(file));
   return s.replace(LABEL_RE, (m, label, sep, _month, sp, _year, offset) => {
     if (isLegalContext(s, offset)) return m;
@@ -84,14 +83,7 @@ function applyLabels(s, file) {
   });
 }
 
-// Voucher codes are re-checked only when they are deliberately re-checked, so no
-// freshness signal of the voucher pages follows the review date: their JSON-LD
-// dateModified, their visible review label and their sitemap lastmod are left as
-// they are (last deliberate voucher check: 2026-11-26).
-const DATE_MODIFIED_KEPT = ['vouchers', 'de/vouchers', 'fr/vouchers'];
-
 function applyJsonLd(s, file) {
-  if (DATE_MODIFIED_KEPT.includes(pageOf(file))) return s;
   const date = dateFor(file);
   return s.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, open, body, close) => {
     let b = body.replace(/("dateModified":\s*")[^"]*(")/g, `$1${date}$2`);
@@ -157,8 +149,7 @@ function ensureHubLabel(s, file) {
 
 // sitemap <loc> -> page dir ('https://www.swissnewbie.ch/de/permits/' -> 'de/permits')
 const locOf = (u) => (u.match(/<loc>([^<]*)<\/loc>/) || [])[1] || '';
-const pageOfLoc = (loc) => loc.replace(/^https?:\/\/[^/]+\/?/, '').replace(/\/$/, '');
-const dateForLoc = (loc) => dateForPage(pageOfLoc(loc));
+const dateForLoc = (loc) => dateForPage(loc.replace(/^https?:\/\/[^/]+\/?/, '').replace(/\/$/, ''));
 
 function run() {
   let changed = 0;
@@ -169,12 +160,11 @@ function run() {
   }
   const smPath = path.join(ROOT, 'sitemap.xml');
   const sm = fs.readFileSync(smPath, 'utf8');
-  const sm2 = sm.replace(/<url>[\s\S]*?<\/url>/g, (u) => (DATE_MODIFIED_KEPT.includes(pageOfLoc(locOf(u))) ? u
-    : u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${dateForLoc(locOf(u))}</lastmod>`)));
+  const sm2 = sm.replace(/<url>[\s\S]*?<\/url>/g, (u) => u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${dateForLoc(locOf(u))}</lastmod>`));
   if (sm2 !== sm) { fs.writeFileSync(smPath, sm2); changed++; }
   console.log(`review date ${reviewDate} (+${Object.keys(PAGE_OVERRIDES).length} page override(s)): ${changed} file(s) updated`);
 }
 
 if (require.main === module) run();
 
-module.exports = { DATE_MODIFIED_KEPT, LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };
+module.exports = { LABEL_RE, MONTHS, LABEL_LANG, reviewDate, PAGE_OVERRIDES, dateFor, dateForLoc, locOf, isLegalContext, htmlFiles, ROOT, HUB_PAGES, visibleLabels };
